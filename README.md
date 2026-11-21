@@ -19,7 +19,7 @@ This university embedded-systems project controls and monitors home appliances t
 
 ## Repository layout
 
-- `firmware/` — Embedded C, TM4C123 firmware and CCS/TivaWare project (planned).
+- `firmware/` — Embedded C, TM4C123 firmware and IAR Embedded Workbench project (planned; IAR is installed on the hardware owner's PC).
 - `mobile-app/` — Android application and Bluetooth client (planned).
 - `interactive-demo/` — Offline HTML educational simulation; **not** a hardware controller.
 - `hardware/` — Component checklist, fixed pin map and electrical safety guidance.
