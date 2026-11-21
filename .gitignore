@@ -1,0 +1,39 @@
+# OS/editor files
+.DS_Store
+Thumbs.db
+.vscode/*
+!.vscode/extensions.json
+.idea/
+*.swp
+*~
+# Firmware binaries and generated build artifacts
+**/Debug/
+**/Release/
+*.obj
+*.o
+*.elf
+*.out
+*.hex
+*.bin
+*.map
+*.d
+.metadata/
+**/.metadata/
+# Android/Gradle generated files
+.gradle/
+**/.gradle/
+**/build/
+local.properties
+*.apk
+*.aab
+captures/
+# Secrets and test caches
+.env
+.env.*
+!.env.example
+*.keystore
+*.jks
+__pycache__/
+.pytest_cache/
+*.pyc
+# Source files, CCS project metadata, docs and fixtures MUST remain tracked.
