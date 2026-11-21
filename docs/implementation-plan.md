@@ -1,13 +1,27 @@
 # Implementation plan / gates
 
+## Current team setup
+- Tiva C LaunchPad **and IAR Embedded Workbench for Arm** are on a teammate's Windows PC.
+- Other required hardware is not yet purchased.
+- The team collaborates in parallel via Discord and this shared GitHub repo.
+- Parallel tasks must use separate branches and pull requests. A GitHub invitation is not sufficient until the collaborator accepts it.
+
 ## M01 — Repo foundation and board bring-up
 - [x] GitHub repository created
 - [x] README initialized
 - [x] Project scaffolding and requirements documentation committed
-- [ ] Windows Code Composer Studio/TivaWare setup verified
+- [x] Toolchain plan revised to match actual **IAR** ownership
+- [ ] Teammates accept invitations and can access the repo
+- [ ] IAR installation, TM4C device/debugger configuration verified on hardware owner's PC
 - [ ] LaunchPad identified by host and power LED verified
 - [ ] Onboard LED Blink compiled, flashed and observed on the actual board
 - [ ] Bring-up evidence recorded in `docs/` (date, tool versions, result)
+
+## Independent software work while hardware is limited
+- [ ] Build **simulation-only** command/telemetry demonstration using official newline-delimited protocol
+- [ ] Draft mobile app UI states, including disconnected/pending/acknowledged status
+- [ ] Review and agree proposed STATUS? serialization before actual integration
+- [ ] Use `interactive-demo/` for standalone HTML visualizations
 
 ## M02 — Isolated low-voltage firmware tests
 - [ ] GPIO: relay control logic and door input
