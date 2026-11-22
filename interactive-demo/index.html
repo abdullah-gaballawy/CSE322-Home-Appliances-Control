@@ -211,6 +211,9 @@ code,.mono{font-family:var(--mono)}
 .phone-thermo>span{grid-column:1 / -1;color:#a7c8d3;font:.63rem var(--mono);letter-spacing:.06em}
 .phone-thermo strong{font-size:1.8rem;letter-spacing:-.06em;line-height:1;color:#dbf6f7}
 .phone-thermo small{font-size:.72rem;color:var(--green);text-align:right}
+.phoenix-sample-stale,.phone-thermo .phoenix-sample-stale{color:var(--amber);font:.7rem/1.4 var(--mono);text-align:left}
+.phone-thermo .phoenix-sample-stale{grid-column:1 / -1;padding-top:3px}
+.chart-head .chart-sample{display:grid;justify-items:end;text-align:right}
 .phone-states{display:grid;gap:2px;margin:.6rem 0;font-size:.79rem}
 .phone-states div{display:flex;justify-content:space-between;gap:5px;align-items:baseline}
 .phone-states dt{color:var(--muted)}
@@ -1079,6 +1082,13 @@ body::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:-1;ba
 .hero-spec::before{content:"";position:absolute;inset:0 0 auto;height:1px;background:linear-gradient(90deg,transparent,#7decf08a,transparent)}
 .hero-spec>div{border-right:1px solid #34445a55}
 .hero-spec strong{font-size:.83rem}
+.phoenix-jump{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1px;margin-top:15px;border:1px solid #2b445b;border-radius:11px;background:#2b445b;overflow:hidden}
+.phoenix-jump a{display:flex;align-items:center;gap:9px;min-height:48px;padding:9px 13px;background:#101d2d;color:#d8eaf8;font-size:.84rem;font-weight:600}
+.phoenix-jump a:hover{background:#163547;color:#defcfe}
+.phoenix-jump a:focus-visible{outline-offset:-4px}
+.phoenix-jump .icon:first-child{color:var(--cyan)}
+.phoenix-jump .icon:last-child{margin-left:auto;color:#90b1c7}
+@media(max-width:640px){.phoenix-jump{grid-template-columns:repeat(2,minmax(0,1fr))}.phoenix-jump a{gap:5px;padding-inline:7px;font-size:.76rem}}
 /* New operations theater */
 #command-center{max-width:1590px;position:relative;padding-block:80px 94px;border-top:0}
 #command-center::before{position:absolute;inset:20px 4% auto;content:"";height:1px;background:linear-gradient(90deg,transparent,#78c9e177,transparent)}
@@ -1215,6 +1225,983 @@ body.mythic-tour-active::after{position:fixed;inset:0;content:"";pointer-events:
 @media(prefers-reduced-motion:reduce){.hero h1 em,.hero-visual::before,.mythic-hero-label,.mythic-sweep,.mythic-circuit-svg path.live,.mythic-pulse{animation:none!important}.mythic-node,.mythic-action,.mythic-scenario-card{transition:none!important}}
 
 </style>
+<!-- Phoenix styles start -->
+<style id="phoenix-styles">
+#phoenix-room {
+  --room-border:#29384d;
+  --room-bg:#0a131f;
+  --room-text:#d8e6f3;
+  margin-bottom:16px;
+}
+#phoenix-room .phoenix-room-switcher {
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:12px;
+  padding:9px 10px 9px 17px;
+  border:1px solid var(--room-border);
+  border-radius:12px;
+  background:linear-gradient(115deg,#121f2e,#0c1523 62%);
+}
+#phoenix-room .phoenix-room-switcher>div:first-child {
+  display:flex;
+  align-items:center;
+  gap:13px;
+}
+#phoenix-room .phoenix-room-annotation {
+  color:#9bb7cb;
+  font:600 .66rem/1.35 var(--mono);
+  letter-spacing:.12em;
+}
+#phoenix-room .phoenix-room-view-label {
+  color:var(--room-text);
+  font-size:.94rem;
+  font-weight:600;
+}
+#phoenix-room .phoenix-room-modes {
+  display:flex;
+  gap:4px;
+  background:#08111d;
+  border:1px solid #24374c;
+  border-radius:8px;
+  padding:3px;
+}
+#phoenix-room button {
+  color:#cedce9;
+  border:1px solid transparent;
+  background:transparent;
+  border-radius:6px;
+  font-size:.8rem;
+  font-weight:560;
+  min-height:44px;
+}
+#phoenix-room .phoenix-room-modes button {
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  gap:7px;
+  padding:5px 11px;
+  white-space:nowrap;
+}
+#phoenix-room button:hover {
+  color:#ecfaff;
+  background:#172c3e;
+}
+#phoenix-room button[aria-pressed="true"] {
+  background:#15333f;
+  border-color:#366071;
+  color:#b4f1f7;
+}
+#phoenix-room button[aria-disabled="true"] {
+  color:#98a9ba;
+}
+#phoenix-room .phoenix-room-message {
+  margin-top:8px;
+  padding:9px 11px;
+  border:1px solid #344557;
+  border-radius:8px;
+  font-size:.84rem;
+  color:#ccdbea;
+  background:#101c2a;
+}
+#phoenix-room .phoenix-room-layout {
+  display:grid;
+  grid-template-columns:minmax(0,2.55fr) minmax(255px,1fr);
+  gap:13px;
+  margin-top:10px;
+}
+#phoenix-room .phoenix-room-scene,
+#phoenix-room .phoenix-room-inspector {
+  min-width:0;
+  overflow:hidden;
+  border:1px solid var(--room-border);
+  border-radius:13px;
+  background:var(--room-bg);
+}
+#phoenix-room .phoenix-room-scene {
+  display:grid;
+  grid-template-rows:1fr auto;
+}
+#phoenix-room .phoenix-room-stage {
+  position:relative;
+  min-width:0;
+  min-height:470px;
+  overflow:hidden;
+  background:
+    linear-gradient(#74acc215 1px,transparent 1px),
+    linear-gradient(90deg,#74acc215 1px,transparent 1px),
+    radial-gradient(ellipse at 47% 45%,#233a4a,#10202c 64%,#0a1420);
+  background-size:32px 32px,32px 32px,100% 100%;
+}
+#phoenix-room .phoenix-room-stage:focus-visible {
+  outline-offset:-3px;
+}
+#phoenix-room canvas {
+  position:absolute;
+  inset:0;
+  height:100%;
+  width:100%;
+  touch-action:none;
+  cursor:grab;
+}
+#phoenix-room canvas:active {cursor:grabbing}
+#phoenix-room .phoenix-room-stage-head {
+  position:absolute;
+  inset:15px 16px auto;
+  display:flex;
+  justify-content:space-between;
+  gap:8px;
+  pointer-events:none;
+}
+#phoenix-room .phoenix-room-stage-head span {
+  white-space:nowrap;
+}
+#phoenix-room .phoenix-room-stage-head i {
+  display:inline-block;
+  width:6px;
+  height:6px;
+  border-radius:100%;
+  margin-right:5px;
+  background:#79e6d5;
+  box-shadow:0 0 10px #79e6d588;
+  vertical-align:.1em;
+}
+#phoenix-room .phoenix-room-hotspots {
+  position:absolute;
+  inset:0;
+  pointer-events:none;
+}
+#phoenix-room .phoenix-room-hotspots button {
+  position:absolute;
+  width:44px;
+  height:44px;
+  transform:translate(-50%,-50%);
+  pointer-events:auto;
+  background:transparent;
+  border:0;
+}
+#phoenix-room .phoenix-room-hotspots button::before {
+  content:"";
+  position:absolute;
+  top:50%;
+  left:50%;
+  transform:translate(-50%,-50%);
+  width:12px;
+  height:12px;
+  border:1px solid #b6e8ee;
+  border-radius:50%;
+  background:#142f40;
+  box-shadow:0 0 0 3px #11222f9e;
+}
+#phoenix-room .phoenix-room-hotspots button[aria-pressed="true"]::before {
+  background:#a5f2ed;
+  box-shadow:0 0 0 4px #203b48,0 0 15px #6cf5e19c;
+}
+#phoenix-room .phoenix-room-point span {
+  position:absolute;
+  top:100%;
+  left:50%;
+  transform:translate(-50%,-8px);
+  width:max-content;
+  max-width:100px;
+  padding:3px 6px;
+  border:1px solid #416177;
+  border-radius:5px;
+  background:#0a1625f2;
+  color:#dcecf5;
+  font:600 .65rem/1.2 var(--mono);
+  pointer-events:none;
+  opacity:0;
+}
+#phoenix-room .phoenix-room-point[aria-pressed="true"] span,
+#phoenix-room .phoenix-room-point:focus-visible span,
+#phoenix-room .phoenix-room-point:hover span {
+  opacity:1;
+}
+#phoenix-room .phoenix-room-camera {
+  position:absolute;
+  right:13px;
+  bottom:13px;
+  display:flex;
+  gap:4px;
+  padding:4px;
+  border:1px solid #3a5265;
+  border-radius:8px;
+  background:#0b1826ed;
+}
+#phoenix-room .phoenix-room-camera button {
+  min-width:44px;
+  border:1px solid #273d50;
+  padding:0 8px;
+  font:600 .8rem var(--mono);
+}
+#phoenix-room-camera-help {
+  margin:0;
+  padding:10px 14px;
+  border-top:1px solid var(--room-border);
+  color:var(--muted);
+  font-size:.76rem;
+}
+#phoenix-room .phoenix-room-inspector {
+  padding:15px;
+  background:linear-gradient(152deg,#122031,#0b1421 70%);
+}
+#phoenix-room .phoenix-room-options {
+  display:flex;
+  flex-wrap:wrap;
+  gap:5px;
+  margin-top:9px;
+}
+#phoenix-room .phoenix-room-options button {
+  padding:2px 8px;
+  border:1px solid #304459;
+}
+#phoenix-room .phoenix-room-inspect-content {
+  margin:14px 0 12px;
+  padding:11px 0;
+  border-block:1px solid #29384b;
+}
+#phoenix-room .phoenix-room-pin {
+  color:#9ee5ec;
+  font:600 .64rem/1.35 var(--mono);
+  letter-spacing:.08em;
+}
+#phoenix-room-component {
+  margin:5px 0;
+  color:#f0f6fd;
+}
+#phoenix-room-description {
+  color:#b6c8d8;
+  font-size:.84rem;
+  min-height:3.7em;
+}
+#phoenix-room-trace {
+  display:inline-flex;
+  align-items:center;
+  gap:5px;
+  min-height:34px;
+  color:#85e0ec;
+  font-size:.76rem;
+  font-weight:600;
+}
+#phoenix-room-trace:hover {text-decoration:underline}
+#phoenix-room .phoenix-room-live {
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:8px;
+  margin-bottom:9px;
+}
+#phoenix-room .phoenix-room-live>div {
+  display:grid;
+  gap:2px;
+  min-width:0;
+  padding:7px 8px;
+  border:1px solid #273c4f;
+  border-radius:7px;
+  background:#0b1825;
+}
+#phoenix-room .phoenix-room-live span {
+  font:600 .65rem/1.3 var(--mono);
+  color:#9ab2c7;
+}
+#phoenix-room .phoenix-room-live strong {
+  font:640 .98rem/1.5 var(--mono);
+  color:#b1e9f0;
+}
+#phoenix-room[data-alarm="true"] #phoenix-room-alarm {color:#ff9b9b}
+#phoenix-room .phoenix-room-actions {
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:6px;
+}
+#phoenix-room .phoenix-room-actions button {
+  display:grid;
+  align-content:center;
+  text-align:left;
+  padding:5px 8px;
+  border:1px solid #2e4356;
+  line-height:1.35;
+}
+#phoenix-room .phoenix-room-actions strong {
+  color:#a4d8e2;
+  font:600 .68rem/1.4 var(--mono);
+}
+#phoenix-room .phoenix-room-phone {
+  margin:8px 0 0;
+  color:#aebfd0;
+  font-size:.76rem;
+  overflow-wrap:anywhere;
+}
+#phoenix-room .phoenix-room-reset { width:100%;min-height:44px;margin-top:10px }
+@media (max-width:840px) {
+  #phoenix-room .phoenix-room-layout {grid-template-columns:1fr}
+  #phoenix-room .phoenix-room-stage {min-height:clamp(345px,62vw,470px)}
+  #phoenix-room .phoenix-room-inspector {display:grid;grid-template-columns:1fr 1fr;gap:12px}
+  #phoenix-room .phoenix-room-inspect-content {margin:0;padding:0;border:0}
+  #phoenix-room .phoenix-room-phone,#phoenix-room .phoenix-room-reset {grid-column:1/-1}
+}
+@media (max-width:525px) {
+  #phoenix-room .phoenix-room-switcher {align-items:stretch;flex-direction:column;padding:9px}
+  #phoenix-room .phoenix-room-switcher>div:first-child {justify-content:space-between;padding:2px 4px}
+  #phoenix-room .phoenix-room-modes button {flex:1}
+  #phoenix-room .phoenix-room-stage {min-height:345px}
+  #phoenix-room .phoenix-room-stage-head {inset:10px 10px auto}
+  #phoenix-room .phoenix-room-camera {right:7px;bottom:7px}
+  #phoenix-room .phoenix-room-inspector {grid-template-columns:1fr}
+  #phoenix-room .phoenix-room-inspect-content {border-block:1px solid #29384b;padding:8px 0}
+  #phoenix-room-description {min-height:initial}
+  #phoenix-room .phoenix-room-live {margin-bottom:0}
+}
+
+#firmware-xray {
+  --xray-ink: #0b1221;
+  --xray-border: #28344f;
+  --xray-accent: #b8a8ff;
+  color: var(--text);
+  scroll-margin-top: 1.5rem;
+  margin-top: clamp(4rem, 8vw, 7rem);
+}
+#firmware-xray .xray-heading {
+  display: grid;
+  grid-template-columns: 1.3fr 1fr;
+  align-items: end;
+  gap: 1.5rem;
+  margin-bottom: clamp(1.35rem, 3vw, 2.4rem);
+}
+#firmware-xray .xray-heading .eyebrow {
+  color: var(--xray-accent);
+  margin-bottom: .65rem;
+}
+#firmware-xray .xray-heading .muted { max-width: 39rem; justify-self: end; }
+#firmware-xray .xray-console { background: var(--xray-ink); border-color: var(--xray-border); }
+#firmware-xray .xray-toolbar,
+#firmware-xray .xray-controls,
+#firmware-xray .xray-trace-panel { padding: .95rem clamp(.8rem, 2vw, 1.8rem); }
+#firmware-xray .xray-toolbar {
+  display: grid;
+  grid-template-columns: minmax(11rem, 1fr) minmax(0, auto) minmax(9rem, 1fr);
+  gap: .9rem;
+  align-items: center;
+  border-bottom: 1px solid var(--xray-border);
+}
+#firmware-xray .xray-instrument { display: flex; align-items: center; gap: .7rem; min-width: 0; }
+#firmware-xray .xray-instrument-mark,
+#firmware-xray .xray-cpu-icon {
+  width: 2.5rem;
+  height: 2.5rem;
+  display: grid;
+  place-items: center;
+  flex: 0 0 auto;
+  border: 1px solid #655586;
+  border-radius: 8px;
+  background: #221d39;
+  color: var(--xray-accent);
+  font-size: 1.25rem;
+}
+#firmware-xray .xray-instrument strong { display: block; font-size: .85rem; }
+#firmware-xray .xray-instrument p,
+#firmware-xray .xray-caption,
+#firmware-xray .xray-inspector-head > span:last-child,
+#firmware-xray .xray-clock > span:last-child,
+#firmware-xray .xray-trace-title > span {
+  color: var(--muted);
+  font: 600 .65rem/1.4 var(--mono);
+  letter-spacing: .07em;
+}
+#firmware-xray .xray-clock {
+  justify-self: end;
+  display: grid;
+  gap: .17rem;
+  color: var(--xray-accent);
+  text-align: right;
+  font: 600 .85rem/1.4 var(--mono);
+  white-space: nowrap;
+}
+#firmware-xray .xray-traces,
+#firmware-xray .xray-register-tabs { display: flex; flex-wrap: wrap; gap: .25rem; }
+#firmware-xray .xray-traces button,
+#firmware-xray .xray-register-tabs button {
+  min-height: 44px;
+  padding: .3rem .7rem;
+  border: 1px solid transparent;
+  border-radius: 7px;
+  background: transparent;
+  color: #c8d2e8;
+  font-size: .82rem;
+  font-weight: 650;
+}
+#firmware-xray .xray-traces button:hover,
+#firmware-xray .xray-register-tabs button:hover { background: #171e34; }
+#firmware-xray .xray-traces button[aria-pressed=true],
+#firmware-xray .xray-register-tabs button[aria-pressed=true] {
+  color: #e1d8ff;
+  border-color: #66538c;
+  background: #251f3e;
+}
+#firmware-xray .xray-desk { display: grid; grid-template-columns: minmax(0, 1.63fr) minmax(275px, 1fr); }
+#firmware-xray .xray-schematic,
+#firmware-xray .xray-registers { min-width: 0; padding: clamp(.75rem, 2vw, 1.75rem); }
+#firmware-xray .xray-schematic {
+  background: radial-gradient(ellipse at 50% 43%, #1b1937a8, transparent 64%), radial-gradient(circle, #4e638b62 1px, transparent 1px) 0 0 / 16px 16px, #0d1728;
+}
+#firmware-xray .xray-caption,
+#firmware-xray .xray-inspector-head,
+#firmware-xray .xray-trace-title { display: flex; align-items: baseline; justify-content: space-between; gap: .7rem; }
+#firmware-xray .xray-caption { margin-bottom: .8rem; }
+#firmware-xray .xray-rail { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(.3rem, 1.55vw, 1.25rem); }
+#firmware-xray .xray-node {
+  position: relative;
+  display: grid;
+  align-content: center;
+  text-align: left;
+  gap: .24rem;
+  min-width: 0;
+  min-height: 3.75rem;
+  padding: .45rem clamp(.35rem, 1.2vw, .8rem);
+  border: 1px solid #394863;
+  border-radius: 8px;
+  background: #112034;
+  color: #eff4ff;
+  line-height: 1.14;
+  transition: background .2s, border-color .2s;
+}
+#firmware-xray .xray-node:hover,
+#firmware-xray .xray-node[aria-pressed=true] { border-color: #9b85c9; background: #20213c; }
+#firmware-xray .xray-node[data-active=true] { border-color: var(--cyan); background: #123247; box-shadow: inset 3px 0 0 var(--cyan); }
+#firmware-xray .xray-node[data-active=true] small { color: #8eecf1; }
+#firmware-xray .xray-node[data-active=true]::after {
+  content: '';
+  height: 2px;
+  width: 25%;
+  position: absolute;
+  bottom: 0;
+  left: 5%;
+  background: linear-gradient(90deg, #60e4ee00, var(--cyan));
+  animation: xray-packet .4s ease-out both;
+}
+#firmware-xray .xray-node small,
+#firmware-xray .xray-return small { color: #a7b8d4; font: 600 .62rem/1.27 var(--mono); }
+#firmware-xray .xray-node strong,
+#firmware-xray .xray-return strong { font-size: .91rem; }
+#firmware-xray .xray-link .xray-node + .xray-node::before {
+  content: '→';
+  position: absolute;
+  right: 100%;
+  top: 50%;
+  transform: translateY(-50%);
+  color: #90a4c7;
+  text-align: center;
+  width: clamp(.3rem, 1.55vw, 1.25rem);
+  font: 700 .75rem/1 var(--mono);
+}
+#firmware-xray .xray-link .xray-node[data-active=true]::before { color: var(--cyan); }
+#firmware-xray .xray-spine { display: flex; align-items: center; justify-content: center; gap: .42rem; height: 1.1rem; }
+#firmware-xray .xray-spine span { width: 22%; height: 1px; background: #465476; }
+#firmware-xray .xray-spine i { width: 5px; height: 5px; transform: rotate(45deg); background: #a68ed7; }
+#firmware-xray .xray-schematic[data-signal=active] .xray-spine i { background: var(--cyan); animation: xray-pulse .45s ease-out; }
+@keyframes xray-pulse { from { box-shadow: 0 0 0 4px #60e4ee60; } to { box-shadow: 0 0 0 0 #60e4ee00; } }
+@keyframes xray-packet { from { left: 5%; opacity: .45; } to { left: 65%; opacity: 0; } }
+#firmware-xray .xray-cpu {
+  width: min(100%, 440px);
+  margin-inline: auto;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: center;
+  gap: .6rem;
+  border-color: #645681;
+  background: #1a1b32;
+}
+#firmware-xray .xray-cpu span:nth-child(2) { display: grid; gap: .18rem; }
+#firmware-xray .xray-cpu-icon { width: 2.25rem; height: 2.25rem; }
+#firmware-xray .xray-cpu code { color: #d2c7fd; font-size: .68rem; overflow-wrap: anywhere; }
+#firmware-xray .xray-endpoints { margin-top: .55rem; }
+#firmware-xray .xray-endpoints .xray-node { background: #142036; }
+#firmware-xray .xray-endpoints .xray-node[data-active=true] { background: #123247; }
+#firmware-xray .xray-return {
+  display: flex;
+  align-items: center;
+  gap: .4rem;
+  min-width: 0;
+  line-height: 1.14;
+  color: #bfd2eb;
+  padding: .3rem;
+}
+#firmware-xray .xray-return > span:first-child { color: var(--cyan); }
+#firmware-xray .xray-return > span:last-child { display: grid; gap: .25rem; }
+#firmware-xray .xray-event {
+  margin-top: .85rem;
+  border: 1px solid #354762;
+  border-radius: 8px;
+  background: #091322;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: .3rem .65rem;
+  padding: .52rem .65rem;
+}
+#firmware-xray .xray-event > span { color: #8ce8f0; font: 650 .68rem/1.4 var(--mono); }
+#firmware-xray .xray-event > strong { font-size: .83rem; line-height: 1.35; font-weight: 550; overflow-wrap: anywhere; min-width: 0; }
+#firmware-xray .xray-registers { border-left: 1px solid var(--xray-border); background: #101829; }
+#firmware-xray .xray-inspector-head { margin-bottom: .45rem; }
+#firmware-xray .xray-inspector-head .eyebrow { color: var(--xray-accent); }
+#firmware-xray .xray-register-tabs { margin: .3rem 0 .75rem; }
+#firmware-xray .xray-register-tabs button { padding-inline: .55rem; }
+#firmware-xray .xray-registers h3 { margin: 0 0 .5rem; font-size: 1.08rem; }
+#firmware-xray .xray-registers > p { color: #bec8dd; font-size: .87rem; line-height: 1.43; }
+#firmware-xray .xray-register-body { display: grid; gap: .45rem; margin-top: .7rem; }
+#firmware-xray .xray-register-row {
+  display: grid;
+  grid-template-columns: minmax(4.1rem, .7fr) minmax(0, 1.6fr);
+  align-items: baseline;
+  gap: .45rem;
+  min-width: 0;
+  border-bottom: 1px solid #2d3a53;
+  padding: .36rem 0;
+}
+#firmware-xray .xray-register-row dt { color: #aebbd8; font: 600 .68rem/1.4 var(--mono); }
+#firmware-xray .xray-register-row dd { margin: 0; color: #e0d7ff; font: 600 .75rem/1.4 var(--mono); overflow-wrap: anywhere; }
+#firmware-xray .xray-registers .xray-source { margin-top: .62rem; font-size: .77rem; overflow-wrap: anywhere; }
+#firmware-xray .xray-source code { color: #acf1f3; }
+#firmware-xray .xray-source-notes { margin-top: .25rem; font-size: .77rem; color: #c4cfe2; overflow-wrap: anywhere; }
+#firmware-xray .xray-source-notes summary { width: fit-content; padding-block: .3rem; text-decoration: underline; text-underline-offset: .19em; }
+#firmware-xray .xray-controls {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: .45rem;
+  border-bottom: 1px solid var(--xray-border);
+}
+#firmware-xray .xray-controls .btn { min-height: 44px; }
+#firmware-xray .xray-controls .btn[aria-disabled=true] { opacity: .52; cursor: default; }
+#firmware-xray .xray-controls .btn:not(.btn-primary)[aria-disabled=true]:hover { background: #111b2a; color: #e8effa; border-color: #35465d; }
+#firmware-xray .xray-controls .btn-primary[aria-disabled=true]:hover { background: var(--cyan); color: #071920; border-color: var(--cyan); }
+#firmware-xray .xray-speed { display: flex; align-items: center; gap: .4rem; color: var(--muted); font-size: .82rem; margin-inline-start: auto; }
+#firmware-xray .xray-speed select { min-height: 44px; }
+#firmware-xray .xray-trace-panel { border-top: 1px solid var(--xray-border); }
+#firmware-xray .xray-trace-title { margin-bottom: .6rem; }
+#firmware-xray .xray-trace-title h3 { font-size: 1.05rem; }
+#firmware-xray .xray-trace-panel ol { list-style: none; padding: 0; display: grid; gap: .2rem; }
+#firmware-xray .xray-trace-panel li {
+  display: grid;
+  grid-template-columns: 6.6rem 6.15rem minmax(0, 1fr);
+  align-items: baseline;
+  gap: .28rem .65rem;
+  padding: .33rem .4rem;
+  border-bottom: 1px solid #27354c;
+  font-size: .83rem;
+  line-height: 1.35;
+  min-width: 0;
+}
+#firmware-xray .xray-trace-panel li:first-child { background: #15243a; border-radius: 5px; }
+#firmware-xray .xray-trace-panel li > time,
+#firmware-xray .xray-trace-panel li > strong { color: #b5cee7; font: 600 .69rem/1.4 var(--mono); }
+#firmware-xray .xray-trace-panel li > strong { color: var(--cyan); }
+#firmware-xray .xray-trace-panel li > span { color: #d6e1f5; overflow-wrap: anywhere; }
+@media (max-width: 880px) {
+  #firmware-xray .xray-toolbar { grid-template-columns: minmax(0, 1fr) auto; }
+  #firmware-xray .xray-traces { grid-row: 2; grid-column: 1 / -1; }
+}
+@media (max-width: 690px) {
+  #firmware-xray .xray-heading,
+  #firmware-xray .xray-desk { grid-template-columns: minmax(0, 1fr); }
+  #firmware-xray .xray-heading { gap: .5rem; }
+  #firmware-xray .xray-heading .muted { justify-self: start; }
+  #firmware-xray .xray-registers { border-left: 0; border-top: 1px solid var(--xray-border); }
+  #firmware-xray .xray-trace-panel li { grid-template-columns: 6.6rem minmax(0, 1fr); }
+  #firmware-xray .xray-trace-panel li > span { grid-column: 1 / -1; }
+}
+@media (max-width: 420px) {
+  #firmware-xray .xray-link .xray-node + .xray-node::before { content: ''; }
+  #firmware-xray .xray-node strong,
+  #firmware-xray .xray-return strong { font-size: .77rem; }
+  #firmware-xray .xray-node small,
+  #firmware-xray .xray-return small { font-size: .57rem; }
+  #firmware-xray .xray-caption { line-height: 1.3; }
+  #firmware-xray .xray-cpu code { font-size: .6rem; }
+  #firmware-xray .xray-controls { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  #firmware-xray .xray-controls .btn { padding-inline: .3rem; font-size: .76rem; }
+  #firmware-xray .xray-speed { gap: .28rem; margin-inline-start: 0; font-size: .74rem; }
+  #firmware-xray .xray-speed select { padding-inline: .4rem; }
+}
+@media (prefers-reduced-motion: reduce) {
+  #firmware-xray .xray-node { transition: none; }
+  #firmware-xray .xray-spine i { animation: none !important; }
+  #firmware-xray .xray-node[data-active=true]::after { display: none; }
+}
+
+#failure-lab {
+  margin-top: clamp(38px, 7vw, 92px);
+  padding-top: clamp(24px, 5vw, 56px);
+  border-top: 1px solid #28384b;
+  scroll-margin-top: 85px;
+  --fault-grid: #25384a;
+  --fault-metal: #121f30;
+  --fault-casing: #0a1320;
+}
+#failure-lab .fault-workbench {
+  overflow: hidden;
+  display: grid;
+  grid-template-columns: minmax(210px, .36fr) minmax(0, 1fr);
+  min-width: 0;
+  border: 1px solid #344b62;
+  border-radius: 18px;
+  background: radial-gradient(ellipse at 85% 5%, #1b2c46 0%, transparent 49%), #101a29;
+  box-shadow: 0 22px 70px #03091466;
+}
+#failure-lab .fault-cases {
+  min-width: 0;
+  padding: 22px 14px 20px;
+  background: linear-gradient(160deg, #101d2a, #0b1422);
+  border-right: 1px solid var(--fault-grid);
+}
+#failure-lab .fault-cases > .fault-mono { padding: 0 10px 11px; }
+#failure-lab .fault-mono,
+#failure-lab .fault-clock {
+  color: #a5bdce;
+  font: 650 .69rem/1.35 var(--mono);
+  letter-spacing: .07em;
+  text-transform: uppercase;
+}
+#failure-lab .fault-case {
+  appearance: none;
+  width: 100%;
+  display: grid;
+  grid-template-columns: 31px minmax(0, 1fr);
+  align-items: center;
+  gap: 9px;
+  min-height: 51px;
+  margin: 2px 0;
+  padding: 7px 8px;
+  border: 1px solid transparent;
+  border-radius: 8px;
+  background: transparent;
+  text-align: left;
+  color: var(--text);
+  cursor: pointer;
+}
+#failure-lab .fault-case:hover { background: #172638; }
+#failure-lab .fault-case[aria-pressed="true"] {
+  background: linear-gradient(105deg, #243848, #192738);
+  border-color: #4f687c;
+  box-shadow: inset 2px 0 var(--amber);
+}
+#failure-lab .fault-case code {
+  align-self: center;
+  padding: 4px 2px;
+  border: 1px solid #405ba0;
+  border-radius: 4px;
+  text-align: center;
+  color: #c5b3ff;
+  font: 650 .71rem/1.1 var(--mono);
+}
+#failure-lab .fault-case[aria-pressed="true"] code { border-color: #9a7550; color: #ffe0af; }
+#failure-lab .fault-case strong { font-size: .84rem; line-height: 1.24; }
+#failure-lab .fault-cases-note { margin: 16px 10px 0; color: #a4b2c8; font-size: .76rem; }
+#failure-lab .fault-station { min-width: 0; padding: clamp(16px, 3vw, 31px); }
+#failure-lab .fault-topline { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+#failure-lab .fault-sim {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  flex: none;
+  padding: 4px 7px;
+  border: 1px solid #407e6e;
+  border-radius: 4px;
+  color: #b2f0d6;
+  font: 650 .64rem/1.22 var(--mono);
+  letter-spacing: .07em;
+}
+#failure-lab .fault-sim i { width: 6px; height: 6px; border-radius: 50%; background: #7ee8b9; }
+#failure-lab .fault-description h3 { margin: 10px 0 6px; color: #eef7ff; font-size: clamp(1.6rem, 2.7vw, 2.42rem); line-height: 1.1; }
+#failure-lab .fault-description p { margin: 0; max-width: 65ch; color: #bdcad9; line-height: 1.55; }
+#failure-lab .fault-settings,
+#failure-lab .fault-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  min-width: 0;
+}
+#failure-lab .fault-settings { margin: 19px 0 10px; }
+#failure-lab .fault-settings label {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  max-width: 100%;
+  color: #b8ccdd;
+  font-size: .77rem;
+}
+#failure-lab .fault-settings select {
+  min-height: 44px;
+  max-width: 100%;
+  padding: 0 7px;
+  color: #e9f6ff;
+  border: 1px solid #456174;
+  border-radius: 6px;
+  background: #101a28;
+  font: 650 .74rem var(--mono);
+}
+#failure-lab .fault-actions .btn { min-height: 44px; padding: 8px 11px; }
+#failure-lab button:focus-visible, #failure-lab select:focus-visible {
+  outline: 2px solid var(--cyan);
+  outline-offset: 2px;
+}
+#failure-lab .fault-hint { margin: 8px 0 17px; font-size: .76rem; color: #a9bbcd; }
+#failure-lab .fault-checkpoint {
+  padding: 11px 14px 12px;
+  border: 1px solid var(--fault-grid);
+  border-radius: 8px;
+  background: linear-gradient(105deg, #132838, #152235);
+}
+#failure-lab .fault-checkpoint-meta { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 6px; }
+#failure-lab .fault-clock { color: #9cebf0; font-size: .72rem; white-space: nowrap; }
+#failure-lab .fault-checkpoint strong { display: block; font-size: .91rem; }
+#failure-lab .fault-checkpoint p { margin: 4px 0 0; color: #c2d0db; font-size: .81rem; overflow-wrap: anywhere; }
+#failure-lab .fault-instruments {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, .96fr);
+  gap: 12px;
+  margin-top: 13px;
+}
+#failure-lab .fault-ledger,
+#failure-lab .fault-comparison,
+#failure-lab .fault-wave,
+#failure-lab .fault-trace {
+  min-width: 0;
+  border: 1px solid var(--fault-grid);
+  border-radius: 8px;
+  padding: 12px 13px;
+  background: var(--fault-casing);
+}
+#failure-lab .fault-instrument-head { display: flex; align-items: baseline; flex-wrap: wrap; gap: 4px 9px; justify-content: space-between; margin: 0 0 9px; }
+#failure-lab .fault-instrument-head h4 { margin: 0; color: #e5f2fc; font-size: .85rem; }
+#failure-lab .fault-instrument-head code { color: #9ee7ea; font-size: .72rem; overflow-wrap: anywhere; }
+#failure-lab #fault-stages, #failure-lab #fault-events { list-style: none; margin: 0; padding: 0; }
+#failure-lab #fault-stages li {
+  position: relative;
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 6px;
+  min-height: 24px;
+  padding: 4px 0 4px 15px;
+  border-top: 1px solid #213145;
+  color: #adbed0;
+  font-size: .74rem;
+}
+#failure-lab #fault-stages li::before {
+  content: "";
+  position: absolute;
+  top: 10px;
+  left: 1px;
+  width: 5px;
+  height: 5px;
+  border: 1px solid #60758a;
+  border-radius: 50%;
+}
+#failure-lab #fault-stages li[data-reached="true"] { color: #e2f6ff; }
+#failure-lab #fault-stages li[data-reached="true"]::before {
+  background: #7fe7ea;
+  border-color: #7fe7ea;
+  box-shadow: 0 0 10px #7fe7ea55;
+}
+#failure-lab #fault-stages time, #failure-lab #fault-events time { color: #91aabe; font: .69rem var(--mono); }
+#failure-lab #fault-line-detail,
+#failure-lab #fault-freshness,
+#failure-lab #fault-wave-summary { min-height: 2.2em; margin: 7px 0 0; color: #b2c6d8; font-size: .75rem; }
+#failure-lab #fault-line-detail[data-dropped="true"],
+#failure-lab #fault-freshness[data-stale="true"] { color: #f4c488; }
+#failure-lab .fault-comparison dl { margin: 0; }
+#failure-lab .fault-comparison dl > div {
+  display: grid;
+  grid-template-columns: minmax(84px, 1fr) repeat(2, minmax(0, .85fr));
+  align-items: baseline;
+  gap: 5px;
+  min-height: 24px;
+  padding: 4px 0;
+  border-top: 1px solid #213145;
+}
+#failure-lab .fault-comparison dt { color: #aec1d3; font-size: .75rem; }
+#failure-lab .fault-comparison dd { margin: 0; color: #f2f8fc; font: 600 .71rem/1.4 var(--mono); overflow-wrap: anywhere; }
+#failure-lab .fault-comparison dd[data-mismatch="true"],
+#failure-lab .fault-comparison dd[data-stale="true"] { color: #ffd6a2; }
+#failure-lab .fault-comparison .btn { margin-top: 9px; min-height: 44px; font-size: .73rem; }
+#failure-lab .fault-wave, #failure-lab .fault-trace { margin-top: 12px; }
+#failure-lab .fault-wave svg { width: 100%; max-height: 155px; }
+#failure-lab .fault-wave-guides { fill: none; stroke: #31445c; stroke-dasharray: 2 5; }
+#failure-lab .fault-wave-labels { fill: #b3c3d7; font: 13px var(--mono); }
+#failure-lab .fault-wave-raw,
+#failure-lab .fault-wave-accepted { fill: none; stroke-width: 2.5; vector-effect: non-scaling-stroke; }
+#failure-lab .fault-wave-raw { stroke: #eac08c; }
+#failure-lab .fault-wave-accepted { stroke: #75e7e5; }
+#failure-lab #fault-events { max-height: 205px; overflow: auto; }
+#failure-lab #fault-events li { display: grid; grid-template-columns: 93px minmax(0, 1fr); gap: 8px; padding: 6px 0; border-top: 1px solid #213145; align-items: baseline; }
+#failure-lab #fault-events li.fault-empty { display: block; color: #aebfd3; padding: 7px 0; font-size: .78rem; }
+#failure-lab #fault-events strong { color: #b3eaf2; font-size: .75rem; }
+#failure-lab #fault-events [data-kind="fault"] strong { color: #f6cb93; }
+#failure-lab #fault-events p { margin: 0; color: #b9c9d8; font-size: .74rem; overflow-wrap: anywhere; }
+#failure-lab .fault-note { margin-top: 12px; color: #a9b9ca; font-size: .79rem; }
+
+@media (max-width: 960px) {
+  #failure-lab .fault-workbench { grid-template-columns: minmax(185px, .32fr) minmax(0, 1fr); }
+  #failure-lab .fault-instruments { grid-template-columns: minmax(0, 1fr); }
+}
+@media (max-width: 740px) {
+  #failure-lab .fault-workbench { grid-template-columns: minmax(0, 1fr); }
+  #failure-lab .fault-cases { padding: 13px 10px 11px; border-right: 0; border-bottom: 1px solid var(--fault-grid); }
+  #failure-lab #fault-case-list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 3px; }
+  #failure-lab .fault-case { min-height: 45px; }
+  #failure-lab .fault-cases-note { margin-top: 8px; }
+}
+@media (max-width: 460px) {
+  #failure-lab .fault-case { grid-template-columns: 25px minmax(0, 1fr); gap: 5px; padding-inline: 5px; }
+  #failure-lab .fault-case strong { font-size: .76rem; }
+  #failure-lab #fault-events li { grid-template-columns: 80px minmax(0, 1fr); gap: 5px; }
+  #failure-lab #fault-events time { font-size: .63rem; }
+}
+
+.phoenix-professor {
+  margin-top: clamp(54px, 9vw, 134px);
+  border-top: 1px solid #294352;
+  padding-top: clamp(26px, 5vw, 66px);
+}
+.phoenix-pro-heading { margin-bottom: 22px; }
+.phoenix-pro-heading h3 {
+  margin: .25em 0;
+  font-size: clamp(2rem, 4.4vw, 4rem);
+  font-weight: 640;
+  letter-spacing: -.06em;
+}
+.phoenix-pro-heading > p:last-child { color: var(--muted); max-width: 65ch; }
+.phoenix-pro-stage {
+  --pro-surface: #102030;
+  --pro-line: #304c62;
+  min-width: 0;
+  border: 1px solid var(--pro-line);
+  border-radius: 22px;
+  background: radial-gradient(ellipse at 75% 22%, #162e45, transparent 62%), #0b1321;
+  padding: clamp(12px, 3.2vw, 42px);
+  box-shadow: 0 22px 56px #03070e77;
+}
+.phoenix-pro-stage:fullscreen {
+  border: 0;
+  border-radius: 0;
+  padding: max(16px, 4vh) max(16px, 5vw);
+  overflow: auto;
+}
+.phoenix-pro-stage.phoenix-pro-expanded {
+  position: fixed;
+  z-index: 60;
+  inset: 0;
+  border-radius: 0;
+  overflow: auto;
+}
+.phoenix-pro-status { display: flex; flex-wrap: wrap; gap: 8px 16px; align-items: center; color: #cadfea; }
+.phoenix-pro-status > span:first-child { display: inline-flex; align-items: center; gap: 8px; color: #88dbe0; font: 650 .75rem var(--mono); letter-spacing: .1em; }
+.phoenix-pro-status > span:nth-child(2) { font-size: .83rem; }
+.phoenix-pro-status .phoenix-pro-elapsed { margin-left: auto; font: .79rem var(--mono); color: #b0c8db; }
+.phoenix-pro-status time { color: var(--cyan); }
+.phoenix-pro-stage .btn { min-height: 44px; }
+#professor-progress {
+  appearance: none;
+  width: 100%;
+  height: 4px;
+  border: 0;
+  border-radius: 8px;
+  background: #263b50;
+  margin: 13px 0 17px;
+  overflow: hidden;
+}
+#professor-progress::-webkit-progress-bar { background: #263b50; }
+#professor-progress::-webkit-progress-value { background: linear-gradient(90deg, #6db9e1, #5be3dd); }
+#professor-progress::-moz-progress-bar { background: linear-gradient(90deg, #6db9e1, #5be3dd); }
+.phoenix-pro-frame { display: grid; grid-template-columns: minmax(0, .78fr) minmax(0, 1.22fr); gap: clamp(15px, 3vw, 40px); align-items: center; }
+.phoenix-pro-story { min-width: 0; }
+.phoenix-pro-story h4 { font-size: clamp(1.8rem, 3.25vw, 3.35rem); line-height: 1.05; letter-spacing: -.046em; margin: .24em 0 .42em; text-wrap: balance; }
+.phoenix-pro-story > p:not(.eyebrow) { color: #cad6e6; max-width: 50ch; }
+.phoenix-pro-next { display: flex; flex-wrap: wrap; column-gap: 10px; align-items: baseline; margin-top: 16px; font-size: .86rem; }
+.phoenix-pro-next span { color: var(--violet); font: 600 .66rem var(--mono); letter-spacing: .1em; }
+.phoenix-pro-next strong { color: #d5daf2; }
+.phoenix-pro-visual { min-width: 0; border: 1px solid #385971; border-radius: 14px; overflow: hidden; background: radial-gradient(ellipse at 62% 31%, #233c4b, #112338 58%, #0b1727); }
+.phoenix-pro-visual svg { width: 100%; max-height: 295px; }
+.phoenix-pro-door-open, .phoenix-pro-beam { opacity: 0; transition: opacity .25s ease; }
+.phoenix-pro-door-shut, .phoenix-pro-bulb, .phoenix-pro-socket, .phoenix-pro-switch { transition: opacity .25s, fill .25s; }
+.phoenix-pro-visual[data-door="true"] .phoenix-pro-door-shut { opacity: 0; }
+.phoenix-pro-visual[data-door="true"] .phoenix-pro-door-open,
+.phoenix-pro-visual[data-lamp="true"] .phoenix-pro-beam { opacity: 1; }
+.phoenix-pro-visual[data-lamp="true"] .phoenix-pro-bulb { fill: #ffdd9d; }
+.phoenix-pro-visual[data-plug="true"] .phoenix-pro-socket { fill: #70efaa; }
+.phoenix-pro-visual[data-manual="true"] .phoenix-pro-switch { fill: #67e4b8; }
+.phoenix-pro-visual [data-pro-device][data-highlight="true"] { filter: drop-shadow(0 0 5px #78eff0); }
+.phoenix-pro-stage[data-in-view="true"] .phoenix-pro-visual[data-active="true"] .phoenix-pro-wire { animation: phoenix-pro-wire .65s linear infinite; }
+@keyframes phoenix-pro-wire { to { stroke-dashoffset: -20; } }
+.phoenix-pro-activity {
+  padding: 8px 12px;
+  min-height: 55px;
+  background: #0b1829;
+  border-top: 1px solid var(--pro-line);
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  font-size: .8rem;
+}
+.phoenix-pro-activity span { color: var(--violet); font: 650 .69rem var(--mono); flex: none; }
+.phoenix-pro-activity strong { font-weight: 520; overflow-wrap: anywhere; }
+.phoenix-pro-state { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); }
+.phoenix-pro-state > div { padding: 7px clamp(3px, 1vw, 12px); border: 1px solid var(--pro-line); border-width: 1px 1px 0 0; }
+.phoenix-pro-state > div:last-child { border-right: 0; }
+.phoenix-pro-state span, .phoenix-pro-state b { display: block; }
+.phoenix-pro-state span { font-size: .72rem; color: #b5c9dc; }
+.phoenix-pro-state b { font-size: .82rem; }
+.phoenix-pro-visual[data-alarm="true"] [data-pro-value="alarm"] { color: var(--red); }
+.phoenix-pro-scenes { display: grid; grid-template-columns: repeat(8, minmax(0, 1fr)); gap: 5px; padding: 0; margin: 19px 0 11px; list-style: none; }
+.phoenix-pro-scenes button {
+  background: #101d2c;
+  border: 1px solid #2e435d;
+  border-radius: 7px;
+  color: #c5d5e5;
+  padding: 7px 8px;
+  width: 100%;
+  height: 100%;
+  min-height: 46px;
+  text-align: left;
+  font-size: .78rem;
+  line-height: 1.2;
+}
+.phoenix-pro-scenes button span { display: block; color: #9cb8cd; font: .67rem var(--mono); margin-bottom: 4px; }
+.phoenix-pro-scenes button:hover, .phoenix-pro-scenes button[aria-current="step"] { border-color: #68c9d5; background: #1a3849; color: #d5f4f8; }
+.phoenix-pro-controls, .phoenix-pro-notes { display: flex; flex-wrap: wrap; align-items: start; gap: 7px 10px; }
+.phoenix-pro-controls { margin: 0 0 17px; }
+.phoenix-pro-notes { margin-top: 17px; padding-top: 9px; border-top: 1px solid #2c465d; }
+.phoenix-pro-notes details { flex: 1 1 310px; min-width: 0; }
+.phoenix-pro-notes summary { cursor: pointer; min-height: 44px; padding-block: 10px; color: #e3f1f9; font-weight: 625; }
+.phoenix-pro-notes p { font-size: .87rem; color: #c5d6e4; max-width: 63ch; }
+.phoenix-pro-notes p + p { margin-top: 6px; color: var(--cyan); }
+.phoenix-pro-keyboard { margin: 9px 0 0; font-size: .75rem; color: #a9c0d4; }
+.phoenix-pro-summary { padding: 12px 15px; margin-top: 17px; background: #142337; border: 1px solid #3c5269; border-radius: 10px; }
+.phoenix-pro-summary h4 { font-size: 1.33rem; margin: 0 0 9px; }
+.phoenix-pro-summary dl { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+.phoenix-pro-summary dt { color: var(--cyan); font-weight: 620; font-size: .87rem; }
+.phoenix-pro-summary dd { margin: 4px 0 0; font-size: .83rem; color: #c4d6e4; }
+@media (max-width: 1020px) { .phoenix-pro-scenes { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+@media (max-width: 740px) {
+  .phoenix-pro-frame, .phoenix-pro-summary dl { grid-template-columns: 1fr; }
+  .phoenix-pro-story h4 { text-wrap: unset; }
+  .phoenix-pro-next { margin-top: 9px; }
+}
+@media (max-width: 450px) {
+  .phoenix-pro-stage { border-radius: 13px; }
+  .phoenix-pro-scenes { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .phoenix-pro-status { gap: 5px 8px; }
+  .phoenix-pro-status > span:first-child { font-size: .65rem; letter-spacing: 0; }
+  .phoenix-pro-status .phoenix-pro-elapsed { font-size: .66rem; }
+  .phoenix-pro-status button { flex-basis: auto; min-height: 44px; }
+  .phoenix-pro-state b { font-size: .74rem; overflow-wrap: anywhere; }
+  .phoenix-pro-activity { font-size: .77rem; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .phoenix-pro-stage .phoenix-pro-visual[data-active="true"] .phoenix-pro-wire { animation: none; }
+}
+</style>
+<!-- Phoenix styles end -->
 </head>
 <body id="top">
 <a class="skip" href="#main">Skip to content</a>
@@ -1256,7 +2243,7 @@ body.mythic-tour-active::after{position:fixed;inset:0;content:"";pointer-events:
   <div class="mast-inner">
     <a href="#top" class="brand"><span class="brand-mark"><svg class="icon"><use href="#i-chip"/></svg></span><span>CSE322 <b> / </b> EMBEDDED SYSTEMS</span></a>
     <nav aria-label="Primary"><a href="#architecture">Architecture</a><a href="#twin">Digital twin</a><a href="#protocol">Protocol</a><a href="#scenarios">Scenarios</a><a href="#roadmap">Roadmap</a></nav>
-    <details id="mobile-nav"><summary>Sections</summary><nav aria-label="Sections"><button id="mythic-mobile-actions" type="button" aria-haspopup="dialog">Quick actions</button><a href="#architecture">Architecture</a><a href="#twin">Digital twin</a><a href="#firmware">Firmware</a><a href="#protocol">Protocol lab</a><a href="#application">Mobile app</a><a href="#scenarios">Scenarios</a><a href="#flow">Data flow</a><a href="#hardware">Hardware</a><a href="#roadmap">Roadmap</a><a href="#learn">Engineering concepts</a></nav></details>
+    <details id="mobile-nav"><summary>Sections</summary><nav aria-label="Sections"><button id="mythic-mobile-actions" type="button" aria-haspopup="dialog">Quick actions</button><a href="#architecture">Architecture</a><a href="#twin">Digital twin</a><a href="#firmware">Firmware</a><a href="#firmware-xray">Firmware X-Ray</a><a href="#protocol">Protocol lab</a><a href="#failure-lab">Failure lab</a><a href="#application">Mobile app</a><a href="#scenarios">Scenarios</a><a href="#flow">Data flow</a><a href="#hardware">Hardware</a><a href="#roadmap">Roadmap</a><a href="#learn">Engineering concepts</a><a href="#professor">Professor mode</a></nav></details>
     <a class="mast-demo" href="#demo"><svg class="icon"><use href="#i-play"/></svg> Full demo</a>
   </div>
 </header>
@@ -1264,11 +2251,11 @@ body.mythic-tour-active::after{position:fixed;inset:0;content:"";pointer-events:
 <section class="hero section" aria-labelledby="hero-title">
   <div class="hero-grid">
     <div class="hero-copy">
-      <p class="eyebrow hero-kicker"><span></span> ELECTRONICS LAB <i></i> FALL 2026</p>
+      <p class="eyebrow hero-kicker"><span></span> MYTHIC V2 <i></i> OFFLINE SIMULATION</p>
       <h1 id="hero-title">Home<br>appliances<br><em>control.</em></h1>
       <p class="hero-subtitle">An interactive Bluetooth smart home engineering experience.</p>
       <p class="hero-desc">Follow a phone command into the TM4C123 LaunchPad, then watch it operate a lamp, switch a socket, and report what’s happening in the room.</p>
-      <div class="hero-actions"><a class="btn btn-primary" href="#architecture">Explore the system <svg class="icon"><use href="#i-arrow"/></svg></a><button class="btn btn-play" type="button" data-run="hero"><svg class="icon"><use href="#i-play"/></svg> Watch the complete workflow</button></div>
+      <div class="hero-actions"><a class="btn btn-primary" href="#architecture">Explore the system <svg class="icon"><use href="#i-arrow"/></svg></a><button class="btn btn-play" type="button" data-run="hero"><svg class="icon"><use href="#i-play"/></svg> Watch the complete workflow</button><a class="btn btn-play" href="#phoenix-room" data-phoenix-open-room><svg class="icon" aria-hidden="true"><use href="#i-door"/></svg> Open 3D room</a></div>
     </div>
     <div class="hero-visual" aria-hidden="true"><svg class="hero-svg" viewBox="0 0 780 650" role="img" xmlns="http://www.w3.org/2000/svg">
   <rect x="45" y="36" width="696" height="572" rx="40" fill="url(#dotgrid)" opacity=".8"/>
@@ -1351,6 +2338,12 @@ body.mythic-tour-active::after{position:fixed;inset:0;content:"";pointer-events:
     <div><svg class="icon"><use href="#i-bt"/></svg><span><small>COMMUNICATION</small><strong>Bluetooth HC-05 · 9600 baud</strong></span></div>
     <div><svg class="icon"><use href="#i-clock"/></svg><span><small>SENSORS &amp; ACTUATORS</small><strong>Real-time monitoring · 1 Hz</strong></span></div>
   </div>
+  <nav class="phoenix-jump" aria-label="Phoenix feature shortcuts">
+    <a href="#phoenix-room"><svg class="icon" aria-hidden="true"><use href="#i-door"/></svg> 3D room <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+    <a href="#firmware-xray"><svg class="icon" aria-hidden="true"><use href="#i-chip"/></svg> Firmware X-Ray <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+    <a href="#failure-lab"><svg class="icon" aria-hidden="true"><use href="#i-terminal"/></svg> Failure lab <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+    <a href="#professor"><svg class="icon" aria-hidden="true"><use href="#i-play"/></svg> Professor mode <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+  </nav>
 </section>
 
 <section class="section" id="command-center" aria-labelledby="command-center-title">
@@ -1456,6 +2449,76 @@ body.mythic-tour-active::after{position:fixed;inset:0;content:"";pointer-events:
     <div><p class="eyebrow">INTERACTIVE SIMULATION</p><h2 id="twin-title">The room responds.</h2></div>
     <p class="muted">Send a command from the phone or operate the physical controls. Watch the relay, the appliance and the app update at different points in the journey.</p>
   </header>
+  <!-- Phoenix room start -->
+<div id="phoenix-room" data-mode="2d">
+  <div class="phoenix-room-switcher">
+    <div><span class="phoenix-room-annotation">DIGITAL TWIN</span><span class="phoenix-room-view-label">Room projection</span></div>
+    <div class="phoenix-room-modes" role="group" aria-label="Room projection">
+      <button type="button" id="phoenix-room-2d" aria-pressed="true"><svg class="icon" aria-hidden="true" viewBox="0 0 20 20"><path d="M3 3h14v14H3zM3 10h14m-7-7v14"/></svg>2D schematic</button>
+      <button type="button" id="phoenix-room-3d" aria-pressed="false"><svg class="icon" aria-hidden="true" viewBox="0 0 20 20"><path d="m10 2 7 4v8l-7 4-7-4V6zm-7 4 7 4 7-4m-7 4v8"/></svg>Interactive 3D</button>
+    </div>
+  </div>
+  <p id="phoenix-room-status" class="phoenix-room-message" role="status" hidden></p>
+  <div class="phoenix-room-layout" id="phoenix-room-view" hidden>
+    <div class="phoenix-room-scene">
+      <div class="phoenix-room-stage" id="phoenix-room-stage" tabindex="0" aria-label="3D room camera" aria-describedby="phoenix-room-camera-help">
+        <canvas id="phoenix-room-canvas" aria-hidden="true"></canvas>
+        <div class="phoenix-room-stage-head">
+          <span class="phoenix-room-annotation"><i aria-hidden="true"></i> SIMULATED CUTAWAY</span>
+          <span id="phoenix-room-heading" class="phoenix-room-annotation">045° / 34°</span>
+        </div>
+        <div class="phoenix-room-hotspots">
+          <button type="button" class="phoenix-room-point" data-room-hotspot="lamp" aria-label="Inspect lamp" aria-pressed="true"><span>Lamp</span></button>
+          <button type="button" class="phoenix-room-point" data-room-hotspot="plug" aria-label="Inspect socket" aria-pressed="false"><span>Socket</span></button>
+          <button type="button" class="phoenix-room-point" data-room-hotspot="door" aria-label="Inspect door" aria-pressed="false"><span>Door</span></button>
+          <button type="button" class="phoenix-room-point" data-room-hotspot="manual" aria-label="Inspect wall switch" aria-pressed="false"><span>Wall switch</span></button>
+          <button type="button" class="phoenix-room-point" data-room-hotspot="lm35" aria-label="Inspect LM35" aria-pressed="false"><span>LM35</span></button>
+          <button type="button" class="phoenix-room-point" data-room-hotspot="firmware" aria-label="Inspect controller" aria-pressed="false"><span>Controller</span></button>
+        </div>
+        <div class="phoenix-room-camera" role="group" aria-label="Camera controls">
+          <button type="button" data-room-camera="left" aria-label="Orbit camera left">←</button>
+          <button type="button" data-room-camera="right" aria-label="Orbit camera right">→</button>
+          <button type="button" data-room-camera="closer" aria-label="Zoom in">+</button>
+          <button type="button" data-room-camera="farther" aria-label="Zoom out">−</button>
+          <button type="button" data-room-camera="reset">Reset camera</button>
+        </div>
+      </div>
+      <p id="phoenix-room-camera-help">Drag or use the arrow keys to orbit. Pinch, use +/−, or scroll with the camera focused to zoom. Select a marker to inspect.</p>
+    </div>
+    <aside class="phoenix-room-inspector" aria-label="3D component inspector">
+      <div class="phoenix-room-inspector-top">
+        <p class="phoenix-room-annotation">COMPONENT INSPECTOR</p>
+        <div class="phoenix-room-options" role="group" aria-label="Inspect room component">
+          <button type="button" data-room-select="lamp" aria-pressed="true">Lamp</button>
+          <button type="button" data-room-select="plug" aria-pressed="false">Socket</button>
+          <button type="button" data-room-select="door" aria-pressed="false">Door</button>
+          <button type="button" data-room-select="manual" aria-pressed="false">Wall switch</button>
+          <button type="button" data-room-select="lm35" aria-pressed="false">LM35</button>
+          <button type="button" data-room-select="firmware" aria-pressed="false">Controller</button>
+        </div>
+      </div>
+      <div class="phoenix-room-inspect-content">
+        <p class="phoenix-room-pin" id="phoenix-room-pin">PA2 · RELAY OUTPUT</p>
+        <h3 id="phoenix-room-component">Lamp</h3>
+        <p id="phoenix-room-description">Either the relay or the manual switch can close the lamp circuit. Observe both contacts independently.</p>
+        <a id="phoenix-room-trace" href="#architecture">Trace the connection <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+      </div>
+      <div class="phoenix-room-live">
+        <div><span>LM35 SAMPLE</span><strong id="phoenix-room-temperature">—</strong></div>
+        <div><span>ALARM</span><strong id="phoenix-room-alarm">—</strong></div>
+      </div>
+      <div class="phoenix-room-actions" role="group" aria-label="Simulated device actions">
+        <button type="button" data-room-act="lamp"><span>Lamp relay</span><strong id="phoenix-room-lamp">Off</strong></button>
+        <button type="button" data-room-act="plug"><span>Socket</span><strong id="phoenix-room-plug">Off</strong></button>
+        <button type="button" data-room-act="door"><span>Door</span><strong id="phoenix-room-door">Closed</strong></button>
+        <button type="button" data-room-act="manual"><span>Wall switch</span><strong id="phoenix-room-manual">Open</strong></button>
+      </div>
+      <p class="phoenix-room-phone" id="phoenix-room-confirmation">Phone confirmation · —</p>
+      <button type="button" class="btn phoenix-room-reset" id="phoenix-room-reset-sim">Reset simulation and camera</button>
+    </aside>
+  </div>
+</div>
+<!-- Phoenix room end -->
   <div class="twin-grid">
     <div class="room panel" id="room-scene">
       <div class="room-bar"><span><i class="led"></i> SIMULATED ROOM</span><strong data-value="room-temp">26.0 °C</strong></div>
@@ -1602,6 +2665,66 @@ body.mythic-tour-active::after{position:fixed;inset:0;content:"";pointer-events:
       <dl class="edu-fw-values"><div><dt>Last sample</dt><dd data-fw-temp>—</dd></div><div><dt>Board alarm</dt><dd data-fw-alarm>—</dd></div></dl>
     </aside>
   </div>
+<!-- Phoenix firmware start -->
+<section id="firmware-xray" class="xray" aria-labelledby="xray-title">
+  <header class="xray-heading">
+    <div><p class="eyebrow">FIRMWARE X-RAY</p><h2 id="xray-title">Trace the execution.</h2></div>
+    <p class="muted">Follow a command through UART1 and the parser, or trace a sampled input back to the phone. The register views illustrate the firmware design.</p>
+  </header>
+  <div class="xray-console panel">
+    <div class="xray-toolbar">
+      <div class="xray-instrument"><span class="xray-instrument-mark" aria-hidden="true"><svg class="icon"><use href="#i-chip"/></svg></span><div><strong>TM4C123GH6PM</strong><p>SIMULATED EXECUTION</p></div></div>
+      <div class="xray-traces" role="group" aria-label="Execution trace"><button type="button" data-xray-scenario="lamp" aria-pressed="false">Lamp</button><button type="button" data-xray-scenario="plug" aria-pressed="false">Socket</button><button type="button" data-xray-scenario="door" aria-pressed="false">Door</button><button type="button" data-xray-scenario="temperature" aria-pressed="false">Temperature</button></div>
+      <div class="xray-clock"><span data-xray-clock>09:41:00.000</span><span data-xray-mode role="status">LIVE OBSERVATION</span></div>
+    </div>
+    <div class="xray-controls" aria-label="Firmware trace playback">
+      <button class="btn btn-primary" type="button" data-xray-action="play"><svg class="icon" aria-hidden="true"><use href="#i-play"/></svg><span>Play</span></button>
+      <button class="btn" type="button" data-xray-action="pause">Pause</button>
+      <button class="btn" type="button" data-xray-action="previous">← Step back</button>
+      <button class="btn" type="button" data-xray-action="next">Step forward →</button>
+      <button class="btn" type="button" data-xray-action="reset">Reset</button>
+      <label class="xray-speed">Speed<select id="xray-speed" aria-label="Firmware trace speed"><option value="0.5">0.5×</option><option value="1" selected>1×</option><option value="2">2×</option></select></label>
+    </div>
+    <div class="xray-desk">
+      <div class="xray-schematic">
+        <div class="xray-caption"><span>CONTROL AND TELEMETRY PATH</span><span>9600 BAUD · ASCII + LF</span></div>
+        <div class="xray-rail xray-link" aria-label="Bluetooth command ingress">
+          <button type="button" class="xray-node" data-xray-node="app" data-xray-inspect="phone" aria-pressed="false"><small>COMMAND / RECEIPT</small><strong>Phone App</strong></button>
+          <button type="button" class="xray-node" data-xray-node="bt" data-xray-inspect="transport" aria-pressed="false"><small>BLUETOOTH LINK</small><strong>HC-05</strong></button>
+          <button type="button" class="xray-node" data-xray-node="rx" data-xray-inspect="uart" aria-pressed="false"><small>PB0 / U1Rx</small><strong>UART1 RX</strong></button>
+        </div>
+        <div class="xray-spine" aria-hidden="true"><span></span><i></i><span></span></div>
+        <button type="button" class="xray-node xray-cpu" data-xray-node="cpu" data-xray-inspect="parser" aria-pressed="false"><span class="xray-cpu-icon" aria-hidden="true"><svg class="icon"><use href="#i-chip"/></svg></span><span><small>EMBEDDED C · FIRMWARE</small><strong>Command parser</strong></span><code data-xray-parser>Awaiting LF</code></button>
+        <div class="xray-spine" aria-hidden="true"><span></span><i></i><span></span></div>
+        <div class="xray-rail xray-peripherals" aria-label="Peripheral paths">
+          <button type="button" class="xray-node" data-xray-node="gpio" data-xray-inspect="gpio" aria-pressed="true"><small>PA2 / PA3 / PA4</small><strong>GPIO</strong></button>
+          <button type="button" class="xray-node" data-xray-node="adc" data-xray-inspect="adc" aria-pressed="false"><small>PE3 / AIN0</small><strong>ADC</strong></button>
+          <button type="button" class="xray-node" data-xray-node="tx" data-xray-inspect="uart" aria-pressed="false"><small>PB1 / U1Tx</small><strong>UART1 TX</strong></button>
+        </div>
+        <div class="xray-rail xray-endpoints" aria-label="Physical endpoints and return path">
+          <button type="button" class="xray-node" data-xray-node="device" data-xray-inspect="device" aria-pressed="false"><small>RELAY / DOOR SENSOR</small><strong>Physical I/O</strong></button>
+          <button type="button" class="xray-node" data-xray-node="compare" data-xray-inspect="compare" aria-pressed="false"><small>LM35 / THRESHOLD</small><strong>Sample &amp; compare</strong></button>
+          <div class="xray-return"><span aria-hidden="true">↳</span><span><strong>HC-05 → Phone</strong><small>ACK / TELEMETRY / STATUS</small></span></div>
+        </div>
+        <div class="xray-event"><span data-xray-stage>READY</span><strong data-xray-event>Waiting for a command or input change.</strong></div>
+      </div>
+      <aside class="xray-registers" aria-labelledby="xray-register-title">
+        <div class="xray-inspector-head"><span class="eyebrow">REGISTER INSPECTOR</span><span>CONCEPTUAL</span></div>
+        <div class="xray-register-tabs" role="group" aria-label="Inspect a firmware subsystem"><button type="button" data-xray-register="gpio" aria-pressed="true">GPIO</button><button type="button" data-xray-register="uart" aria-pressed="false">UART1</button><button type="button" data-xray-register="adc" aria-pressed="false">ADC</button><button type="button" data-xray-register="compare" aria-pressed="false">Compare</button></div>
+        <h3 id="xray-register-title" data-xray-inspector-title>GPIO data and configuration</h3>
+        <p data-xray-inspector-copy>Logical values are derived from the simulator.</p>
+        <div class="xray-register-body" data-xray-inspector-values></div>
+        <p class="xray-source" data-xray-inspector-source></p>
+        <details class="xray-source-notes"><summary>Source references</summary><p>Pin assignments and message framing come from <code>hardware/pin-mapping.md</code> and <code>docs/bluetooth-protocol.md</code>. The function names refer to <code>src/simulation.js</code>, included in the standalone viewer. Actual register values depend on the firmware implementation and board wiring.</p></details>
+      </aside>
+    </div>
+    <div class="xray-trace-panel">
+      <div class="xray-trace-title"><h3>Execution history</h3><span>SIMULATION CLOCK</span></div>
+      <ol data-xray-history aria-label="Recent firmware trace events"></ol>
+    </div>
+  </div>
+</section>
+<!-- Phoenix firmware end -->
 </section>
 
 
@@ -1629,6 +2752,97 @@ body.mythic-tour-active::after{position:fixed;inset:0;content:"";pointer-events:
     <div><p class="eyebrow">SELECTED MESSAGE</p><h3 id="message-title">Packet inspector</h3><p class="muted" id="message-detail">Select a console entry to see the sender, receiver and the reason for the message.</p><p class="mono" id="message-path"></p><a id="message-map" class="remote-link" href="#architecture" hidden>Show route on architecture <svg class="icon"><use href="#i-arrow"/></svg></a></div>
     <div><p class="eyebrow">STATUS? · CONCEPTUAL REPLY</p><p class="muted">The assignment defines these fields and leaves their wire encoding open. Lamp reports the board-controlled relay in this exhibit.</p><div id="status-result" class="status-result"><span>Send <code>STATUS?</code> to populate the fields.</span></div></div>
   </div>
+<!-- Phoenix faults start -->
+<section class="fault-exhibit" id="failure-lab" aria-labelledby="failure-title">
+  <header class="section-head">
+    <div><p class="eyebrow">Engineering diagnostics</p><h2 id="failure-title">Stress the signal.</h2></div>
+    <p class="muted">Watch a simulated fault at the point where it changes a command, acknowledgment or sensor reading. Each experiment runs on the shared MYTHIC clock.</p>
+  </header>
+  <div class="fault-workbench" aria-label="Failure Lab">
+    <aside class="fault-cases" aria-label="Choose an experiment">
+      <p class="fault-mono">Fault experiments</p>
+      <div id="fault-case-list"></div>
+      <p class="fault-cases-note">Each replay begins from a clean simulated controller.</p>
+    </aside>
+    <div class="fault-station">
+      <div class="fault-topline"><span id="fault-phase" class="fault-mono">Link session</span><span class="fault-sim"><i aria-hidden="true"></i> SIMULATED</span></div>
+      <div class="fault-description"><h3 id="fault-experiment-title">Bluetooth disconnection</h3><p id="fault-experiment-description"></p></div>
+      <div class="fault-settings">
+        <label data-fault-setting="command">Replay command
+          <select id="fault-command"><option value="LAMP:1">LAMP:1</option><option value="PLUG:1">PLUG:1</option><option value="LIMIT:31">LIMIT:31</option></select>
+        </label>
+        <label data-fault-setting="delayMs" hidden>Extra packet delay
+          <select id="fault-delay"><option value="1200">1200 ms</option><option value="2200" selected>2200 ms</option><option value="3600">3600 ms</option><option value="5000">5000 ms</option></select>
+        </label>
+        <label data-fault-setting="debounceMs" hidden>Stable-time window
+          <select id="fault-debounce"><option value="0">Off · 0 ms</option><option value="25">25 ms</option><option value="45" selected>45 ms</option><option value="90">90 ms</option></select>
+        </label>
+        <label>Playback speed
+          <select id="fault-speed"><option value="0.5">0.5×</option><option value="1" selected>1×</option><option value="2">2×</option></select>
+        </label>
+      </div>
+      <div class="fault-actions" aria-label="Experiment controls">
+        <button class="btn btn-primary" type="button" data-fault-action="run">Run experiment</button>
+        <button class="btn" type="button" data-fault-action="inject">Disconnect now</button>
+        <button class="btn" type="button" data-fault-action="pause" disabled>Pause</button>
+        <button class="btn" type="button" data-fault-action="next">Step checkpoint</button>
+        <button class="btn" type="button" data-fault-action="reset" disabled>Reset</button>
+      </div>
+      <p class="fault-hint" id="fault-action-hint">Run the scripted experiment or inject into the current simulation.</p>
+      <div class="fault-checkpoint">
+        <div class="fault-checkpoint-meta"><span class="fault-mono">Checkpoint</span><span class="fault-clock" id="fault-clock">09:41:00.000</span></div>
+        <strong id="fault-step-title">Awaiting intervention</strong>
+        <p id="fault-step-description">Choose a fault, then run its deterministic experiment.</p>
+      </div>
+      <div class="fault-instruments">
+        <div class="fault-ledger">
+          <div class="fault-instrument-head"><h4>Transmission stages</h4><code id="fault-line">No app line yet</code></div>
+          <ol aria-label="Command transmission stages" id="fault-stages">
+            <li data-fault-stage="queued"><span>Created</span><time>—</time></li>
+            <li data-fault-stage="sending"><span>Transmitted</span><time>—</time></li>
+            <li data-fault-stage="received"><span>Delivered to UART1</span><time>—</time></li>
+            <li data-fault-stage="executed"><span>Executed on board</span><time>—</time></li>
+            <li data-fault-stage="receipt"><span>ACK or reply received</span><time>—</time></li>
+            <li data-fault-stage="confirmed"><span>Confirmed on phone</span><time>—</time></li>
+          </ol>
+          <p id="fault-line-detail">The relay confirmation changes only after the phone receives an acknowledgment or status reply.</p>
+        </div>
+        <div class="fault-comparison">
+          <div class="fault-instrument-head"><h4>Board and phone</h4><span class="fault-mono" id="fault-link">Connected</span></div>
+          <dl>
+            <div class="fault-mono" aria-hidden="true"><span>Signal</span><span>Board</span><span>Phone</span></div>
+            <div><dt>Lamp relay</dt><dd data-fault-read="board-lamp">OFF</dd><dd data-fault-read="app-lamp">OFF</dd></div>
+            <div><dt>Plug power</dt><dd data-fault-read="board-plug">OFF</dd><dd data-fault-read="app-plug">OFF</dd></div>
+            <div><dt>Door input</dt><dd data-fault-read="board-door">CLOSED</dd><dd data-fault-read="app-door">CLOSED</dd></div>
+            <div><dt>Temperature</dt><dd data-fault-read="board-temp">26.0 °C</dd><dd data-fault-read="app-temp">26.0 °C</dd></div>
+            <div><dt>Limit</dt><dd data-fault-read="board-limit">30 °C</dd><dd data-fault-read="app-limit">30 °C</dd></div>
+            <div><dt>Alarm</dt><dd data-fault-read="board-alarm">Clear</dd><dd data-fault-read="app-alarm">Clear</dd></div>
+          </dl>
+          <p id="fault-freshness" data-stale="false" role="status">The phone has a board snapshot.</p>
+          <button class="btn" type="button" data-fault-action="resync">Reconnect / request status</button>
+        </div>
+      </div>
+      <div class="fault-wave" id="fault-wave" hidden>
+        <div class="fault-instrument-head"><h4>PA4 contact and accepted level</h4><span class="fault-mono">Conceptual timing</span></div>
+        <svg viewBox="0 0 640 154" role="img" aria-labelledby="fault-wave-title fault-wave-description">
+          <title id="fault-wave-title">Simulated PA4 contact edges and accepted door input</title>
+          <desc id="fault-wave-description">A bounce experiment compares five raw contact edges with the transitions accepted by firmware.</desc>
+          <g class="fault-wave-guides"><path d="M102 34H624M102 61H624M102 96H624M102 123H624"/><path d="M102 19V137M232 19V137M363 19V137M494 19V137M624 19V137"/></g>
+          <g class="fault-wave-labels"><text x="0" y="55">RAW</text><text x="0" y="116">ACCEPTED</text><text x="102" y="151">0 ms</text><text x="624" y="151" text-anchor="end" id="fault-wave-end">200 ms</text></g>
+          <path id="fault-wave-raw" class="fault-wave-raw" d="M102 61H624"/>
+          <path id="fault-wave-accepted" class="fault-wave-accepted" d="M102 123H624"/>
+        </svg>
+        <p id="fault-wave-summary">Run the bounce experiment to compare the contact with a stable-time filter.</p>
+      </div>
+      <div class="fault-trace">
+        <div class="fault-instrument-head"><h4>Diagnostic timeline</h4><span class="fault-mono">Virtual phone clock</span></div>
+        <ol id="fault-events"><li class="fault-empty">Experiment events will appear here.</li></ol>
+      </div>
+    </div>
+  </div>
+  <p class="fault-note">Fault policy and debounce timing are educational model choices. The required ASCII lines and conceptual <code>STATUS?</code> fields stay unchanged.</p>
+</section>
+<!-- Phoenix faults end -->
 </section>
 
 
@@ -1645,7 +2859,7 @@ body.mythic-tour-active::after{position:fixed;inset:0;content:"";pointer-events:
         <header class="phone-head"><h3>Smart Home<br>Overview</h3><div class="remote-icon"><svg class="icon"><use href="#i-bt"/></svg></div></header>
         <div class="phone-tabs" role="tablist" aria-label="Phone screens"><button type="button" role="tab" id="app-tab-overview" aria-selected="true" aria-controls="phone-overview" data-tab="overview">Overview</button><button type="button" role="tab" id="app-tab-history" aria-selected="false" aria-controls="phone-history" data-tab="history" tabindex="-1">Door history</button></div>
         <div id="phone-overview" role="tabpanel" aria-labelledby="app-tab-overview" tabindex="0">
-          <div class="phone-thermo"><span>ROOM TEMPERATURE</span><strong data-value="app-temp">26.0 °C</strong><small data-value="app-alarm" data-tone="app-alarm">Alarm clear</small></div>
+          <div class="phone-thermo"><span>ROOM TEMPERATURE</span><strong data-value="app-temp">26.0 °C</strong><small data-value="app-alarm" data-tone="app-alarm">Alarm clear</small><small class="phoenix-sample-stale" data-temperature-stale hidden>Stale sample · last received</small></div>
           <button class="remote-switch" type="button" data-control="lamp"><span><svg class="icon"><use href="#i-bulb"/></svg> Lamp relay</span><span><b data-value="app-lamp">Off</b><i class="switch"></i></span></button>
           <button class="remote-switch" type="button" data-control="plug"><span><svg class="icon"><use href="#i-plug"/></svg> Plug relay</span><span><b data-value="app-plug">Off</b><i class="switch"></i></span></button>
           <dl class="phone-states"><div><dt>Lamp · twin view</dt><dd data-value="actual-lamp">Dark</dd></div><div><dt>Door · last received</dt><dd data-value="app-door">Closed</dd></div></dl>
@@ -1658,7 +2872,7 @@ body.mythic-tour-active::after{position:fixed;inset:0;content:"";pointer-events:
     </div>
     <div class="app-side">
       <div class="chart-card panel">
-        <div class="chart-head"><div><p class="eyebrow simulation-label">SIMULATED TELEMETRY · 1 Hz</p><h3>Room temperature</h3></div><strong data-value="app-temp">26.0 °C</strong></div>
+        <div class="chart-head"><div><p class="eyebrow simulation-label">SIMULATED TELEMETRY · 1 Hz</p><h3>Room temperature</h3></div><div class="chart-sample"><strong data-value="app-temp">26.0 °C</strong><small class="phoenix-sample-stale" data-temperature-stale hidden>Stale sample</small></div></div>
         <svg id="temp-chart" viewBox="0 0 640 216" role="img" aria-labelledby="chart-title chart-desc"><title id="chart-title">Temperature over simulated time</title><desc id="chart-desc">The graph displays temperature packets received by the phone.</desc><defs><linearGradient id="chartArea" x2="0" y2="1"><stop stop-color="#59dce8" stop-opacity=".3"/><stop offset="1" stop-color="#59dce8" stop-opacity="0"/></linearGradient></defs><g id="chart-grid"></g><path id="chart-area" fill="url(#chartArea)"/><path id="chart-threshold" fill="none" stroke="#f7bf6f" stroke-dasharray="5 6"/><path id="chart-trace" fill="none" stroke="#66e4ef" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/><g id="chart-end"></g></svg>
         <div class="chart-legend"><span><i></i> Received temperature</span><span><i></i> Confirmed limit</span></div>
         <p id="chart-caption" class="muted">Only received samples are plotted. A gap marks missed telemetry.</p>
@@ -1892,10 +3106,105 @@ body.mythic-tour-active::after{position:fixed;inset:0;content:"";pointer-events:
     </div>
     <details class="demo-timeline" id="demo-timeline"><summary>Demonstration timeline <span id="demo-progress">Ready</span></summary><ol id="demo-steps"></ol><div class="demo-events"><h3 id="demo-events-title">Simulation event log</h3><ol id="demo-events" tabindex="0" aria-labelledby="demo-events-title"><li>Run the demo to see events here.</li></ol></div></details>
   </div>
+<!-- Phoenix presenter start -->
+<section id="professor" class="phoenix-professor" aria-labelledby="professor-title">
+  <header class="phoenix-pro-heading">
+    <p class="eyebrow">PROFESSOR MODE · SIMULATED WALKTHROUGH</p>
+    <h3 id="professor-title">Present the whole system.</h3>
+    <p>Follow eight scenes in five simulated minutes, or cue each demonstration and advance when the room is ready.</p>
+  </header>
+  <div class="phoenix-pro-stage" id="professor-stage" tabindex="0" role="region" aria-label="Presentation stage and controls">
+    <div class="phoenix-pro-status">
+      <span><i class="led" aria-hidden="true"></i> SIMULATION</span>
+      <span id="professor-play-state">Ready</span>
+      <span class="phoenix-pro-elapsed"><time id="professor-clock">00:00</time> <span aria-hidden="true">/</span><span class="sr-only">of</span> 05:00</span>
+      <button type="button" class="btn" id="professor-fullscreen" aria-pressed="false">Fullscreen</button>
+    </div>
+    <progress id="professor-progress" value="0" max="300000" aria-label="Presentation progress"></progress>
+    <div class="phoenix-pro-controls">
+      <button class="btn btn-primary" id="professor-play" type="button">Start presentation</button>
+      <button class="btn" id="professor-previous" type="button" aria-keyshortcuts="ArrowLeft">← Previous</button>
+      <button class="btn" id="professor-next" type="button" aria-keyshortcuts="ArrowRight">Next →</button>
+      <button class="btn" id="professor-reset" type="button" aria-keyshortcuts="Home">Restart</button>
+      <button class="btn" id="professor-room" type="button">Inspect twin ↗</button>
+    </div>
+    <div class="phoenix-pro-frame">
+      <div class="phoenix-pro-story" aria-live="polite" aria-atomic="true">
+        <p class="eyebrow" id="professor-scene-label">01 / 08 · STARTUP</p>
+        <h4 id="professor-scene-title">Bring the controller online.</h4>
+        <p id="professor-scene-copy">Initialize the TM4C123, establish the simulated HC-05 link, and request the board’s current state.</p>
+        <p class="phoenix-pro-next"><span>UP NEXT</span><strong id="professor-next-title">Lamp and wall switch</strong></p>
+      </div>
+      <div class="phoenix-pro-visual" id="professor-visual">
+        <svg viewBox="0 0 600 315" role="img" aria-label="Simulated house and controller signal path">
+          <defs>
+            <pattern id="professor-grid" width="19" height="19" patternUnits="userSpaceOnUse"><path d="M19 0H0V19" fill="none" stroke="#9dc8df" opacity=".12"/></pattern>
+            <linearGradient id="professor-wall" x2="1" y2="1"><stop stop-color="#213c50"/><stop offset="1" stop-color="#0f2233"/></linearGradient>
+            <linearGradient id="professor-floor" x2="1" y2="1"><stop stop-color="#284253"/><stop offset="1" stop-color="#101d2f"/></linearGradient>
+            <linearGradient id="professor-beam" x2="0" y2="1"><stop stop-color="#ffd78b" stop-opacity=".64"/><stop offset="1" stop-color="#f8a75a" stop-opacity=".05"/></linearGradient>
+          </defs>
+          <rect width="600" height="315" fill="url(#professor-grid)"/>
+          <path d="M173 192 348 109 537 182 349 276Z" fill="url(#professor-floor)" stroke="#4b7586"/>
+          <path d="M173 192 349 276 537 182v9L349 286 173 201Z" fill="#0b1422" stroke="#416176"/>
+          <path d="M173 192V98L348 18v91Z" fill="url(#professor-wall)" stroke="#668b99"/>
+          <path d="m348 18 189 73v91l-189-73Z" fill="url(#professor-wall)" stroke="#668b99"/>
+          <path d="M175 190 350 107l183 72M177 102l171-80 185 72M211 209l175-85m-138 103 171-85m-132 104 170-85m-131 106 167-89M219 170l177 81M264 150l173 82m-131-102 171 81" fill="none" stroke="#6e929e" opacity=".35"/>
+          <g data-pro-device="door">
+            <path d="M265 149l55-26V54l-55 26Z" fill="#07121f" stroke="#85a6ad" stroke-width="2"/>
+            <path class="phoenix-pro-door-shut" d="M268 146l49-23V59l-49 22Z" fill="#365c6d" stroke="#82abb3"/>
+            <path class="phoenix-pro-door-open" d="M268 146l38 29v-66l-38-28Z" fill="#365c6d" stroke="#86adb7"/>
+            <circle cx="283" cy="77" r="3.4" fill="#69e8bd"/>
+          </g>
+          <g data-pro-device="lamp">
+            <path d="m412 45 4 2v50" fill="none" stroke="#b1c5cc" stroke-width="2"/>
+            <path d="m403 98 8-8 14 5 10 25-38-14Z" fill="#a37a59" stroke="#e2c49d"/>
+            <ellipse cx="416" cy="111" rx="19" ry="4" transform="rotate(21 416 111)" class="phoenix-pro-bulb" fill="#899091"/>
+          </g>
+          <path d="m396 105 39 16 46 78q-63 30-121-11Z" fill="url(#professor-beam)" class="phoenix-pro-beam"/>
+          <g data-pro-device="lm35"><path d="m476 123 30 12v15l-30-11Z" fill="#172e42" stroke="#7fc1cd"/><path d="m482 130 16 7m-16-2 9 4" stroke="#66e4ee" fill="none"/></g>
+          <g data-pro-device="plug"><path d="m492 155 22 9v16l-22-9Z" fill="#a0b3b7" stroke="#bdcbd0"/><path d="m497 163 3 1m4 2 3 1" stroke="#213847" stroke-linecap="round" stroke-width="2.3"/><circle cx="503" cy="173" r="2" class="phoenix-pro-socket" fill="#223846"/></g>
+          <g data-pro-device="manual"><path d="m355 90 15 6v18l-15-6Z" fill="#adc3c5" stroke="#bed0c8"/><path d="m360 97 5 2v9l-5-2Z" class="phoenix-pro-switch" fill="#33434e"/></g>
+          <path class="phoenix-pro-wire" d="M87 164H139q20 0 28 27l22 56h80m-32 28h75l51-25h59l68-65M186 253q40-15 73-98m-7 112 134-57 29-86" fill="none" stroke="#65dfe6" stroke-width="1.5" stroke-dasharray="4 6"/>
+          <g data-pro-device="firmware" transform="translate(221 237) rotate(-11 63 36)"><use href="#board-art" width="119" height="73"/></g>
+          <g data-pro-device="app">
+            <rect x="50" y="100" width="62" height="108" rx="11" fill="#0a1726" stroke="#78a8bc" stroke-width="2"/>
+            <path d="M73 109h16m-25 55 9-3 7 3 12-11 7-3m-35 28h34m-34 9h30" fill="none" stroke="#68dfe8" stroke-width="1.5"/>
+            <text x="81" y="139" text-anchor="middle" class="phoenix-pro-svg-temp" fill="#d9f7ff" font-family="monospace" font-size="14">26.0°</text>
+          </g>
+          <g class="phoenix-pro-svg-labels" fill="#abc4d1" font-family="monospace" font-size="10" letter-spacing=".8">
+            <text x="49" y="87">PHONE</text><text x="373" y="297">TM4C123 · SIMULATED</text><text x="21" y="289">9600 BAUD · UART1</text>
+          </g>
+        </svg>
+        <p class="phoenix-pro-activity"><span id="professor-activity-stage">SIGNAL</span><strong id="professor-activity">Start the presentation to initialize the simulated controller.</strong></p>
+        <div class="phoenix-pro-state" aria-label="Live simulation status">
+          <div><span>Lamp</span><b data-pro-value="lamp">Dark</b></div><div><span>Socket</span><b data-pro-value="plug">Off</b></div><div><span>Door</span><b data-pro-value="door">Closed</b></div><div><span>Sample</span><b data-pro-value="temp">26.0 °C</b></div><div><span>Alarm</span><b data-pro-value="alarm">Clear</b></div>
+        </div>
+      </div>
+    </div>
+    <ol class="phoenix-pro-scenes" id="professor-scenes" aria-label="Presentation scenes"></ol>
+    <div class="phoenix-pro-notes">
+      <details id="professor-notes"><summary>Presenter notes</summary><p id="professor-note"></p><p id="professor-latest-door" hidden></p></details>
+      <button class="btn" id="professor-export" type="button">Export simulated trace</button>
+    </div>
+    <p id="professor-keyboard" class="phoenix-pro-keyboard">With focus on the stage, use Space to play or pause, ← and → to cue scenes, Home to restart, and F for fullscreen.</p>
+    <div class="phoenix-pro-summary" id="professor-summary" hidden>
+      <h4>Engineering handoff</h4>
+      <dl>
+        <div><dt>Course behavior covered</dt><dd>Lamp and parallel switch, plug power, door status, one-second LM35 samples, threshold alarm, and phone-side door history.</dd></div>
+        <div><dt>Evidence in this presentation</dt><dd>Simulated pin routes, local device states, ASCII commands, conceptual status fields, and phone receipt timestamps.</dd></div>
+        <div><dt>Physical validation pending</dt><dd>The team has a LaunchPad and IAR. HC-05 pairing and signal levels, LM35 calibration, relay isolation and the powered prototype still need bench validation.</dd></div>
+      </dl>
+    </div>
+    <p class="sr-only" id="professor-announcement" role="status"></p>
+  </div>
+</section>
+<!-- Phoenix presenter end -->
 </section>
 </main>
 <footer class="footer section"><div><a href="#top" class="brand"><span class="brand-mark"><svg class="icon"><use href="#i-chip"/></svg></span><span>CSE322 <b> / </b> HOME APPLIANCES CONTROL</span></a><p>Assignment source · CSE322–CSE411s Project Description, pp. 1–3 · Fall 2026</p></div><a class="btn" href="#top">Back to top ↑</a></footer>
-<script>window.Sim = (() => {
+<!-- Phoenix engine start -->
+<script>
+window.Sim = (() => {
   const paths = {
     lamp: ["user", "app", "bt", "uart", "firmware", "pa2", "lampRelay", "lamp"],
     plug: ["user", "app", "bt", "uart", "firmware", "pa3", "plugRelay", "plug"],
@@ -1917,6 +3226,8 @@ body.mythic-tour-active::after{position:fixed;inset:0;content:"";pointer-events:
   let sequence = 0;
   let linkVersion = 0;
   let lastStatusObservation = -Infinity;
+  let temperatureSampledAt = 0;
+  let lastTemperatureObservation = -Infinity;
   let commandQueue = [];
   let activeCommand = null;
   let priorityUntil = 0;
@@ -1933,10 +3244,12 @@ body.mythic-tour-active::after{position:fixed;inset:0;content:"";pointer-events:
       "." + String(total % 1000).padStart(3, "0");
   }
 
-  function resetRuntime(scenario = null) {
-    const initialized = scenario !== "full";
+  function resetRuntime(scenario = null, faultOptions) {
+    const initialized = scenario !== "full" && !scenarioById.get(scenario)?.coldStart;
     const connected = initialized;
     const known = value => connected ? value : null;
+    const experiment = experiments.find(item => item.scenario === scenario);
+    const options = faultOptions ?? (experiment && state?.scenario === scenario ? state.fault.options : defaultFaultOptions);
     state = {
       connected, initialized, lampRelay: false, plugRelay: false,
       lampRequested: false, plugRequested: false, manualClosed: false,
@@ -1946,8 +3259,13 @@ body.mythic-tour-active::after{position:fixed;inset:0;content:"";pointer-events:
       app: {
         lampRelay: known(false), plugRelay: known(false), doorOpen: known(false),
         temperature: known(26), limit: known(30), alarm: known(false),
-        lastAck: null, fresh: connected
+        lastAck: null, fresh: connected, temperatureAt: known(0),
+        get temperatureStale() {
+          return !state.connected || this.temperatureAt === null || state.clock - this.temperatureAt > 1650 ||
+            state.fault.heldTelemetry.some(sample => sample.observedAt > lastTemperatureObservation);
+        }
       },
+      fault: { experiment: experiment?.id ?? null, options, armed: [], heldTelemetry: [], contact: null },
       history: [], samples: connected ? [{ time: 0, value: 26 }] : [],
       outbound: [], inbound: [], trace: [], status: null,
       get actualLamp() { return this.lampRelay || this.manualClosed; },
@@ -1956,6 +3274,8 @@ body.mythic-tour-active::after{position:fixed;inset:0;content:"";pointer-events:
     sequence = 0;
     linkVersion = 0;
     lastStatusObservation = -Infinity;
+    temperatureSampledAt = 0;
+    lastTemperatureObservation = connected ? 0 : -Infinity;
     commandQueue = [];
     activeCommand = null;
     scheduled = [];
@@ -1984,7 +3304,7 @@ body.mythic-tour-active::after{position:fixed;inset:0;content:"";pointer-events:
   function activity(kind, stage, text, path, from = null, to = null, priority = 3) {
     const entry = append(state.trace, {
       id: ++sequence, time: state.clock, kind, stage, text, path, from, to
-    }, 220);
+    }, scenarioById.get(state.scenario)?.traceCapacity ?? 220);
     if (priority >= currentPriority || state.clock >= priorityUntil) {
       state.activity = entry;
       currentPriority = priority;
@@ -1992,11 +3312,15 @@ body.mythic-tour-active::after{position:fixed;inset:0;content:"";pointer-events:
     }
   }
 
-  function schedule(delay, run) {
-    const task = { when: state.clock + delay, run };
+  function schedule(delay, run, scenario = null) {
+    const task = { when: state.clock + delay, run, scenario };
     const followingIndex = scheduled.findIndex(entry => entry.when > task.when);
     if (followingIndex === -1) scheduled.push(task);
     else scheduled.splice(followingIndex, 0, task);
+  }
+
+  function scheduleScenarioAction(delay, run) {
+    schedule(delay, run, state.scenario);
   }
 
   function advance(target, runScenario) {
@@ -2027,14 +3351,19 @@ body.mythic-tour-active::after{position:fixed;inset:0;content:"";pointer-events:
   }
 
   function protocolRecord(direction, text, kind, path, transmissionState, detail) {
-    return append(state[direction], {
+    const record = {
       id: ++sequence, text, time: state.clock, state: transmissionState, detail, kind, path
-    }, 140);
+    };
+    if (direction === "outbound") record.lifecycle = [{ state: transmissionState, time: state.clock }];
+    return append(state[direction], record, 140);
   }
 
   function recordState(record, transmissionState, detail) {
+    if (record.lifecycle && record.state !== transmissionState) {
+      record.lifecycle.push({ state: transmissionState, time: state.clock });
+    }
     record.state = transmissionState;
-    record.detail = detail;
+    record.detail = record.duplicate ? "Simulated repeat of an existing app line. " + detail : detail;
     dirty = true;
   }
 
@@ -2048,6 +3377,8 @@ body.mythic-tour-active::after{position:fixed;inset:0;content:"";pointer-events:
     linkVersion++;
     if (!connected) {
       state.app.fresh = false;
+      state.fault.armed = [];
+      state.fault.heldTelemetry = [];
       for (const record of state.inbound.filter(item => item.state === "sending")) {
         recordState(record, "dropped", "Phone link closed before receipt.");
       }
@@ -2068,7 +3399,7 @@ body.mythic-tour-active::after{position:fixed;inset:0;content:"";pointer-events:
   }
 
   function transmit({ text, kind, detail, path, onReceipt, onComplete,
-    origin = linkVersion, priority = 3, wire = true }) {
+    origin = linkVersion, priority = 3, wire = true, lostAck = false, delayMs = 0, observedAt }) {
     const linked = state.connected && origin === linkVersion;
     const record = protocolRecord("inbound", text, kind, path,
       linked ? "sending" : "dropped", linked ? detail : "Phone link unavailable. The app did not receive this board output.");
@@ -2081,20 +3412,33 @@ body.mythic-tour-active::after{position:fixed;inset:0;content:"";pointer-events:
     const canContinue = () => state.connected && origin === linkVersion && record.state === "sending";
     activity(kind, "boardTx", wire ? "UART1 TX · " + text + " ↵" :
       "Firmware prepares the conceptual status response.", path, "firmware", "uart", priority);
+    if (delayMs) {
+      record.delayMs = delayMs;
+      state.fault.heldTelemetry.push({ id: record.id, observedAt });
+      recordState(record, "sending", "Failure Lab holds this temperature packet for " + delayMs + " ms.");
+      activity("fault", "telemetry-held", record.detail, path, "uart", "bt");
+    }
     schedule(180, () => {
       if (canContinue()) activity(kind, "bluetooth", "HC-05 forwards board data over Bluetooth.",
         path, "uart", "bt", priority);
     });
-    schedule(350, () => {
-      if (canContinue()) activity(kind, "phoneRx", "The phone receives data over the serial link.",
+    schedule(350 + delayMs, () => {
+      if (!lostAck && canContinue()) activity(kind, "phoneRx", "The phone receives data over the serial link.",
         path, "bt", "app", priority);
     });
-    schedule(520, () => {
-      const delivered = canContinue();
+    schedule(520 + delayMs, () => {
+      if (delayMs) state.fault.heldTelemetry = state.fault.heldTelemetry.filter(sample => sample.id !== record.id);
+      const available = canContinue();
+      const delivered = available && !lostAck;
+      if (available && lostAck) {
+        recordState(record, "dropped", "Failure Lab discarded the acknowledgment before phone receipt.");
+        state.app.fresh = false;
+        activity("fault", "ack-lost", record.detail, path, "bt");
+      }
       if (delivered) {
         record.receivedAt = state.clock;
         recordState(record, "received", detail);
-        onReceipt?.();
+        onReceipt?.(record);
       }
       onComplete?.(delivered);
     });
@@ -2153,6 +3497,27 @@ body.mythic-tour-active::after{position:fixed;inset:0;content:"";pointer-events:
     activeCommand = command;
     const { text, path, record } = command;
     const validLink = () => activeCommand === command && state.connected && command.origin === linkVersion;
+    const receive = () => {
+      if (!validLink()) return;
+      command.received = true;
+      recordState(record, "received", "UART1 received the complete line. The firmware parser now inspects it.");
+      if (!command.duplicate && command.parsed && consumeFault("duplicate")) {
+        const repeat = protocolRecord("outbound", text, "command", path, "queued",
+          "Failure Lab queued a second delivery of the same transmitted ASCII line.");
+        repeat.wire = true;
+        repeat.duplicate = true;
+        commandQueue.unshift({ ...command, record: repeat, received: false, duplicate: true });
+        activity("fault", "duplicate-queued", repeat.detail, path, "bt", "uart");
+      }
+      activity("command", "parse", "Firmware parses the complete " + text + " line.", path, "uart", "firmware");
+      schedule(290, () => executeCommand(command));
+    };
+    if (command.duplicate) {
+      recordState(record, "sending", "The same line arrives a second time without another phone transmission.");
+      activity("fault", "duplicate-delivered", record.detail, path, "bt", "uart");
+      schedule(180, receive);
+      return;
+    }
     recordState(record, "sending", "App sends this line with a trailing LF.");
     activity("command", "app", "The app creates " + text + " and appends LF.", path, "user", "app");
     schedule(300, () => {
@@ -2160,16 +3525,17 @@ body.mythic-tour-active::after{position:fixed;inset:0;content:"";pointer-events:
         path, "app", "bt");
     });
     schedule(625, () => {
-      if (validLink()) activity("command", "uart", "HC-05 TXD feeds PB0 / U1Rx. UART1 collects bytes through LF.",
+      if (!validLink()) return;
+      if (consumeFault("drop-command")) {
+        recordState(record, "dropped", "Failure Lab dropped the app transmission before UART1 received the line.");
+        activity("fault", "command-dropped", record.detail, path, "bt");
+        finishCommand(command);
+        return;
+      }
+      activity("command", "uart", "HC-05 TXD feeds PB0 / U1Rx. UART1 collects bytes through LF.",
         path, "bt", "uart");
     });
-    schedule(950, () => {
-      if (!validLink()) return;
-      command.received = true;
-      recordState(record, "received", "UART1 received the complete line. The firmware parser now inspects it.");
-      activity("command", "parse", "Firmware parses the complete " + text + " line.", path, "uart", "firmware");
-      schedule(290, () => executeCommand(command));
-    });
+    schedule(950, receive);
   }
 
   function finishCommand(command) {
@@ -2231,6 +3597,7 @@ body.mythic-tour-active::after{position:fixed;inset:0;content:"";pointer-events:
     const ack = "ACK:" + text;
     transmit({
       text: ack, kind: "ack", path: paths.fromBoard, origin,
+      lostAck: state.connected && origin === linkVersion && Boolean(consumeFault("lost-ack")),
       detail: text === "LAMP:1" ? "Documented example. The ACK repeats the command." :
         "Protocol-pattern illustration. The ACK repeats the exact command.",
       onReceipt() {
@@ -2254,8 +3621,10 @@ body.mythic-tour-active::after{position:fixed;inset:0;content:"";pointer-events:
     schedule(250, () => {
       // Capture at TX so an earlier telemetry packet cannot be overwritten by an older snapshot.
       const observedAt = state.clock;
+      const statusTemperatureObservation = temperatureSampledAt;
       const snapshot = {
-        lamp: state.lampRelay, plug: state.plugRelay, door: state.doorOpen ? "OPEN" : "CLOSED",
+        lamp: state.lampRelay, plug: state.plugRelay,
+        door: (state.fault.contact?.stableOpen ?? state.doorOpen) ? "OPEN" : "CLOSED",
         temperature: state.measuredTemperature, alarm: state.alarm
       };
       const detail = "Lamp relay " + (snapshot.lamp ? "on" : "off") + " · Plug relay " +
@@ -2267,8 +3636,10 @@ body.mythic-tour-active::after{position:fixed;inset:0;content:"";pointer-events:
         onReceipt() {
           state.status = snapshot;
           lastStatusObservation = observedAt;
+          lastTemperatureObservation = statusTemperatureObservation;
           Object.assign(state.app, { lampRelay: snapshot.lamp, plugRelay: snapshot.plug,
-            doorOpen: snapshot.door === "OPEN", temperature: snapshot.temperature, alarm: snapshot.alarm, fresh: true });
+            doorOpen: snapshot.door === "OPEN", temperature: snapshot.temperature, temperatureAt: state.clock,
+            alarm: snapshot.alarm, fresh: true });
           recordState(command.record, "confirmed", "The phone received the conceptual status fields.");
           activity("status", "status", "Phone status refreshed. Door history records only door event messages.",
             paths.fromBoard, "bt", "app");
@@ -2289,12 +3660,19 @@ body.mythic-tour-active::after{position:fixed;inset:0;content:"";pointer-events:
 
   function toggleDoor() {
     const open = !state.doorOpen;
+    const prior = state.fault.contact?.stableOpen ?? state.doorOpen;
+    state.fault.contact = null;
+    state.doorOpen = open;
+    const detail = open === prior ? " and returns to the previously accepted PA4 level." :
+      " and the magnetic switch changes state.";
+    activity("door", "local", "The door " + (open ? "opens" : "closes") + detail, paths.door, "door", "pa4");
+    if (open !== prior) reportDoorTransition(open);
+  }
+
+  function reportDoorTransition(open) {
+    if (!state.initialized) return;
     const origin = linkVersion;
     const observedAt = state.clock;
-    state.doorOpen = open;
-    activity("door", "local", "The door " + (open ? "opens" : "closes") + " and the magnetic switch changes state.",
-      paths.door, "door", "pa4");
-    if (!state.initialized) return;
     schedule(195, () => activity("door", "gpio", "Firmware detects the transition on digital input PA4.",
       paths.door, "pa4", "firmware"));
     schedule(415, () => transmit({
@@ -2319,15 +3697,28 @@ body.mythic-tour-active::after{position:fixed;inset:0;content:"";pointer-events:
 
   function sampleTemperature() {
     const value = Number(state.temperature.toFixed(1));
+    const observedAt = state.clock;
+    const origin = linkVersion;
+    temperatureSampledAt = observedAt;
     state.measuredTemperature = value;
     activity("temperature", "adc", "PE3 / AIN0 samples approximately " + (value * 10).toFixed(0) +
       " mV. Firmware converts the reading to " + value.toFixed(1) + " °C.", paths.temperature, "pe3", "firmware", 1);
     schedule(125, () => {
+      const delayed = state.connected && origin === linkVersion ? consumeFault("delay-telemetry") : null;
       transmit({
-        text: "TEMP:" + value.toFixed(1), kind: "temperature", path: paths.temperature, priority: 1,
+        text: "TEMP:" + value.toFixed(1), kind: "temperature", path: paths.temperature, priority: 1, origin,
+        delayMs: delayed?.options.delayMs ?? 0, observedAt,
         detail: "Periodic temperature sample. The board takes a reading every simulation second.",
-        onReceipt() {
+        onReceipt(record) {
+          if (observedAt < lastTemperatureObservation) {
+            const annotation = "The phone received this older observation but kept its newer temperature.";
+            recordState(record, "received", annotation);
+            activity("fault", "telemetry-superseded", annotation, paths.temperature, "bt", "app");
+            return;
+          }
+          lastTemperatureObservation = observedAt;
           state.app.temperature = value;
+          state.app.temperatureAt = state.clock;
           append(state.samples, { time: state.clock, value }, 60);
         }
       });
@@ -2451,6 +3842,207 @@ body.mythic-tour-active::after{position:fixed;inset:0;content:"";pointer-events:
   ];
   const scenarioById = new Map(scenarios.map(scenario => [scenario.id, scenario]));
 
+  const defaultFaultOptions = Object.freeze({ command: "LAMP:1", delayMs: 2200, debounceMs: 45 });
+  const experiments = [
+    { id: "disconnect", code: "F1", title: "Bluetooth disconnection", phase: "Link session",
+      description: "Drop the link before UART1 receives a complete command. The board can still sense the door locally.",
+      injection: "Disconnect now", options: ["command"] },
+    { id: "drop-command", code: "F2", title: "Dropped command", phase: "App → UART1",
+      description: "Let the phone create and transmit a line, then drop it before UART1. Neither execution nor confirmation follows.",
+      injection: "Arm next command drop", options: ["command"] },
+    { id: "lost-ack", code: "F3", title: "Lost acknowledgment", phase: "Board → phone",
+      description: "Apply the command on the board while dropping its receipt on the phone. The displayed relay confirmation becomes stale.",
+      injection: "Arm next ACK loss", options: ["command"] },
+    { id: "delay-telemetry", code: "F4", title: "Delayed telemetry", phase: "LM35 → phone",
+      description: "Hold one temperature packet as the board continues sampling every simulated second. A late older sample can arrive without overwriting a newer observation.",
+      injection: "Arm next TEMP delay", options: ["delayMs"] },
+    { id: "reconnect", code: "F5", title: "Reconnect and resync", phase: "Conceptual STATUS?",
+      description: "Observe a missed door transition, reconnect with stale phone state, then receive the five conceptual status fields.",
+      injection: "Reconnect and request status", options: [] },
+    { id: "duplicate", code: "F6", title: "Duplicate delivery", phase: "HC-05 → UART1",
+      description: "Deliver a single transmitted line twice. Absolute relay and limit assignments are idempotent. Toggle-like or count-incrementing operations would need a duplicate guard.",
+      injection: "Arm next duplicate", options: ["command"] },
+    { id: "bounce", code: "F7", title: "Button bounce", phase: "PA4 digital input",
+      description: "One simulated door movement produces multiple raw contact edges. Compare a stable-time debounce window with a raw edge stream.",
+      injection: "Bounce door contact now", options: ["debounceMs"] }
+  ].map(experiment => ({ ...experiment, scenario: "fault-" + experiment.id }));
+  const experimentById = new Map(experiments.map(experiment => [experiment.id, experiment]));
+
+  function normalizeFaultOptions(options = {}) {
+    const validCommand = parseCommand(String(options.command ?? ""));
+    const command = validCommand && validCommand.type !== "status" ? String(options.command) : defaultFaultOptions.command;
+    const bounded = (key, min, max) => {
+      const value = Number(options[key] ?? defaultFaultOptions[key]);
+      return Number.isFinite(value) ? Math.min(max, Math.max(min, Math.round(value))) : defaultFaultOptions[key];
+    };
+    return { command, delayMs: bounded("delayMs", 1200, 6000), debounceMs: bounded("debounceMs", 0, 200) };
+  }
+
+  function armFault(id, options) {
+    if (!state.connected) {
+      activity("fault", "fault-blocked", "Connect Bluetooth before arming a transport fault.", paths.link, "app");
+      return;
+    }
+    state.fault.armed = state.fault.armed.filter(entry => entry.id !== id);
+    state.fault.armed.push({ id, options, origin: linkVersion });
+    activity("fault", "fault-armed", experimentById.get(id).title + " armed for one matching transmission.",
+      paths.link, "app", "bt");
+  }
+
+  function consumeFault(id) {
+    const index = state.fault.armed.findIndex(entry => entry.id === id && entry.origin === linkVersion);
+    if (index === -1) return null;
+    return state.fault.armed.splice(index, 1)[0];
+  }
+
+  function bounceContact(debounceMs) {
+    if (!state.initialized || state.fault.contact?.bouncing) return;
+    const prior = state.fault.contact?.stableOpen ?? state.doorOpen;
+    const target = !state.doorOpen;
+    const offsets = [0, 18, 36, 54, 72];
+    const contact = { rawOpen: prior, stableOpen: prior, debounceMs, bouncing: true, edges: [], accepted: [] };
+    state.fault.contact = contact;
+    state.doorOpen = target;
+    activity("fault", "contact-start", "One physical door movement changes a simulated PA4 contact.", paths.door, "door", "pa4");
+
+    function rawEdge(open, offset) {
+      if (state.fault.contact !== contact) return;
+      contact.rawOpen = open;
+      const entry = { time: state.clock, offset, open };
+      append(contact.edges, entry);
+      activity("fault", "contact-edge", "Raw PA4 contact " + (open ? "OPEN" : "CLOSED") + " at +" + offset + " ms.",
+        paths.door, "door", "pa4");
+      const accept = () => {
+        if (state.fault.contact !== contact || contact.edges.at(-1) !== entry || contact.stableOpen === open) return;
+        contact.stableOpen = open;
+        append(contact.accepted, { time: state.clock, offset: offset + debounceMs, open });
+        activity("fault", "contact-accepted", debounceMs ?
+          "Firmware accepts the level after " + debounceMs + " ms of stability." : "With the window off, firmware accepts this raw edge.",
+        paths.door, "pa4", "firmware");
+        reportDoorTransition(open);
+      };
+      if (debounceMs) schedule(debounceMs, accept);
+      else accept();
+    }
+
+    for (const [index, offset] of offsets.entries()) {
+      const edge = () => rawEdge(index % 2 ? !target : target, offset);
+      if (offset) schedule(offset, edge);
+      else edge();
+    }
+    // The final edge schedules its own acceptance, so settle strictly afterward.
+    schedule(offsets.at(-1) + debounceMs + 1, () => {
+      if (state.fault.contact !== contact) return;
+      contact.bouncing = false;
+      activity("fault", "contact-stable", contact.accepted.length + " transition(s) accepted from five raw edges.",
+        paths.door, "pa4", "firmware");
+    });
+  }
+
+  function injectFault(id, options = {}) {
+    if (!experimentById.has(id)) return;
+    const config = normalizeFaultOptions(options);
+    state.fault.experiment = id;
+    state.fault.options = config;
+    if (id === "disconnect") {
+      setConnection(false);
+      activity("fault", "link-cut", "Failure Lab opened the Bluetooth link.", paths.link, "bt");
+    } else if (id === "reconnect") {
+      setConnection(true);
+      send("STATUS?");
+    } else if (id === "bounce") {
+      bounceContact(config.debounceMs);
+    } else {
+      armFault(id, config);
+    }
+  }
+
+  const faultCommand = () => send(state.fault.options.command);
+  function faultSteps(id) {
+    switch (id) {
+      case "disconnect": return [
+        step("Cut a link in flight", "Begin an app transmission, then cut Bluetooth before UART1 receives the complete line.", paths.link, 1150, () => {
+          faultCommand();
+          scheduleScenarioAction(630, () => injectFault(id, state.fault.options));
+        }),
+        step("Move the door offline", "The local PA4 input changes. The phone still shows its earlier status and receives no door event.",
+          paths.door, 1300, toggleDoor)
+      ];
+      case "drop-command": return [
+        step("Transmit one line", "Arm a one-shot drop and send the selected line over the simulated link.", paths.toBoard, 850, () => {
+          armFault(id, state.fault.options);
+          faultCommand();
+        }),
+        step("Verify that the board stayed put", "UART1 never completed the line. Compare the board state, phone state and acknowledgment ledger.",
+          paths.toBoard, 1300)
+      ];
+      case "lost-ack": return [
+        step("Deliver and execute", "Arm a one-shot acknowledgment loss. The complete command reaches the parser and changes the board.",
+          paths.toBoard, 1900, () => {
+            armFault(id, state.fault.options);
+            faultCommand();
+          }),
+        step("Observe the missing confirmation", "The board remains changed. The phone's confirmed state becomes stale until a status reply arrives.",
+          paths.fromBoard, 1300)
+      ];
+      case "delay-telemetry": return [
+        step("Hold the next temperature packet", "Set the room to 33 °C and hold exactly one outgoing sample.",
+          paths.temperature, 1480, () => {
+            armFault(id, state.fault.options);
+            setTemperature(33);
+          }),
+        step("Sample a newer temperature", "The board keeps sampling. The next 36 °C reading may arrive before the held packet.",
+          paths.temperature, 1200, () => setTemperature(36)),
+        step("Resolve out-of-order arrivals", "A late packet stays visible in the protocol log. It cannot overwrite a newer phone observation.",
+          paths.fromBoard, options => options.delayMs + 380)
+      ];
+      case "reconnect": return [
+        step("Lose connection before an input change", "The phone misses this local door event.", paths.link, 1180, () => {
+          setConnection(false);
+          toggleDoor();
+        }),
+        step("Restore transport", "The HC-05 link opens, but connection alone cannot refresh the phone's board state.",
+          paths.link, 840, () => setConnection(true)),
+        step("Receive a conceptual status snapshot", "Request the five course fields. The board sends a new snapshot while phone history keeps only received door events.",
+          paths.fromBoard, 2350, () => send("STATUS?"))
+      ];
+      case "duplicate": return [
+        step("Send one command", "The app transmits one ASCII line. The lab injects a second UART delivery of the same line.",
+          paths.toBoard, 2830, () => {
+            armFault(id, state.fault.options);
+            faultCommand();
+          }),
+        step("Process the duplicate", "Each complete line follows the same parser, output or configuration path, and acknowledgment policy.",
+          paths.toBoard, 2550)
+      ];
+      case "bounce": return [
+        step("Move the door once", "The physical door moves once while the modeled electrical contact emits five edges.",
+          paths.door, 300, () => bounceContact(state.fault.options.debounceMs)),
+        step("Observe the accepted PA4 transitions", "The debounce window filters short alternations. Compare the raw edges with the delivered phone history.",
+          paths.door, 1500)
+      ];
+    }
+  }
+
+  for (const experiment of experiments) {
+    scenarioById.set(experiment.scenario, { ...experiment, id: experiment.scenario, steps: faultSteps(experiment.id) });
+  }
+
+  const scenarioActions = Object.freeze({
+    send, toggleDoor, toggleManual, setTemperature, setConnection, boot, schedule: scheduleScenarioAction
+  });
+
+  function registerScenario(scenario) {
+    const { id, title, description, steps, traceCapacity, coldStart } = scenario;
+    if (typeof id !== "string" || !id || scenarioById.has(id) || !steps?.length ||
+      !steps.every(item => Number.isFinite(item.duration) && item.duration > 0 && typeof item.run === "function")) return false;
+    scenarioById.set(id, {
+      id, title, description, steps, coldStart: coldStart === true,
+      traceCapacity: Number.isFinite(traceCapacity) ? Math.max(220, Math.min(traceCapacity, 2000)) : 220
+    });
+    return true;
+  }
+
   function selectScenario(id) {
     if (scenarioById.has(id)) resetRuntime(id);
   }
@@ -2459,13 +4051,14 @@ body.mythic-tour-active::after{position:fixed;inset:0;content:"";pointer-events:
     state.finished = false;
     const current = scenarioById.get(state.scenario).steps[index];
     state.step = index;
-    stepDeadline = state.clock + current.duration;
+    const duration = typeof current.duration === "function" ? current.duration(state.fault.options) : current.duration;
+    stepDeadline = state.clock + duration;
     activity("system", "ready", current.title + ". " + current.description, current.path, null, null, 0);
-    current.run();
+    current.run(scenarioActions);
   }
 
   function seek(index) {
-    if (!state.scenario) return;
+    if (!state.scenario || !Number.isInteger(index)) return;
     const scenario = scenarioById.get(state.scenario);
     const end = Math.max(-1, Math.min(index, scenario.steps.length - 1));
     resetRuntime(scenario.id);
@@ -2475,6 +4068,36 @@ body.mythic-tour-active::after{position:fixed;inset:0;content:"";pointer-events:
     }
     state.finished = end === scenario.steps.length - 1;
     stepDeadline = Infinity;
+  }
+
+  function cueStep(index) {
+    const scenario = scenarioById.get(state.scenario);
+    if (!scenario || !Number.isInteger(index) || index < 0 || index >= scenario.steps.length) return;
+    seek(index - 1);
+    startStep(index);
+  }
+
+  function stepEvent() {
+    if (!state.scenario || state.finished) return;
+    pause();
+    if (stepDeadline === Infinity) {
+      startStep(state.step + 1);
+      return;
+    }
+    const prior = state.trace.at(-1);
+    do {
+      advance(Math.min(scheduled[0]?.when ?? Infinity, nextSample, stepDeadline), true);
+    } while (!state.finished && state.trace.at(-1) === prior);
+  }
+
+  function previousEvent() {
+    if (!state.scenario || state.step < 0) return;
+    const target = state.trace.findLast(entry => entry.time < state.clock)?.time;
+    resetRuntime(state.scenario);
+    if (target === undefined) return;
+    startStep(0);
+    advance(target, true);
+    pause();
   }
 
   function play() {
@@ -2511,9 +4134,11 @@ body.mythic-tour-active::after{position:fixed;inset:0;content:"";pointer-events:
 
   const action = (perform, allowFreePlay = false) => (...args) => {
     if (allowFreePlay) {
-      if (state.scenario === "full" && state.step === -1) {
+      if (!state.initialized && state.step === -1) {
         resetRuntime();
       } else if (state.scenario) {
+        // User input leaves the script but lets packets already in transit complete.
+        scheduled = scheduled.filter(task => task.scenario !== state.scenario);
         state.scenario = null;
         state.finished = false;
         stepDeadline = Infinity;
@@ -2533,6 +4158,20 @@ body.mythic-tour-active::after{position:fixed;inset:0;content:"";pointer-events:
       return () => listeners.delete(listener);
     },
     scenarios, formatClock, paths,
+    registerScenario,
+    getScenario: id => scenarioById.get(id),
+    seekStep: action(seek),
+    cueStep: action(cueStep),
+    stepEvent: action(stepEvent),
+    previousEvent: action(previousEvent),
+    faults: Object.freeze({
+      experiments,
+      select: action((id, options) => {
+        const experiment = experimentById.get(id);
+        if (experiment) resetRuntime(experiment.scenario, normalizeFaultOptions(options));
+      }),
+      inject: action(injectFault, true)
+    }),
     send: action(send, true),
     toggleConnection: action(() => setConnection(!state.connected), true),
     toggleDoor: action(toggleDoor, true),
@@ -2550,6 +4189,9 @@ body.mythic-tour-active::after{position:fixed;inset:0;content:"";pointer-events:
     free: action(() => resetRuntime())
   };
 })();
+</script>
+<!-- Phoenix engine end -->
+<script>
 
 (() => {
   const map = document.querySelector('#arch-map');
@@ -3778,7 +5420,12 @@ body.mythic-tour-active::after{position:fixed;inset:0;content:"";pointer-events:
     app:"ASCII + LF", bluetooth:"Bluetooth", uart:"UART1 RX", parse:"Parser", gpio:"GPIO", relay:"Relay",
     load:"Appliance", adc:"ADC AIN0", compare:"Alarm comparison", boardTx:"UART1 TX",
     phoneRx:"Phone RX", ack:"ACK received", status:"Status received", blocked:"Blocked",
-    diagnostic:"Simulator diagnostic", local:"Local hardware"
+    diagnostic:"Simulator diagnostic", local:"Local hardware", "fault-blocked":"Fault blocked",
+    "fault-armed":"Fault armed", "link-cut":"Link cut", "command-dropped":"Command dropped",
+    "ack-lost":"ACK lost", "telemetry-held":"Telemetry delayed", "telemetry-superseded":"Late sample",
+    "duplicate-queued":"Duplicate queued", "duplicate-delivered":"Duplicate delivered",
+    "contact-start":"Contact transition", "contact-edge":"Raw edge", "contact-accepted":"Accepted edge",
+    "contact-stable":"Contact stable"
   };
   const stageGroups = {
     app:"app", bluetooth:"radio", uart:"serial", boardTx:"serial", parse:"parse",
@@ -3791,6 +5438,7 @@ body.mythic-tour-active::after{position:fixed;inset:0;content:"";pointer-events:
   const icons = {lamp:"bulb", manual:"bulb", door:"door", temperature:"clock", plug:"plug", offline:"bt", full:"play"};
   const tracks = all("[data-stage-group]");
   const roomTracks = all("[data-room-route]");
+  const staleSamples = all("[data-temperature-stale]");
   const demoNodes = all("[data-demo-node]");
   const room = $("room-scene");
   const commandInput = $("custom-command");
@@ -3851,7 +5499,7 @@ body.mythic-tour-active::after{position:fixed;inset:0;content:"";pointer-events:
     field("adc-count", s.initialized ? Math.round(s.measuredTemperature * .01 / 3.3 * 4095) + " / 4095" : "—");
     field("wire-link", s.connected ? "CONNECTED" : "DISCONNECTED");
     field("link-button", s.connected ? "Disconnect" : "Connect");
-    field("app-link", s.connected ? (app.fresh ? "Connected" : "Connected · status sync pending") :
+    field("app-link", s.connected ? (app.fresh ? "Connected" : "Connected · board state stale") :
       (app.temperature !== null ? "Offline · showing last readings" : "Offline"));
     field("app-lamp", onOff(app.lampRelay) + (s.lampRequested !== (app.lampRelay ?? false) ? " · pending" : ""));
     field("app-plug", onOff(app.plugRelay) + (s.plugRequested !== (app.plugRelay ?? false) ? " · pending" : ""));
@@ -3863,6 +5511,10 @@ body.mythic-tour-active::after{position:fixed;inset:0;content:"";pointer-events:
     field("manual-contact", s.manualClosed ? "Closed" : "Open");
     field("relay-contact", s.lampRelay ? "Closed" : "Open");
     field("app-temp", degrees(app.temperature));
+    const displayStale = Boolean(app.temperature !== null && app.temperatureStale);
+    for (const marker of staleSamples) {
+      if (marker.hidden === displayStale) marker.hidden = !displayStale;
+    }
     field("app-limit", app.limit === null ? "—" : app.limit + " °C");
     field("board-alarm", s.initialized ? (s.alarm ? "Active" : "Clear") : "—");
     field("app-alarm", app.alarm === null ? "Alarm unknown" : app.alarm ? "Alarm active" : "Alarm clear");
@@ -4075,7 +5727,7 @@ body.mythic-tour-active::after{position:fixed;inset:0;content:"";pointer-events:
     const signature = [s.scenario, s.step, s.playing, s.paused, s.speed, s.finished].join("|");
     if (scenarioRenderKey === signature) return;
     scenarioRenderKey = signature;
-    const scenario = deck.get(s.scenario);
+    const scenario = deck.get(s.scenario) ?? Sim.getScenario?.(s.scenario);
     const step = scenario?.steps[s.step];
     const done = s.finished;
     const atStart = s.step < 0;
@@ -4259,14 +5911,17 @@ body.mythic-tour-active::after{position:fixed;inset:0;content:"";pointer-events:
    ['System architecture','#architecture','Pins, modules and physical paths'],
    ['Interactive room','#twin','Operate the digital twin'],
    ['Firmware','#firmware','Explore embedded processing'],
+   ['Firmware X-Ray','#firmware-xray','Step through UART, parser, GPIO and ADC'],
    ['Bluetooth protocol','#protocol','Inspect ASCII messages'],
+   ['Failure lab','#failure-lab','Inject and replay transport and contact faults'],
    ['Mobile app','#application','App state and door history'],
    ['Scenario explorer','#scenarios','Guided causal walkthroughs'],
    ['Sequence diagram','#flow','Seven-lane message flow'],
    ['Hardware','#hardware','Inspect parts and safety'],
    ['Build roadmap','#roadmap','Project implementation milestones'],
    ['Learn the basics','#learn','Engineering concepts'],
-   ['Final demonstration','#demo','Complete demonstration timeline']
+   ['Final demonstration','#demo','Complete demonstration timeline'],
+   ['Professor mode','#professor','Five-minute guided engineering presentation']
   ];
   function removeToast(element) {
    clearTimeout(toastTimers.get(element));
@@ -4495,8 +6150,1595 @@ body.mythic-tour-active::after{position:fixed;inset:0;content:"";pointer-events:
   // Add a second path to the most useful operator controls. Remains offline.
   const lead=document.querySelector('.hero-actions');
   if(lead){const btn=document.createElement('button');btn.className='btn btn-play';btn.type='button';btn.textContent='✦ Explore with a guide';btn.addEventListener('click',startTour);lead.append(btn)}
-  document.title='CSE322 · MYTHIC Smart Home Experience';
+  document.title='CSE322 · MYTHIC Smart Home Experience · Phoenix V2';
 })();
 </script>
+<!-- Phoenix scripts start -->
+<script id="phoenix-scripts">
+(() => {
+  "use strict";
+
+  const root = document.getElementById("phoenix-room");
+  const sim = window.Sim;
+  if (!root || !sim) return;
+
+  const find = part => document.getElementById("phoenix-room-" + part);
+  const svgRoom = root.parentElement.querySelector(".twin-grid");
+  const view = find("view");
+  const stage = find("stage");
+  const status = find("status");
+  const reduce = matchMedia("(prefers-reduced-motion: reduce)");
+  const points = [...root.querySelectorAll("[data-room-hotspot]")];
+  const selectors = [...root.querySelectorAll("[data-room-select]")];
+  const components = {
+    lamp: {
+      name: "Pendant lamp",
+      pin: "PA2 · RELAY OUTPUT",
+      text: "The lamp illuminates while either the relay contact or the manual wall switch is closed.",
+      position: [2.11, 2.62, -0.13], connection: "lamp",
+    },
+    plug: {
+      name: "Switched socket",
+      pin: "PA3 · RELAY OUTPUT",
+      text: "The socket has simulated power only when the plug relay is closed. This path is independent of the lamp.",
+      position: [3.24, 0.51, -3.03], connection: "plug",
+    },
+    door: {
+      name: "Magnetic door contact",
+      pin: "PA4 · DIGITAL INPUT",
+      text: "The controller detects a contact transition. The phone timestamps each door event it receives.",
+      position: [1.47, 2.43, -3.11], connection: "door",
+    },
+    manual: {
+      name: "Manual wall switch",
+      pin: "PARALLEL LAMP CONTACT",
+      text: "The physical switch can keep the lamp on even after the app opens the PA2 relay contact.",
+      position: [3.16, 1.49, -3.08], connection: "manual",
+    },
+    lm35: {
+      name: "LM35 sensor",
+      pin: "PE3 / AIN0 · ANALOG INPUT",
+      text: "The simulated firmware samples the analog temperature input once per simulated second and compares it with the limit.",
+      position: [-3.69, 1.64, -1.40], connection: "lm35",
+    },
+    firmware: {
+      name: "TM4C123 LaunchPad",
+      pin: "MCU · GPIO / ADC / UART1",
+      text: "UART1 receives ASCII commands from the HC-05. The firmware coordinates inputs, relay outputs, telemetry and acknowledgments.",
+      position: [1.17, 0.84, 1.88], connection: "firmware",
+    },
+  };
+  const initialCamera = { yaw: 0.78, pitch: 0.59, distance: 14.5, center: [0,.87,0] };
+  let camera = { ...initialCamera };
+  let projection = null;
+  let cameraChanged = true;
+  let selection = "lamp";
+  let latest = sim.state;
+  let mode = "2d";
+  let canvas = find("canvas");
+  let renderer = null;
+  let unsubscribe = null;
+  let frame = 0;
+  let draws = 0;
+  let visible = false;
+  let doorAngle = 0;
+  let lastFrame = null;
+  let signalUntil = 0;
+  let signalLinks = [0,0,0,0];
+  let lastActivity = null;
+  let lastInitializationMs = null;
+  const pointers = new Map();
+
+  const vertexSource = `
+    attribute vec3 aPosition;
+    attribute vec3 aNormal;
+    attribute vec3 aColor;
+    attribute vec3 aFlags;
+    uniform mat4 uViewProjection;
+    uniform float uDoor;
+    uniform mediump vec4 uDevice;
+    varying mediump vec3 vPosition;
+    varying mediump vec3 vNormal;
+    varying mediump vec3 vColor;
+    varying mediump vec2 vSurface;
+
+    void main() {
+      vec3 p = aPosition;
+      vec3 n = aNormal;
+      if (aFlags.z == 1.0) {
+        float c = cos(uDoor);
+        float s = sin(uDoor);
+        mat2 spin = mat2(c, s, -s, c);
+        vec2 hinge = vec2(1.03, -3.115);
+        p.xz = spin * (p.xz - hinge) + hinge;
+        n.xz = spin * n.xz;
+      }
+      if (aFlags.z == 2.0) {
+        p.z += (p.y - 1.41) * (uDevice.z * 1.5 - 0.75);
+      }
+      vPosition = p;
+      vNormal = n;
+      vColor = aColor;
+      vSurface = aFlags.xy;
+      gl_Position = uViewProjection * vec4(p, 1.0);
+    }
+  `;
+
+  const fragmentSource = `
+    precision mediump float;
+    uniform vec3 uEye;
+    uniform vec4 uDevice;
+    uniform vec4 uPaths;
+    uniform vec2 uCut;
+    uniform float uPhase;
+    uniform float uLink;
+    varying vec3 vPosition;
+    varying vec3 vNormal;
+    varying vec3 vColor;
+    varying vec2 vSurface;
+
+    void main() {
+      float group = floor(vSurface.y + 0.5);
+      if ((group == 1.0 && uCut.x < 0.5) || (group == 2.0 && uCut.y < 0.5)) discard;
+      vec3 n = normalize(vNormal);
+      vec3 key = normalize(vec3(-0.22, 0.94, 0.50));
+      vec3 viewDir = normalize(uEye - vPosition);
+      float keyFace = max(dot(n, key), 0.0);
+      float sky = 0.29 + 0.29 * max(n.y, 0.0);
+      float gloss = pow(max(dot(n, normalize(key + viewDir)), 0.0), 26.0) * 0.13;
+      vec3 result = vColor * (vec3(0.67, 0.86, 1.08) * sky + vec3(0.58, 0.59, 0.57) * keyFace)
+        + vec3(0.053, 0.065, 0.09) + gloss * vec3(0.66, 0.85, 1.0);
+      vec3 toLamp = vec3(2.11, 2.43, -0.13) - vPosition;
+      float angular = smoothstep(0.45, 0.89, normalize(toLamp).y);
+      float facing = max(dot(n, normalize(toLamp)), 0.05);
+      float amber = uDevice.x * angular * facing * 1.8 / (0.7 + dot(toLamp, toLamp) * 0.37);
+      result += vec3(1.0,0.57,0.24) * amber * (0.45 + vColor * 0.71);
+      float mat = floor(vSurface.x + 0.5);
+      if (mat == 1.0) result = mix(result, vec3(1.0,0.86,0.57), uDevice.x);
+      if (mat == 2.0) result = mix(result, vec3(0.28,0.95,0.71), uDevice.y);
+      if (mat == 3.0) result = mix(result, vec3(0.28,0.87,0.78), uDevice.z);
+      if (mat == 4.0) result = mix(vec3(0.30,0.85,0.88), vec3(1.0,0.24,0.26), uDevice.w);
+      if (mat == 9.0) result = mix(vec3(0.73,0.38,0.25), vec3(0.37,0.95,0.71), uLink);
+      if (mat == 10.0) result += vec3(0.021,0.099,0.162);
+      if (mat > 4.0 && mat < 9.0) {
+        float power = dot(vec4(mat == 5.0, mat == 6.0, mat == 7.0, mat == 8.0), uPaths);
+        float spark = smoothstep(0.58, 0.95, sin(2.2 * (vPosition.x + vPosition.z) - uPhase));
+        result = mix(result * 0.65, vColor * (0.65 + 0.6 * spark), 0.64 * power);
+      }
+      if (mat == 11.0) result = vec3(0.08,0.14,0.21) + vColor * 0.45;
+      gl_FragColor = vec4(clamp(result, 0.0, 1.0), 1.0);
+    }
+  `;
+
+  const difference = (a,b) => a.map((v,i) => v - b[i]);
+  const dot = (a,b) => a.reduce((sum,v,i) => sum + v * b[i], 0);
+  const cross = (a,b) => [a[1]*b[2]-a[2]*b[1], a[2]*b[0]-a[0]*b[2], a[0]*b[1]-a[1]*b[0]];
+  const unit = v => {
+    const length = Math.hypot(...v) || 1;
+    return v.map(n => n / length);
+  };
+  const clamp = (value,min,max) => Math.min(max,Math.max(min,value));
+  const rgb = hex => [16,8,0].map(shift => ((hex >> shift) & 255) / 255);
+
+  function viewProjection(aspect) {
+    const fit = Math.max(1, 1.29 / aspect);
+    const distance = camera.distance * fit;
+    const radial = Math.cos(camera.pitch) * distance;
+    const eye = [
+      camera.center[0] + Math.sin(camera.yaw) * radial,
+      camera.center[1] + Math.sin(camera.pitch) * distance,
+      camera.center[2] + Math.cos(camera.yaw) * radial,
+    ];
+    const back = unit(difference(eye,camera.center));
+    const right = unit(cross([0,1,0],back));
+    const up = cross(back,right);
+    const view = [
+      right[0],up[0],back[0],0, right[1],up[1],back[1],0, right[2],up[2],back[2],0,
+      -dot(right,eye),-dot(up,eye),-dot(back,eye),1,
+    ];
+    const f = 1 / Math.tan(0.34);
+    const near = .12;
+    const far = 70;
+    const projection = [
+      f/aspect,0,0,0, 0,f,0,0, 0,0,(far+near)/(near-far),-1, 0,0,2*far*near/(near-far),0,
+    ];
+    const matrix = Float32Array.from({length:16}, (_, i) => {
+      const row = i % 4;
+      const offset = i - row;
+      return projection[row] * view[offset] + projection[row+4] * view[offset+1] +
+        projection[row+8] * view[offset+2] + projection[row+12] * view[offset+3];
+    });
+    return {matrix,eye};
+  }
+
+  function mesh() {
+    const vertices = [];
+    const triangle = (a,b,c,color,flags,normal = unit(cross(difference(b,a),difference(c,a)))) => {
+      for (const position of [a,b,c]) vertices.push(...position,...normal,...color,...flags);
+    };
+    const quad = (a,b,c,d,color,flags,normal) => {
+      triangle(a,b,c,color,flags,normal);
+      triangle(a,c,d,color,flags,normal);
+    };
+    const box = (x,y,z,w,h,d,hex,material=0,wall=0,hinge=0) => {
+      const u=x-w/2, v=x+w/2, b=y-h/2, t=y+h/2, n=z-d/2, f=z+d/2;
+      const a=[u,b,n], B=[v,b,n], c=[v,t,n], D=[u,t,n], e=[u,b,f], F=[v,b,f], g=[v,t,f], H=[u,t,f];
+      const color = rgb(hex), flags = [material,wall,hinge];
+      quad(e,F,g,H,color,flags,[0,0,1]);
+      quad(B,a,D,c,color,flags,[0,0,-1]);
+      quad(a,e,H,D,color,flags,[-1,0,0]);
+      quad(F,B,c,g,color,flags,[1,0,0]);
+      quad(D,H,g,c,color,flags,[0,1,0]);
+      quad(a,B,F,e,color,flags,[0,-1,0]);
+    };
+    const cylinder = (x,y,z,top,bottom,height,hex,material=0,count=24) => {
+      const color = rgb(hex), flags = [material,0,0];
+      const floor = y-height/2, ceil = y+height/2;
+      for (let i=0; i<count; i++) {
+        const a=2*Math.PI*i/count, b=2*Math.PI*(i+1)/count;
+        const lowA=[x+Math.cos(a)*bottom,floor,z+Math.sin(a)*bottom];
+        const lowB=[x+Math.cos(b)*bottom,floor,z+Math.sin(b)*bottom];
+        const highA=[x+Math.cos(a)*top,ceil,z+Math.sin(a)*top];
+        const highB=[x+Math.cos(b)*top,ceil,z+Math.sin(b)*top];
+        quad(lowA,highA,highB,lowB,color,flags);
+        triangle([x,floor,z],lowA,lowB,color,flags,[0,-1,0]);
+        triangle([x,ceil,z],highB,highA,color,flags,[0,1,0]);
+      }
+    };
+    const line = (a,b,color,material,thickness=.027) => {
+      if (a[0] === b[0]) box(a[0],.053,(a[1]+b[1])/2,thickness,.012,Math.abs(a[1]-b[1]),color,material);
+      else box((a[0]+b[0])/2,.053,a[1],Math.abs(a[0]-b[0]),.012,thickness,color,material);
+    };
+    const path = (coordinates,color,material) => {
+      for (let i=1; i<coordinates.length; i++) line(coordinates[i-1],coordinates[i],color,material);
+    };
+    const backWall = (x,y,w,h,color=0x425768) => box(x,y,-3.33,w,h,.34,color,0,1);
+    const leftWall = (z,y,d,h,color=0x3d5362) => box(-4.03,y,z,.32,h,d,color,0,2);
+
+    // Layered foundation and alternating textured floor courses.
+    box(0,-.36,0,8.60,.13,7.12,0x162431);
+    box(0,-.23,0,8.42,.17,6.94,0x21374c);
+    box(0,-.14,0,8.49,.038,6.99,0x53aab6);
+    box(0,-.063,0,8.31,.12,6.82,0x354b59);
+    const courses = [0x53616b,0x475966,0x4b5b66,0x42535c,0x566570];
+    for (let z=0; z<14; z++) {
+      const depth = 6.70 / 14;
+      const offset = z % 2 ? .64 : 0;
+      let x=-4.12;
+      for (let row=0; x<4.11; row++) {
+        const len = Math.min(row===0 ? 1.73-offset : 1.73,4.12-x);
+        box(x+len/2,.006,-3.35+depth*(z+.5),len-.014,.023,depth-.014,courses[(z*3+row*2)%courses.length]);
+        x += len;
+      }
+    }
+    for (let i=0; i<18; i++) {
+      box(-3.75+i*.44,-.245,3.565,.15,.019,.013,i%3===0?0x88bac3:0x3c596b);
+    }
+    box(2.82,-.235,3.566,1.19,.059,.016,0x50768b,11);
+
+    // Cutaway walls, broad glazing and framed door recess.
+    leftWall(0,1.54,6.83,3.08);
+    leftWall(0,3.11,6.89,.10,0x6a919b);
+    for (let i=0; i<8; i++) box(-3.857,1.63,-3.19+i*.88,.015,2.78,.016,0x304658,0,2);
+    backWall(-3.66,1.54,.96,3.08);
+    backWall(-1.75,.57,2.86,1.14);
+    backWall(-1.75,2.89,2.86,.38);
+    backWall(.36,1.54,1.32,3.08);
+    backWall(1.80,2.79,1.56,.57);
+    backWall(3.34,1.54,1.55,3.08);
+    backWall(0,3.11,8.31,.10,0x73939e);
+    box(-3.847,.08,.06,.067,.135,6.67,0x74939a,0,2);
+    box(-1.54,.08,-3.133,5.02,.135,.056,0x8a9b9c,0,1);
+    box(3.35,.08,-3.133,1.53,.135,.056,0x8a9b9c,0,1);
+    box(-1.75,1.88,-3.45,2.85,1.56,.061,0x3a6183,10,1);
+    for (let i=0;i<12;i++) {
+      const height = .13 + ((i*11)%9)*.063;
+      box(-3.07+i*.239,1.1+height/2,-3.404,.16,height,.019,0x284255,0,1);
+      if (i%3===0) box(-3.07+i*.239,1.13+height*.7,-3.389,.026,.026,.009,0x708f9d,10,1);
+    }
+    for (const x of [-3.16,-1.75,-.35]) box(x,1.91,-3.26,.073,1.59,.31,0x8aacb6,0,1);
+    for (const y of [1.13,1.84,2.68]) box(-1.75,y,-3.25,2.87,.069,.32,0x85a5b1,0,1);
+    box(-1.75,1.10,-3.11,2.98,.085,.37,0x8d9d9c,0,1);
+    for (const x of [1.03,2.57]) box(x,1.27,-3.165,.094,2.5,.26,0x74827c,0,1);
+    box(1.80,2.47,-3.17,1.64,.108,.26,0x788a84,0,1);
+    box(1.795,.048,-3.214,1.52,.062,.32,0x899390);
+    box(1.788,1.24,-3.115,1.44,2.38,.113,0x555e61,0,0,1);
+    for (const y of [.61,1.7]) {
+      box(1.785,y,-3.046,1.14,.91,.041,0x899594,0,0,1);
+      box(1.785,y,-3.020,1.02,.80,.028,0x667774,0,0,1);
+    }
+    box(2.30,1.23,-2.995,.052,.16,.045,0x51493e,0,0,1);
+    box(2.25,1.25,-2.958,.158,.042,.049,0xc8a873,0,0,1);
+    box(1.47,2.41,-2.959,.19,.055,.044,0x64c7cc,0,1);
+
+    // Wall plate, socket and temperature module.
+    box(3.18,1.43,-3.105,.35,.39,.095,0xa7b7b6,0,1);
+    box(3.18,1.43,-3.043,.145,.232,.074,0x6c8287,3,1,2);
+    box(3.18,1.43,-2.998,.075,.112,.018,0xa8b9bb,0,1,2);
+    box(3.24,.51,-3.106,.48,.33,.096,0x8fa3a9,0,1);
+    for (const x of [3.12,3.28]) box(x,.52,-3.05,.044,.087,.023,0x15293e,0,1);
+    box(3.41,.52,-3.044,.045,.064,.024,0x27445a,2,1);
+    box(-3.812,1.55,-1.4,.143,.36,.53,0x8ba6aa,0,2);
+    box(-3.729,1.55,-1.4,.037,.26,.411,0x324c61,0,2);
+    for (let i=0;i<3;i++) box(-3.703,1.49+i*.045,-1.35,.012,.014,.22,0x78b6c3,0,2);
+    box(-3.698,1.60,-1.543,.022,.052,.042,0x64bac4,4,2);
+
+    // Furniture, pendant assembly, cabinet and original board model.
+    const foot = (x,z) => box(x,.10,z,.085,.17,.085,0x273948);
+    for (const x of [-3.29,-2.01]) for (const z of [-.24,1.80]) foot(x,z);
+    box(-2.73,.42,.78,1.61,.40,2.40,0x485f65);
+    box(-3.37,.78,.78,.35,.81,2.37,0x4b777e);
+    for (const z of [-.26,1.82]) box(-2.71,.64,z,1.33,.29,.32,0x62848a);
+    for (const z of [.25,1.28]) {
+      box(-2.56,.665,z,1.03,.19,.937,0x56818a);
+      box(-3.13,.89,z,.18,.48,.91,0x6a9299);
+    }
+    box(-2.49,.795,1.56,.38,.17,.36,0xc39a68);
+    box(-.90,.033,.74,2.75,.029,2.64,0x39465f);
+    for (const x of [-2.22,.42]) box(x,.054,.74,.016,.003,2.56,0x667b8b);
+    for (const z of [-.55,2.03]) box(-.9,.054,z,2.66,.003,.016,0x667b8b);
+    for (const x of [-1.27,-.42]) for (const z of [.31,1.14]) box(x,.20,z,.055,.35,.055,0x213643);
+    box(-.84,.40,.72,1.18,.10,1.11,0x947f69);
+    box(-1.09,.46,.91,.38,.034,.25,0x334f70);
+    box(-1.045,.493,.9,.25,.032,.19,0xa48a72);
+    cylinder(-.56,.485,.46,.085,.069,.075,0x8fbbc1,0,12);
+    cylinder(-.56,.526,.46,.068,.068,.005,0x634f42,0,12);
+    box(2.11,2.96,-1.73,.148,.10,3.02,0x516675);
+    cylinder(2.11,2.88,-.13,.027,.027,.27,0x85959d,0,12);
+    cylinder(2.11,2.59,-.13,.155,.428,.35,0xbd895f);
+    cylinder(2.11,2.406,-.13,.402,.362,.028,0xaf9878,1);
+    cylinder(2.11,2.407,-.13,.431,.431,.026,0x856b5b);
+    cylinder(2.11,2.392,-.13,.355,.355,.021,0xa6a397,1);
+    cylinder(3.20,.27,-2.14,.265,.217,.49,0x9c8271,0,16);
+    cylinder(3.20,.501,-2.14,.231,.23,.035,0x384951,0,16);
+    cylinder(3.18,.86,-2.13,.031,.044,.74,0x566b60,0,10);
+    const leaf = rgb(0x568c77);
+    for (let i=0;i<9;i++) {
+      const a=i*2.399;
+      const base=[3.18,.63+i*.073,-2.13];
+      const tip=[base[0]+Math.cos(a)*.43,base[1]+.37,base[2]+Math.sin(a)*.43];
+      const side = [Math.sin(a)*.10,0,-Math.cos(a)*.10];
+      const mid = tip.map((v,index)=>(v+base[index])/2);
+      const ridge=[mid[0],mid[1]+.105,mid[2]];
+      const e=mid.map((v,j)=>v+side[j]), f=mid.map((v,j)=>v-side[j]);
+      triangle(base,e,ridge,leaf,[0,0,0],[0,1,0]);
+      triangle(ridge,e,tip,leaf,[0,0,0],[0,1,0]);
+      const bright=rgb(0x6c9f80);
+      triangle(base,ridge,f,bright,[0,0,0],[0,1,0]);
+      triangle(ridge,tip,f,bright,[0,0,0],[0,1,0]);
+    }
+    box(1.17,.21,1.91,1.51,.403,.94,0x293e51);
+    box(1.17,.435,1.91,1.58,.083,1.0,0x526a76);
+    box(1.17,.18,2.39,1.36,.107,.028,0x3f6d80,11);
+    box(1.17,.505,1.91,1.12,.056,.64,0xa34c57);
+    box(1.17,.558,1.91,.32,.052,.30,0x182936);
+    box(1.17,.59,1.91,.23,.019,.204,0x354f5f);
+    box(.77,.552,1.91,.142,.064,.21,0xb8c2c1);
+    for(let i=0;i<9;i++) {
+      const x=.69+i*.12;
+      for (const z of [1.65,2.166]) box(x,.557,z,.027,.052,.049,0xe3ba6d);
+    }
+    box(1.6,.555,1.96,.07,.048,.063,0x6bd4b4,9);
+    for(const z of [1.74,2.04]) box(.95,.55,z,.103,.031,.067,0x344556);
+    path([[1.17,1.91],[1.17,1.44],[2.11,1.44],[2.11,-.14]],0xd2ab73,5);
+    path([[1.33,1.91],[1.33,1.52],[3.24,1.52],[3.24,-3.06]],0x70cdbe,6);
+    path([[.98,1.81],[.98,1.47],[1.48,1.47],[1.48,-3.06]],0x999de1,7);
+    path([[.85,1.85],[.85,1.40],[-3.72,1.40],[-3.72,-1.4]],0x66afbf,8);
+    return new Float32Array(vertices);
+  }
+
+  function createRenderer(surface) {
+    const gl = surface.getContext("webgl", {alpha:true, antialias:true, depth:true, powerPreference:"low-power"});
+    if (!gl) return null;
+    const compile = (type,source) => {
+      const shader = gl.createShader(type);
+      gl.shaderSource(shader,source);
+      gl.compileShader(shader);
+      if (gl.getShaderParameter(shader,gl.COMPILE_STATUS)) return shader;
+      gl.deleteShader(shader);
+      return null;
+    };
+    const vertex = compile(gl.VERTEX_SHADER,vertexSource);
+    const fragment = compile(gl.FRAGMENT_SHADER,fragmentSource);
+    const program = gl.createProgram();
+    if (vertex) gl.attachShader(program,vertex);
+    if (fragment) gl.attachShader(program,fragment);
+    gl.linkProgram(program);
+    if (vertex) gl.deleteShader(vertex);
+    if (fragment) gl.deleteShader(fragment);
+    if (!gl.getProgramParameter(program,gl.LINK_STATUS)) {
+      gl.deleteProgram(program);
+      gl.getExtension("WEBGL_lose_context")?.loseContext();
+      return null;
+    }
+    const geometry = mesh();
+    const vertexCount = geometry.length / 12;
+    const buffer = gl.createBuffer();
+    gl.bindBuffer(gl.ARRAY_BUFFER,buffer);
+    gl.bufferData(gl.ARRAY_BUFFER,geometry,gl.STATIC_DRAW);
+    gl.useProgram(program);
+    ["aPosition","aNormal","aColor","aFlags"].forEach((name,index) => {
+      const location = gl.getAttribLocation(program,name);
+      gl.enableVertexAttribArray(location);
+      gl.vertexAttribPointer(location,3,gl.FLOAT,false,48,index*12);
+    });
+    const uniforms = Object.fromEntries(["uViewProjection","uEye","uDoor","uDevice","uPaths","uCut","uPhase","uLink"]
+      .map(name => [name,gl.getUniformLocation(program,name)]));
+    gl.enable(gl.DEPTH_TEST);
+    gl.clearColor(0,0,0,0);
+    return {
+      paint(matrix,eye,door,devices,routes,phase,linked) {
+        gl.viewport(0,0,surface.width,surface.height);
+        gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT);
+        gl.uniformMatrix4fv(uniforms.uViewProjection,false,matrix);
+        gl.uniform3fv(uniforms.uEye,eye);
+        gl.uniform1f(uniforms.uDoor,door);
+        gl.uniform4fv(uniforms.uDevice,devices);
+        gl.uniform4fv(uniforms.uPaths,routes);
+        gl.uniform2f(uniforms.uCut,Number(eye[2] > -3.2),Number(eye[0] > -3.9));
+        gl.uniform1f(uniforms.uPhase,phase);
+        gl.uniform1f(uniforms.uLink,Number(linked));
+        gl.drawArrays(gl.TRIANGLES,0,vertexCount);
+      },
+      dispose(force) {
+        gl.deleteBuffer(buffer);
+        gl.deleteProgram(program);
+        if (force && !gl.isContextLost()) gl.getExtension("WEBGL_lose_context")?.loseContext();
+      },
+    };
+  }
+
+  function showReadouts(state) {
+    const temp = state.initialized ? state.measuredTemperature.toFixed(1) : "—";
+    Object.assign(root.dataset,{
+      lamp:String(state.actualLamp), plug:String(state.plugPowered), door:String(state.doorOpen),
+      manual:String(state.manualClosed), alarm:String(state.alarm), temperature:temp,
+    });
+    find("temperature").textContent = temp === "—" ? temp : temp + " °C";
+    find("alarm").textContent = !state.initialized ? "—" : state.alarm ? "Active" : "Clear";
+    find("lamp").textContent = (state.lampRelay ? "On" : "Off") + (state.actualLamp ? " · lit" : " · dark");
+    find("plug").textContent = state.plugPowered ? "Powered" : "Off";
+    find("door").textContent = state.doorOpen ? "Open" : "Closed";
+    find("manual").textContent = state.manualClosed ? "Closed" : "Open";
+    const confirmation = !state.connected ? "link offline" : state.app.fresh ? state.app.lastAck || "—" : "status pending";
+    find("confirmation").textContent = "Phone confirmation · " + confirmation;
+    const values = {lamp:state.lampRelay,plug:state.plugPowered,door:state.doorOpen,manual:state.manualClosed};
+    for (const control of root.querySelectorAll("[data-room-act]")) {
+      control.setAttribute("aria-pressed",String(values[control.dataset.roomAct]));
+    }
+  }
+
+  function observe(state) {
+    const signature = [state.actualLamp,state.lampRelay,state.plugPowered,state.doorOpen,state.manualClosed,
+      state.alarm,state.initialized,state.measuredTemperature,state.app.lastAck,state.app.fresh,state.connected].join("|");
+    latest = state;
+    if (signature !== observe.signature) {
+      observe.signature = signature;
+      showReadouts(state);
+    }
+    const pose = [state.actualLamp,state.plugPowered,state.doorOpen,state.manualClosed,state.alarm,state.connected].join("|");
+    if (pose !== observe.pose) {
+      observe.pose = pose;
+      requestDraw();
+    }
+    const activity = state.activity;
+    if (activity !== lastActivity) {
+      lastActivity = activity;
+      if (activity && ["command","door","alarm","manual"].includes(activity.kind)) {
+        const route = activity.path;
+        signalLinks = ["lamp","plug","door","lm35"].map(key => Number(route.includes(key)));
+        if (signalLinks.some(Boolean)) {
+          signalUntil = performance.now() + 680;
+          requestDraw();
+        }
+      }
+    }
+  }
+
+  function updatePoints(matrix) {
+    for (const node of points) {
+      const [x,y,z] = components[node.dataset.roomHotspot].position;
+      const w = matrix[3]*x+matrix[7]*y+matrix[11]*z+matrix[15];
+      const u = (matrix[0]*x+matrix[4]*y+matrix[8]*z+matrix[12])/w;
+      const v = (matrix[1]*x+matrix[5]*y+matrix[9]*z+matrix[13])/w;
+      node.hidden = w <= 0 || Math.abs(u) > .95 || Math.abs(v) > .88;
+      node.style.left = ((u+1)*50).toFixed(2) + "%";
+      node.style.top = ((1-v)*50).toFixed(2) + "%";
+    }
+  }
+
+  function draw(now) {
+    frame = 0;
+    if (!renderer || !visible || document.hidden) return;
+    const width = stage.clientWidth;
+    const height = stage.clientHeight;
+    if (!width || !height) return;
+    const density = Math.min(devicePixelRatio || 1, 1.65, 1250 / width);
+    const pixelsWide = Math.round(width*density), pixelsHigh = Math.round(height*density);
+    if (canvas.width !== pixelsWide) canvas.width = pixelsWide;
+    if (canvas.height !== pixelsHigh) canvas.height = pixelsHigh;
+    const destination = latest.doorOpen ? 1.52 : 0;
+    const delta = lastFrame === null ? 16 : clamp(now-lastFrame,1,40);
+    lastFrame = now;
+    doorAngle += (destination-doorAngle) * (1-Math.exp(-delta/76));
+    if (Math.abs(doorAngle-destination) < .009) doorAngle = destination;
+    const flashing = now < signalUntil;
+    const routes = flashing ? signalLinks : [0,0,0,0];
+    if (cameraChanged || projection?.width !== width || projection?.height !== height) {
+      cameraChanged = false;
+      projection = {...viewProjection(width/height),width,height};
+      updatePoints(projection.matrix);
+      const degrees = value => Math.round(value*180/Math.PI);
+      const heading = ((degrees(camera.yaw)%360)+360)%360;
+      find("heading").textContent = String(heading).padStart(3,"0") + "° / " + degrees(camera.pitch) + "°";
+    }
+    const {matrix,eye} = projection;
+    const devices = [latest.actualLamp,latest.plugPowered,latest.manualClosed,latest.alarm].map(Number);
+    renderer.paint(matrix,eye,doorAngle,devices,routes,now*.013,latest.connected);
+    draws++;
+    if (doorAngle !== destination || flashing) requestDraw();
+    else lastFrame = null;
+  }
+
+  function requestDraw() {
+    if (!frame && visible && renderer && !document.hidden) frame = requestAnimationFrame(draw);
+  }
+
+  function stopDrawing() {
+    if (frame) cancelAnimationFrame(frame);
+    frame = 0;
+    lastFrame = null;
+  }
+
+  function contextualFocus(key,frameCamera = true) {
+    const part = components[key];
+    if (!part) return false;
+    selection = key;
+    find("pin").textContent = part.pin;
+    find("component").textContent = part.name;
+    find("description").textContent = part.text;
+    for (const point of points) point.setAttribute("aria-pressed",String(point.dataset.roomHotspot === key));
+    for (const button of selectors) button.setAttribute("aria-pressed",String(button.dataset.roomSelect === key));
+    if (frameCamera) {
+      const [x,y,z] = part.position;
+      camera = {...initialCamera,center:[x*.28,.83+y*.25,z*.25],distance:11.8};
+      cameraChanged = true;
+      requestDraw();
+    }
+    return true;
+  }
+
+  function resetCamera() {
+    camera = {...initialCamera};
+    cameraChanged = true;
+    requestDraw();
+  }
+
+  function contextLost(event) {
+    event.preventDefault();
+    selectMode("2d","The 3D graphics context was lost. The 2D schematic is active.");
+    find("3d").focus({preventScroll:true});
+  }
+
+  function selectMode(requested,message = "") {
+    if (requested !== "2d" && requested !== "3d") return false;
+    if (requested === "3d" && reduce.matches) {
+      return selectMode("2d","Reduced motion is enabled. Use the 2D schematic to operate the same simulation.");
+    }
+    if (requested === "3d" && mode !== "3d") {
+      const surface = canvas.cloneNode(false);
+      canvas.replaceWith(surface);
+      canvas = surface;
+      const started = performance.now();
+      try {
+        renderer = createRenderer(canvas);
+      } catch {
+        renderer = null;
+      }
+      lastInitializationMs = performance.now()-started;
+      if (!renderer) {
+        return selectMode("2d","3D graphics are unavailable in this browser. The 2D schematic is active.");
+      }
+      canvas.addEventListener("webglcontextlost",contextLost);
+      doorAngle = sim.state.doorOpen ? 1.52 : 0;
+      observe.signature = null;
+      observe.pose = null;
+      unsubscribe = sim.subscribe(observe);
+    }
+    if (requested === "2d" && renderer) {
+      stopDrawing();
+      unsubscribe?.();
+      unsubscribe = null;
+      canvas.removeEventListener("webglcontextlost",contextLost);
+      renderer.dispose(true);
+      renderer = null;
+      projection = null;
+      signalUntil = 0;
+      lastActivity = null;
+      pointers.clear();
+      canvas.width = canvas.height = 1;
+    }
+    mode = requested;
+    root.dataset.mode = mode;
+    find("2d").setAttribute("aria-pressed",String(mode === "2d"));
+    find("3d").setAttribute("aria-pressed",String(mode === "3d"));
+    find("3d").setAttribute("aria-disabled",String(reduce.matches));
+    view.hidden = mode === "2d";
+    svgRoom.hidden = mode === "3d";
+    status.hidden = !message;
+    status.textContent = message;
+    if (mode === "3d") {
+      const rect = stage.getBoundingClientRect();
+      visible = rect.top < innerHeight && rect.bottom > 0;
+      requestDraw();
+    }
+    return mode === "3d";
+  }
+
+  function moveCamera(yaw,pitch,scale=1) {
+    camera.yaw += yaw;
+    camera.pitch = clamp(camera.pitch+pitch,.30,1.23);
+    camera.distance = clamp(camera.distance*scale,6.9,23);
+    cameraChanged = true;
+    requestDraw();
+  }
+
+  const cameraActions = {
+    left:() => moveCamera(-.18,0), right:() => moveCamera(.18,0),
+    closer:() => moveCamera(0,0,.86), farther:() => moveCamera(0,0,1.17), reset:resetCamera,
+  };
+  const deviceActions = {lamp:"toggleLamp",plug:"togglePlug",door:"toggleDoor",manual:"toggleManual"};
+
+  root.addEventListener("click",event => {
+    const button = event.target.closest("button");
+    if (!button) return;
+    if (button.id === "phoenix-room-3d") selectMode("3d");
+    if (button.id === "phoenix-room-2d") selectMode("2d");
+    if (button.id === "phoenix-room-reset-sim") {
+      sim.free();
+      resetCamera();
+    }
+    const inspected = button.dataset.roomSelect || button.dataset.roomHotspot;
+    if (inspected) contextualFocus(inspected,false);
+    if (button.dataset.roomCamera) cameraActions[button.dataset.roomCamera]();
+    if (button.dataset.roomAct) sim[deviceActions[button.dataset.roomAct]]();
+  });
+  document.querySelector("[data-phoenix-open-room]")?.addEventListener("click", event => {
+    if (!event.ctrlKey && !event.metaKey && !event.shiftKey && !event.altKey) selectMode("3d");
+  });
+  find("trace").addEventListener("click",() => window.Architecture?.inspect(components[selection].connection));
+  stage.addEventListener("keydown",event => {
+    if (event.target !== stage) return;
+    const binding = {
+      ArrowLeft:cameraActions.left, ArrowRight:cameraActions.right,
+      ArrowUp:() => moveCamera(0,.12), ArrowDown:() => moveCamera(0,-.12),
+      "+":cameraActions.closer, "=":cameraActions.closer, "-":cameraActions.farther, Home:resetCamera,
+    }[event.key];
+    if (!binding) return;
+    event.preventDefault();
+    binding();
+  });
+  stage.addEventListener("wheel",event => {
+    if (event.target !== canvas || document.activeElement !== stage) return;
+    event.preventDefault();
+    moveCamera(0,0,Math.exp(clamp(event.deltaY,-140,140)*.0016));
+  }, {passive:false});
+  stage.addEventListener("pointerdown",event => {
+    if (event.target !== canvas || event.button !== 0) return;
+    canvas.setPointerCapture(event.pointerId);
+    if (event.pointerType === "mouse") stage.focus({preventScroll:true});
+    pointers.set(event.pointerId,[event.clientX,event.clientY]);
+  });
+  stage.addEventListener("pointermove",event => {
+    const previous = pointers.get(event.pointerId);
+    if (!previous) return;
+    const next = [event.clientX,event.clientY];
+    const second = [...pointers.entries()].find(([id]) => id !== event.pointerId)?.[1];
+    pointers.set(event.pointerId,next);
+    if (!second) {
+      moveCamera((previous[0]-next[0])*.009,(next[1]-previous[1])*.007);
+      return;
+    }
+    const oldGap = Math.hypot(...difference(previous,second));
+    const newGap = Math.hypot(...difference(next,second));
+    if (oldGap > 5 && newGap > 5) moveCamera(0,0,clamp(oldGap/newGap,.83,1.20));
+  });
+  for (const eventName of ["pointerup","pointercancel","lostpointercapture"]) {
+    stage.addEventListener(eventName,event => pointers.delete(event.pointerId));
+  }
+
+  const observer = new IntersectionObserver(([entry]) => {
+    visible = entry.isIntersecting;
+    if (visible) requestDraw();
+    else stopDrawing();
+  });
+  observer.observe(stage);
+  new ResizeObserver(requestDraw).observe(stage);
+  document.addEventListener("visibilitychange",() => document.hidden ? stopDrawing() : requestDraw());
+  reduce.addEventListener("change",() => {
+    find("3d").setAttribute("aria-disabled",String(reduce.matches));
+    if (reduce.matches && mode === "3d") selectMode("2d","Reduced motion is enabled. The 2D schematic is active.");
+  });
+  showReadouts(sim.state);
+  selectMode("2d",reduce.matches ? "Reduced motion is enabled. The 2D schematic is active." : "");
+
+  window.PhoenixRoom = Object.freeze({
+    selectMode, resetCamera, focus:contextualFocus,
+    get mode() { return mode; },
+    get diagnostics() {
+      return {
+        draws, framesPending:Number(Boolean(frame)), initialized:Boolean(renderer),
+        subscriptions:Number(Boolean(unsubscribe)), width:renderer ? canvas.width : 0,
+        height:renderer ? canvas.height : 0, initializationMs:lastInitializationMs,
+      };
+    },
+  });
+})();
+
+(() => {
+  const root = document.getElementById('firmware-xray');
+  const sim = window.Sim;
+  if (!root || !sim) return;
+
+  const find = selector => root.querySelector(selector);
+  const list = selector => [...root.querySelectorAll(selector)];
+  const scenarioButtons = list('[data-xray-scenario]');
+  const nodeButtons = list('[data-xray-node]');
+  const registerButtons = list('[data-xray-register], [data-xray-inspect]');
+  const controls = Object.fromEntries(list('[data-xray-action]').map(button => [button.dataset.xrayAction, button]));
+  const knownScenarios = new Set(scenarioButtons.map(button => button.dataset.xrayScenario));
+  const schematic = find('.xray-schematic');
+  const history = find('[data-xray-history]');
+  const values = find('[data-xray-inspector-values]');
+  const time = find('[data-xray-clock]');
+  const mode = find('[data-xray-mode]');
+  const parser = find('[data-xray-parser]');
+  const stageReadout = find('[data-xray-stage]');
+  const eventReadout = find('[data-xray-event]');
+  const inspectorTitle = find('[data-xray-inspector-title]');
+  const inspectorCopy = find('[data-xray-inspector-copy]');
+  const inspectorSource = find('[data-xray-inspector-source]');
+  const playLabel = controls.play.querySelector('span');
+  const speed = find('#xray-speed');
+
+  const stageNames = {
+    idle: 'Ready', ready: 'Ready', boot: 'Boot', peripherals: 'Initialize', link: 'Link state',
+    app: 'Compose ASCII', bluetooth: 'Bluetooth', uart: 'UART1 RX', parse: 'Parse LF line',
+    gpio: 'GPIO', relay: 'Relay changes', load: 'Load state', adc: 'ADC sample',
+    compare: 'Compare', boardTx: 'UART1 TX', phoneRx: 'Phone RX', ack: 'Confirmed',
+    status: 'Status', blocked: 'Blocked', diagnostic: 'Rejected', local: 'Input changes',
+  };
+  const stageNodes = {
+    boot: ['cpu'], peripherals: ['rx', 'cpu', 'adc', 'gpio'], link: ['app', 'bt'],
+    app: ['app'], uart: ['bt', 'rx'], parse: ['rx', 'cpu'], relay: ['gpio', 'device'],
+    load: ['device'], adc: ['adc', 'cpu'], compare: ['adc', 'cpu', 'compare'],
+    boardTx: ['cpu', 'tx'], phoneRx: ['bt', 'app'], ack: ['app'], status: ['cpu', 'app'],
+    blocked: ['app'], diagnostic: ['cpu'],
+  };
+  const gpioNames = {
+    lamp: 'PA2 / lamp relay', plug: 'PA3 / plug relay', door: 'PA4 / door input',
+    temperature: 'PE3 / AIN0',
+  };
+  const switchState = value => value === null || value === undefined ? 'Unknown' : value ? 'On' : 'Off';
+  const temperature = value => value === null || value === undefined ? 'Unknown' : value.toFixed(1) + ' °C';
+  const doorState = value => value === null || value === undefined ? 'Unknown' : value ? 'Open' : 'Closed';
+  const stateName = record => record ? record.state.replaceAll('-', ' ') : 'Waiting';
+  const wireText = record => {
+    if (!record) return '—';
+    if (record.wire === false) return 'Conceptual fields or diagnostic';
+    return record.text.length > 34 ? record.text.slice(0, 34) + '…' : record.text + ' [LF]';
+  };
+
+  const views = {
+    gpio: {
+      title: 'GPIO DATA, DIR & DEN',
+      copy: 'DATA reflects the logical port state. DIR selects input or output. DEN enables the digital path. During bounce, PA4 reflects the simulated raw contact.',
+      source: 'executeCommand() · toggleDoor()',
+      rows: state => [
+        ['DATA', state.initialized ? `PA2 ${switchState(state.lampRelay)} · PA3 ${switchState(state.plugRelay)} · PA4 ${doorState(state.fault?.contact?.rawOpen ?? state.doorOpen)}` : 'Controller off'],
+        ['DIR', 'PA2 output · PA3 output · PA4 input'],
+        ['DEN', 'PA2, PA3 and PA4 digital roles'],
+        ['Polarity', 'Relay drive and switch voltage depend on wiring'],
+      ],
+    },
+    uart: {
+      title: 'UART1 receive and transmit',
+      copy: 'The board collects ASCII characters through line feed. Its receive pin connects to the module’s transmit pin, and its transmit pin connects to the module’s receive pin.',
+      source: 'startCommand() · transmit()',
+      rows: state => [
+        ['RX wiring', 'HC-05 TXD → PB0 / U1Rx'],
+        ['TX wiring', 'PB1 / U1Tx → HC-05 RXD'],
+        ['Frame', '9600 baud · ASCII · LF delimiter'],
+        ['App attempt', wireText(state.outbound.at(-1)) + ' · ' + stateName(state.outbound.at(-1))],
+        ['Board output', wireText(state.inbound.at(-1)) + ' · ' + stateName(state.inbound.at(-1))],
+      ],
+    },
+    adc: {
+      title: 'ADC sample and conversion',
+      copy: 'The LM35 changes its output by about 10 mV per °C. This illustration assumes a 3.3 V reference and an ideal 12-bit conversion.',
+      source: 'sampleTemperature()',
+      rows: state => {
+        const mv = Math.round(state.measuredTemperature * 10);
+        const count = Math.round(Math.min(3300, Math.max(0, mv)) * 4095 / 3300);
+        return [
+          ['Input', 'LM35 → PE3 / AIN0'],
+          ['Nominal V', state.initialized ? mv + ' mV' : '—'],
+          ['Ideal count', state.initialized ? count + ' / 4095' : '—'],
+          ['Last sample', state.initialized ? temperature(state.measuredTemperature) : '—'],
+          ['Cadence', 'One sample per simulated second'],
+        ];
+      },
+    },
+    compare: {
+      title: 'Temperature threshold',
+      copy: 'The board activates the alarm above the configured limit and clears it at or below the limit. An ALARM line reports a change.',
+      source: 'sampleTemperature() · evaluateAlarm()',
+      rows: state => [
+        ['Condition', 'sample > limit'],
+        ['Board sample', state.initialized ? temperature(state.measuredTemperature) : '—'],
+        ['Board limit', state.limit + ' °C'],
+        ['Board alarm', state.initialized ? (state.alarm ? 'Active' : 'Clear') : 'Waiting'],
+        ['Phone alarm', state.app.alarm === null ? 'Unknown' : state.app.alarm ? 'Active' : 'Clear'],
+      ],
+    },
+    parser: {
+      title: 'Command parser and dispatch',
+      copy: 'Once UART1 receives a complete line, the parser validates a command before firmware touches a relay or limit. A valid LAMP:1 requests the PA2 relay path and receives ACK:LAMP:1 when delivery succeeds.',
+      source: 'parseCommand() · executeCommand() · acknowledge()',
+      rows: state => [
+        ['Frame ending', 'Line feed (LF)'],
+        ['Latest line', wireText(state.outbound.at(-1))],
+        ['Lifecycle', stateName(state.outbound.at(-1))],
+        ['Response', state.app.lastAck || 'No confirmation yet'],
+      ],
+    },
+    phone: {
+      title: 'Phone request and receipt',
+      copy: 'The app creates a line. It confirms the requested state after successful acknowledgment, and stamps each door event with its own receipt clock.',
+      source: 'send() · acknowledge() · toggleDoor() · sendStatus()',
+      rows: state => [
+        ['Latest ACK', state.app.lastAck || '—'],
+        ['Lamp relay', switchState(state.app.lampRelay)],
+        ['Last reported', temperature(state.app.temperature) + (state.app.temperatureStale ? ' · stale' : '')],
+        ['Door receipt', state.history.length ? sim.formatClock(state.history.at(-1).time) : 'No door events'],
+        ['Board snapshot', state.app.fresh ? 'Current' : 'Stale or awaiting sync'],
+      ],
+    },
+    transport: {
+      title: 'HC-05 serial bridge',
+      copy: 'The link carries app commands toward UART1 and sends board messages back to the phone. Packets from an interrupted Bluetooth session cannot confirm a later session.',
+      source: 'setConnection() · startCommand() · transmit()',
+      rows: state => [
+        ['Link', state.connected ? 'Connected' : 'Disconnected'],
+        ['App → MCU', 'HC-05 TXD → PB0 / U1Rx'],
+        ['MCU → App', 'PB1 / U1Tx → HC-05 RXD'],
+        ['Board snapshot', state.app.fresh ? 'Current' : 'Stale or awaiting sync'],
+      ],
+    },
+    device: {
+      title: 'Outputs and physical indications',
+      copy: 'PA2 drives the lamp relay and PA3 drives the socket relay. The lamp stays lit whenever either parallel path is closed. The magnetic door switch changes the PA4 input.',
+      source: 'executeCommand() · toggleManual() · toggleDoor()',
+      rows: state => [
+        ['Lamp relay', switchState(state.lampRelay)],
+        ['Wall switch', state.manualClosed ? 'Closed' : 'Open'],
+        ['Lamp', state.actualLamp ? 'Illuminated' : 'Dark'],
+        ['Socket', state.plugPowered ? 'Powered' : 'Unpowered'],
+        ['Door', doorState(state.doorOpen)],
+      ],
+    },
+  };
+
+  let register = 'gpio';
+  let currentInspectorKey = '';
+  let previousState;
+  let previousActivity;
+  let traceKey = '';
+
+  function text(element, value) {
+    if (element.textContent !== value) element.textContent = value;
+  }
+
+  function setUnavailable(button, unavailable) {
+    const attribute = String(Boolean(unavailable));
+    if (button.getAttribute('aria-disabled') !== attribute) button.setAttribute('aria-disabled', attribute);
+  }
+
+  function relatedEvents(state, scenario) {
+    if (!scenario) return state.trace;
+    const kinds = scenario === 'door' ? ['door'] : scenario === 'temperature'
+      ? ['temperature', 'alarm', 'command', 'ack'] : ['command', 'ack'];
+    return state.trace.filter(event => kinds.includes(event.kind) || event.stage === 'idle' || event.kind === 'fault');
+  }
+
+  function activeNodes(event) {
+    switch (event?.stage) {
+      case 'bluetooth': return event.from === 'uart' ? ['tx', 'bt'] : ['app', 'bt'];
+      case 'gpio': return event.kind === 'door' ? ['device', 'gpio', 'cpu'] : ['cpu', 'gpio'];
+      case 'local': return event.kind === 'temperature' ? ['compare', 'adc'] : ['device'];
+      default: return stageNodes[event?.stage] ?? [];
+    }
+  }
+
+  function renderEvent(event, scenario) {
+    const rejected = event?.kind === 'fault' ? 'Diagnostic' : 'Ready';
+    const key = event?.stage === 'gpio' && event.kind === 'command' ? 'Validated → GPIO' : stageNames[event?.stage] ?? rejected;
+    const pin = event?.stage === 'gpio' && gpioNames[scenario] ? ' · ' + gpioNames[scenario] : '';
+    const active = activeNodes(event);
+    text(stageReadout, key.toUpperCase() + pin);
+    text(eventReadout, event?.text ?? 'Waiting for a command or input change.');
+    for (const button of nodeButtons) button.dataset.active = String(active.includes(button.dataset.xrayNode));
+    schematic.dataset.signal = active.length ? 'active' : 'idle';
+    const parseState = { uart: 'Reading bytes', parse: 'LF received', gpio: 'Dispatch', relay: 'Output applied', ack: 'Confirmed' };
+    text(parser, parseState[event?.stage] ?? 'Awaiting LF');
+  }
+
+  function renderHistory(events) {
+    const recent = events.slice(-5).reverse();
+    const key = recent.map(event => event.id).join(':');
+    if (traceKey === key) return;
+    traceKey = key;
+    const fragment = document.createDocumentFragment();
+    for (const event of recent) {
+      const row = document.createElement('li');
+      const stamp = document.createElement('time');
+      const label = document.createElement('strong');
+      const detail = document.createElement('span');
+      stamp.textContent = sim.formatClock(event.time);
+      label.textContent = stageNames[event.stage] ?? event.stage;
+      detail.textContent = event.text;
+      row.dataset.stage = event.stage;
+      row.append(stamp, label, detail);
+      fragment.append(row);
+    }
+    history.replaceChildren(fragment);
+  }
+
+  function renderInspector(state) {
+    const view = views[register];
+    const entries = view.rows(state);
+    const key = JSON.stringify([register, entries]);
+    if (key === currentInspectorKey) return;
+    const changedRegister = register !== inspectorTitle.dataset.register;
+    currentInspectorKey = key;
+    if (changedRegister) {
+      inspectorTitle.dataset.register = register;
+      text(inspectorTitle, view.title);
+      text(inspectorCopy, view.copy);
+      const source = document.createElement('code');
+      source.textContent = view.source;
+      inspectorSource.replaceChildren('Simulator source · ', source);
+      for (const button of registerButtons) {
+        button.setAttribute('aria-pressed', String((button.dataset.xrayRegister || button.dataset.xrayInspect) === register));
+      }
+    }
+    const rows = document.createElement('dl');
+    for (const [name, value] of entries) {
+      const row = document.createElement('div');
+      const title = document.createElement('dt');
+      const detail = document.createElement('dd');
+      row.className = 'xray-register-row';
+      title.textContent = name;
+      detail.textContent = value;
+      row.append(title, detail);
+      rows.append(row);
+    }
+    values.replaceChildren(rows);
+  }
+
+  function render(state) {
+    if (previousState !== state) {
+      previousState = state;
+      previousActivity = null;
+      currentInspectorKey = '';
+      traceKey = '';
+    }
+    const scenario = knownScenarios.has(state.scenario) ? state.scenario : null;
+    for (const button of scenarioButtons) {
+      const selected = button.dataset.xrayScenario === scenario;
+      if (button.getAttribute('aria-pressed') !== String(selected)) button.setAttribute('aria-pressed', String(selected));
+    }
+    text(time, sim.formatClock(state.clock));
+    text(mode, !scenario ? 'LIVE OBSERVATION' : state.finished ? 'REPLAY COMPLETE' : state.paused ? 'CLOCK PAUSED' : 'TRACE PLAYING');
+    text(playLabel, !scenario || state.step < 0 ? 'Play' : state.finished ? 'Replay' : state.paused ? 'Resume' : 'Playing');
+    setUnavailable(controls.play, scenario && !state.paused);
+    setUnavailable(controls.pause, !scenario || state.paused);
+    setUnavailable(controls.previous, !scenario || (state.step < 0 && state.clock === 0));
+    setUnavailable(controls.next, scenario && state.finished);
+    setUnavailable(controls.reset, !scenario);
+    if (speed.value !== String(state.speed)) speed.value = String(state.speed);
+
+    const events = relatedEvents(state, scenario);
+    const recent = events.at(-1) ?? state.activity;
+    if (recent !== previousActivity) {
+      previousActivity = recent;
+      renderEvent(recent, scenario);
+    }
+    renderHistory(events);
+    renderInspector(state);
+  }
+
+  function ensureScenario() {
+    if (!knownScenarios.has(sim.state.scenario)) sim.selectScenario('lamp');
+  }
+
+  function stepTrace(advance, fallback) {
+    if (!advance) {
+      fallback();
+      return;
+    }
+    const eventId = () => relatedEvents(sim.state, sim.state.scenario).at(-1)?.id;
+    const original = eventId();
+    do {
+      const { clock, step } = sim.state;
+      advance();
+      if (sim.state.clock === clock && sim.state.step === step) break;
+    } while (!sim.state.finished && eventId() === original);
+  }
+
+  for (const button of scenarioButtons) button.addEventListener('click', () => sim.selectScenario(button.dataset.xrayScenario));
+  for (const button of registerButtons) button.addEventListener('click', () => {
+    register = button.dataset.xrayRegister || button.dataset.xrayInspect;
+    renderInspector(sim.state);
+  });
+  const actions = {
+    play() { ensureScenario(); sim.play(); },
+    pause() { sim.pause(); },
+    previous() { stepTrace(sim.previousEvent, sim.previous); },
+    next() { ensureScenario(); stepTrace(sim.stepEvent, sim.next); },
+    reset() { sim.resetScenario(); },
+  };
+  for (const [action, run] of Object.entries(actions)) {
+    controls[action].addEventListener('click', () => {
+      if (controls[action].getAttribute('aria-disabled') !== 'true') run();
+    });
+  }
+  speed.addEventListener('change', () => sim.setSpeed(Number(speed.value)));
+  sim.subscribe(render);
+})();
+
+(() => {
+  const root = document.getElementById("failure-lab");
+  if (!root) return;
+  const pick = selector => root.querySelector(selector);
+  const all = selector => Array.from(root.querySelectorAll(selector));
+  const { Sim } = window;
+  const experiments = new Map(Sim.faults.experiments.map(experiment => [experiment.id, experiment]));
+  const buttons = new Map();
+  const fields = new Map(all("[data-fault-read]").map(element => [element.dataset.faultRead, element]));
+  const actions = new Map(all("[data-fault-action]").map(element => [element.dataset.faultAction, element]));
+  const stages = new Map(all("[data-fault-stage]").map(element =>
+    [element.dataset.faultStage, { element, time: element.querySelector("time") }]));
+  const labels = {
+    "fault-armed": "Fault armed",
+    "fault-blocked": "Fault blocked",
+    "link-cut": "Bluetooth link cut",
+    "command-dropped": "Transmission dropped",
+    "ack-lost": "Acknowledgment lost",
+    "telemetry-held": "Sample held",
+    "telemetry-superseded": "Older sample received",
+    "duplicate-queued": "Duplicate queued",
+    "duplicate-delivered": "Duplicate delivered",
+    "contact-start": "Physical movement",
+    "contact-edge": "Raw bounce edge",
+    "contact-accepted": "PA4 level accepted",
+    "contact-stable": "Contact settled",
+    "ready": "Checkpoint",
+    "app": "Line created",
+    "bluetooth": "Bluetooth transmission",
+    "uart": "UART1 receive",
+    "parse": "Complete line delivered",
+    "gpio": "GPIO action",
+    "relay": "Board state changed",
+    "load": "Load state",
+    "adc": "ADC sampled",
+    "compare": "Threshold compared",
+    "boardTx": "UART1 transmit",
+    "phoneRx": "Phone receipt",
+    "ack": "Phone confirmed",
+    "status": "Conceptual status",
+    "link": "Link changed",
+    "blocked": "Command blocked",
+    "local": "Physical input"
+  };
+  const readout = {
+    description: pick("#fault-experiment-description"), title: pick("#fault-experiment-title"),
+    phase: pick("#fault-phase"), hint: pick("#fault-action-hint"), clock: pick("#fault-clock"),
+    step: pick("#fault-step-title"), stepDetail: pick("#fault-step-description"),
+    line: pick("#fault-line"), lineDetail: pick("#fault-line-detail"), link: pick("#fault-link"),
+    freshness: pick("#fault-freshness"), rawWave: pick("#fault-wave-raw"),
+    acceptedWave: pick("#fault-wave-accepted"), waveEnd: pick("#fault-wave-end"),
+    waveSummary: pick("#fault-wave-summary"), wave: pick("#fault-wave"), events: pick("#fault-events")
+  };
+  let selected = "disconnect";
+  let latestEvent;
+  let previousActive = false;
+
+  function say(element, value) {
+    if (element.textContent !== value) element.textContent = value;
+  }
+
+  function setFlag(element, flag, value) {
+    const text = String(value);
+    if (element.dataset[flag] !== text) element.dataset[flag] = text;
+  }
+
+  for (const experiment of experiments.values()) {
+    const button = document.createElement("button");
+    button.className = "fault-case";
+    button.type = "button";
+    button.dataset.faultCase = experiment.id;
+    const code = document.createElement("code");
+    code.textContent = experiment.code;
+    const name = document.createElement("strong");
+    name.textContent = experiment.title;
+    button.append(code, name);
+    button.addEventListener("click", () => {
+      selected = experiment.id;
+      showSelection();
+      render(Sim.state);
+    });
+    buttons.set(experiment.id, button);
+    pick("#fault-case-list").append(button);
+  }
+
+  function showSelection() {
+    const experiment = experiments.get(selected);
+    for (const [id, button] of buttons) button.setAttribute("aria-pressed", String(id === selected));
+    for (const field of all("[data-fault-setting]")) field.hidden = !experiment.options.includes(field.dataset.faultSetting);
+    say(readout.phase, experiment.phase);
+    say(readout.title, experiment.title);
+    say(readout.description, experiment.description);
+    say(actions.get("inject"), experiment.injection);
+    readout.wave.hidden = selected !== "bounce";
+  }
+
+  const config = () => ({
+    command: pick("#fault-command").value,
+    delayMs: Number(pick("#fault-delay").value),
+    debounceMs: Number(pick("#fault-debounce").value)
+  });
+
+  showSelection();
+  actions.get("run").addEventListener("click", () => {
+    Sim.faults.select(selected, config());
+    Sim.play();
+  });
+  actions.get("inject").addEventListener("click", () => Sim.faults.inject(selected, config()));
+  actions.get("pause").addEventListener("click", () => {
+    if (Sim.state.paused) Sim.play();
+    else Sim.pause();
+  });
+  actions.get("next").addEventListener("click", () => {
+    if (Sim.state.scenario !== experiments.get(selected).scenario) Sim.faults.select(selected, config());
+    Sim.next();
+  });
+  actions.get("reset").addEventListener("click", () => Sim.faults.select(selected, config()));
+  actions.get("resync").addEventListener("click", () => {
+    selected = "reconnect";
+    showSelection();
+    Sim.faults.inject("reconnect");
+  });
+  pick("#fault-speed").addEventListener("change", event => Sim.setSpeed(Number(event.target.value)));
+
+  const bit = (value, yes = "ON", no = "OFF") => value === null ? "—" : value ? yes : no;
+  const celsius = (value, places) => value === null ? "—" :
+    (places ? Number(value).toFixed(places) : String(value)) + " °C";
+
+  function renderComparison(state) {
+    const { app } = state;
+    const compare = (id, board, phone, format) => {
+      say(fields.get("board-" + id), format(board));
+      const phoneField = fields.get("app-" + id);
+      say(phoneField, format(phone));
+      setFlag(phoneField, "mismatch", typeof phone !== "undefined" && phone !== null && board !== phone);
+    };
+    compare("lamp", state.lampRelay, app.lampRelay, bit);
+    compare("plug", state.plugPowered, app.plugRelay, bit);
+    compare("door", state.fault.contact?.stableOpen ?? state.doorOpen, app.doorOpen, value => bit(value, "OPEN", "CLOSED"));
+    compare("temp", state.measuredTemperature, app.temperature, value => celsius(value, 1));
+    compare("limit", state.limit, app.limit, value => celsius(value, 0));
+    compare("alarm", state.alarm, app.alarm, value => bit(value, "Active", "Clear"));
+    setFlag(fields.get("app-temp"), "stale", app.temperatureStale);
+    say(readout.link, state.connected ? "Connected" : "Offline");
+    const freshness = !app.fresh ? "Phone board state is stale. Reconnect and request status to refresh the snapshot." :
+      app.temperatureStale ? "Temperature reading is stale. The phone shows its last accepted observation." :
+      "The phone has a board snapshot. New device states take time to arrive.";
+    say(readout.freshness, freshness);
+    setFlag(readout.freshness, "stale", !app.fresh || app.temperatureStale);
+  }
+
+  function renderCommand(state, active) {
+    const line = active ? state.outbound.findLast(packet => !packet.duplicate) : undefined;
+    say(readout.line, line?.text ?? "No app line yet");
+    const flags = new Map(line?.lifecycle.map(entry => [entry.state, entry.time]));
+    if (flags.has("confirmed")) flags.set("receipt", flags.get("confirmed"));
+    for (const [key, { element, time }] of stages) {
+      const at = flags.get(key);
+      say(time, at === undefined ? "—" : Sim.formatClock(at));
+      setFlag(element, "reached", at !== undefined);
+    }
+    const dropped = ["dropped", "blocked", "rejected"].includes(line?.state) ||
+      (line?.state === "executed" && state.inbound.some(packet =>
+        packet.kind === "ack" && packet.text === "ACK:" + line.text && packet.state === "dropped"));
+    setFlag(readout.lineDetail, "dropped", dropped);
+    say(readout.lineDetail, line?.detail ??
+      "The relay confirmation changes only after the phone receives an acknowledgment or status reply.");
+  }
+
+  function renderWave(contact) {
+    if (readout.wave.hidden) return;
+    const duration = Math.max(160, 72 + (contact?.debounceMs ?? 45) + 35);
+    const initialOpen = contact?.edges.length ? !contact.edges[0].open : false;
+    const draw = (path, edges, high, low) => {
+      let line = "M102 " + (initialOpen ? high : low);
+      for (const edge of edges) line += "H" + (102 + 522 * edge.offset / duration) + "V" + (edge.open ? high : low);
+      const next = line + "H624";
+      if (path.getAttribute("d") !== next) path.setAttribute("d", next);
+    };
+    draw(readout.rawWave, contact?.edges ?? [], 34, 61);
+    draw(readout.acceptedWave, contact?.accepted ?? [], 96, 123);
+    say(readout.waveEnd, duration + " ms");
+    say(readout.waveSummary, contact ? contact.edges.length + " raw edge(s) · " + contact.accepted.length +
+      " accepted · " + contact.debounceMs + " ms stable-time window." :
+      "Run the bounce experiment to compare the contact with a stable-time filter.");
+  }
+
+  function noteworthy(event, experiment) {
+    if (event.kind === "temperature" && experiment !== "delay-telemetry") return false;
+    if (event.kind === "temperature") return ["adc", "phoneRx"].includes(event.stage);
+    return Object.hasOwn(labels, event.stage);
+  }
+
+  function renderEvents(state, active) {
+    const latest = active ? state.trace.findLast(event => noteworthy(event, selected)) : undefined;
+    if (latest === latestEvent && active === previousActive) return;
+    latestEvent = latest;
+    previousActive = active;
+    if (!latest) {
+      const empty = document.createElement("li");
+      empty.className = "fault-empty";
+      empty.textContent = "Experiment events will appear here.";
+      readout.events.replaceChildren(empty);
+      return;
+    }
+    const rows = state.trace.filter(event => noteworthy(event, selected)).slice(-8).reverse().map(event => {
+      const row = document.createElement("li");
+      row.dataset.kind = event.kind;
+      row.dataset.stage = event.stage;
+      const time = document.createElement("time");
+      time.textContent = Sim.formatClock(event.time);
+      const body = document.createElement("div");
+      const title = document.createElement("strong");
+      title.textContent = labels[event.stage];
+      const detail = document.createElement("p");
+      detail.textContent = event.text;
+      body.append(title, detail);
+      row.append(time, body);
+      return row;
+    });
+    readout.events.replaceChildren(...rows);
+  }
+
+  function render(state) {
+    const experiment = experiments.get(selected);
+    const guided = state.scenario === experiment.scenario;
+    const active = guided || state.fault.experiment === selected;
+    const scenario = guided ? Sim.getScenario(state.scenario) : null;
+    const step = scenario?.steps[state.step];
+    const pause = actions.get("pause");
+    pause.disabled = !active || state.finished || (guided && state.step < 0);
+    say(pause, state.paused ? "Resume" : "Pause");
+    actions.get("next").disabled = guided && state.finished;
+    actions.get("reset").disabled = !active;
+    pick("#fault-speed").value = String(state.speed);
+    say(readout.clock, Sim.formatClock(state.clock));
+    say(readout.step, step?.title ?? (guided ? "Experiment loaded" : active ? "Live intervention" : "Awaiting intervention"));
+    say(readout.stepDetail, step?.description ?? (guided ? "Run or step through the configured experiment." :
+      active ? "This intervention runs on the current simulated connection and clock." :
+        "Choose a fault, then run its deterministic experiment."));
+    const armed = state.fault.armed.some(fault => fault.id === selected);
+    say(readout.hint, armed ? "Armed for one matching transmission on this connection." : guided ?
+      "Replay settings apply when you run or reset the experiment." : "Run the scripted experiment or inject into the current simulation.");
+    renderComparison(state);
+    renderCommand(state, active);
+    renderWave(state.fault.contact);
+    renderEvents(state, active);
+  }
+
+  Sim.subscribe(render);
+})();
+
+(() => {
+  const stage = document.getElementById("professor-stage");
+  const sim = window.Sim;
+  if (!stage || !sim?.registerScenario) return;
+
+  const id = "professor";
+  const scenes = [
+    {
+      chapter: "Startup", title: "Bring the controller online.", duration: 32000, focus: "firmware",
+      copy: "Initialize the TM4C123, establish the simulated HC-05 link, and request the board’s current state.",
+      note: "Point out that the phone talks to HC-05, which bridges to UART1 at 9600 baud. STATUS? requests five fields. The course leaves the reply encoding open.",
+      path: ["app","bt","uart","firmware"],
+      run(a) {
+        a.boot();
+        a.schedule(1150, () => a.setConnection(true));
+        a.schedule(2100, () => a.send("STATUS?"));
+      }
+    },
+    {
+      chapter: "Lamp and wall switch", title: "Two paths can light one lamp.", duration: 43000, focus: "lamp",
+      copy: "Send LAMP:1, close the manual switch, then send LAMP:0. The lamp stays lit until the manual contact opens.",
+      note: "Compare PA2 with the actual light. The recorded ACK changes the phone’s relay readout. The simulated lamp follows the OR of both parallel contacts.",
+      path: ["app","bt","uart","firmware","pa2","lampRelay","lamp","manual"],
+      run(a) {
+        a.send("LAMP:1");
+        a.schedule(9000, a.toggleManual);
+        a.schedule(16000, () => a.send("LAMP:0"));
+        a.schedule(30000, a.toggleManual);
+      }
+    },
+    {
+      chapter: "Plug control", title: "The socket follows PA3.", duration: 34000, focus: "plug",
+      copy: "Send PLUG:1 and PLUG:0. The simulated socket loses power when its single relay opens.",
+      note: "Pause while the relay is energized to show the difference from the lamp’s wall-switch path. This presentation shows contact logic at a conceptual level.",
+      path: ["app","bt","uart","firmware","pa3","plugRelay","plug"],
+      run(a) {
+        a.send("PLUG:1");
+        a.schedule(16000, () => a.send("PLUG:0"));
+      }
+    },
+    {
+      chapter: "Door sensing", title: "A door movement becomes a message.", duration: 32000, focus: "door",
+      copy: "Open the door. The magnetic switch changes PA4, and the firmware sends DOOR:OPEN through UART1 and HC-05.",
+      note: "The simulated pin is an input. The phone cannot sense the door directly. Its door status changes when it receives the serial line.",
+      path: ["door","pa4","firmware","uart","bt","app"],
+      run(a) { a.toggleDoor(); }
+    },
+    {
+      chapter: "Temperature sampling", title: "Sample the room once a second.", duration: 32000, focus: "lm35",
+      copy: "Move the room to 27.5 °C. The LM35’s nominal voltage goes into PE3 / AIN0 and the next sample reaches the phone.",
+      note: "At 27.5 °C, describe the nominal 275 mV output and the conceptual ADC conversion. Compare the simulator’s one-second cadence with the intentionally slowed packet animation.",
+      path: ["lm35","pe3","firmware","uart","bt","app"],
+      run(a) { a.setTemperature(27.5); }
+    },
+    {
+      chapter: "Threshold and alarm", title: "Above means strictly above.", duration: 44000, focus: "lm35",
+      copy: "Send LIMIT:30. Heat the room to 34 °C, then return to exactly 30 °C. At equality the alarm clears.",
+      note: "Point to ALARM:1 when the last sample exceeds the limit and ALARM:0 when it reaches equality. The threshold is set by a whole-number ASCII command.",
+      path: ["app","bt","uart","firmware","pe3","lm35"],
+      run(a) {
+        a.send("LIMIT:30");
+        a.schedule(6500, () => a.setTemperature(34));
+        a.schedule(23000, () => a.setTemperature(30));
+      }
+    },
+    {
+      chapter: "Phone event history", title: "The phone supplies the time.", duration: 40000, focus: "app",
+      copy: "Close, reopen and close the door again. Each received edge adds a timestamp from the simulated phone clock.",
+      note: "Open the Phone event log to compare message receipts with the stored entries. STATUS? can refresh the current door state without creating a log entry.",
+      path: ["door","pa4","firmware","uart","bt","app"],
+      run(a) {
+        a.toggleDoor();
+        a.schedule(8500, a.toggleDoor);
+        a.schedule(16000, a.toggleDoor);
+      }
+    },
+    {
+      chapter: "Engineering handoff", title: "Review the simulation evidence.", duration: 43000, focus: "firmware",
+      copy: "Request a final status snapshot. Review the covered course behaviors and the checks remaining for the physical prototype.",
+      note: "Export the simulated trace if a reviewer wants the exact sequence. Discuss the hardware that still needs acquisition and bench testing.",
+      path: ["app","bt","uart","firmware"],
+      run(a) { a.send("STATUS?"); }
+    }
+  ];
+  sim.registerScenario({
+    id, title: "Professor presentation", description: "Five-minute simulation across all six course requirements.",
+    traceCapacity: 1800, coldStart: true,
+    steps: scenes.map(scene => ({ title:scene.chapter, description:scene.copy, path:scene.path,
+      duration:scene.duration, run:scene.run }))
+  });
+
+  const el = name => stage.querySelector("#professor-" + name);
+  const visual = el("visual");
+  const progress = el("progress");
+  const screen = el("fullscreen");
+  const play = el("play");
+  const total = scenes.reduce((sum, scene) => sum + scene.duration, 0);
+  const stateValues = Array.from(visual.querySelectorAll("[data-pro-value]"));
+  const devices = Array.from(visual.querySelectorAll("[data-pro-device]"));
+  const sceneButtons = [];
+  let activeIndex;
+  let extended = false;
+
+  function format(time) {
+    const seconds = Math.floor(time / 1000);
+    return String(Math.floor(seconds / 60)).padStart(2, "0") + ":" + String(seconds % 60).padStart(2, "0");
+  }
+
+  function text(node, value) {
+    if (node.textContent !== value) node.textContent = value;
+  }
+
+  function signal(element, key, value) {
+    const serialized = String(value);
+    if (element.dataset[key] !== serialized) element.dataset[key] = serialized;
+  }
+
+  function cue(index) {
+    const wasPlaying = sim.state.scenario === id && sim.state.playing;
+    if (sim.state.scenario !== id) sim.selectScenario(id);
+    sim.cueStep(Math.max(0, Math.min(index, scenes.length - 1)));
+    if (wasPlaying) sim.play();
+  }
+
+  for (const [index, scene] of scenes.entries()) {
+    const row = document.createElement("li");
+    const button = document.createElement("button");
+    const number = document.createElement("span");
+    button.type = "button";
+    button.dataset.proScene = String(index);
+    number.textContent = String(index + 1).padStart(2, "0");
+    button.append(number, document.createTextNode(scene.chapter));
+    button.addEventListener("click", () => cue(index));
+    row.append(button);
+    el("scenes").append(row);
+    sceneButtons.push(button);
+  }
+
+  function showScene(index) {
+    if (index === activeIndex) return;
+    activeIndex = index;
+    const current = scenes[Math.max(index, 0)];
+    const next = scenes[index + 1] ?? scenes[0];
+    text(el("scene-label"), String(Math.max(index, 0) + 1).padStart(2, "0") + " / 08 · " + current.chapter.toUpperCase());
+    text(el("scene-title"), current.title);
+    text(el("scene-copy"), current.copy);
+    text(el("note"), current.note);
+    text(el("next-title"), index === scenes.length - 1 ? "Questions and bench validation" :
+      (index === -1 ? scenes[1].chapter : next.chapter));
+    sceneButtons.forEach((button, i) => {
+      if (i === index) button.setAttribute("aria-current", "step");
+      else button.removeAttribute("aria-current");
+    });
+    el("summary").hidden = index !== scenes.length - 1;
+    if (index >= 0) window.PhoenixRoom?.focus(current.focus === "app" ? "firmware" : current.focus);
+  }
+
+  function render(s) {
+    const active = s.scenario === id;
+    const index = active ? s.step : -1;
+    showScene(index);
+    signal(stage, "scene", index);
+    signal(stage, "playing", active && s.playing);
+    progress.value = active ? Math.min(s.clock, total) : 0;
+    text(el("clock"), format(progress.value));
+    text(el("play-state"), active && s.finished ? "Complete" : active && s.playing ? "Playing" :
+      active && index >= 0 ? "Paused" : "Ready");
+    text(play, !active || index < 0 ? "Start presentation" : s.finished ? "Replay presentation" :
+      s.playing ? "Pause" : "Resume");
+    el("previous").disabled = index <= 0;
+    el("next").disabled = index >= scenes.length - 1;
+    el("export").disabled = !active || index < 0;
+
+    const activity = active ? s.activity : null;
+    text(el("activity-stage"), activity?.stage ? activity.stage.replaceAll("-", " ").replace(/([a-z])([A-Z])/g, "$1 $2").toUpperCase() : "SIGNAL");
+    text(el("activity"), activity?.text ?? "Start the presentation to initialize the simulated controller.");
+    const current = scenes[Math.max(index, 0)];
+    for (const device of devices) {
+      const key = device.dataset.proDevice;
+      signal(device, "highlight", active && (key === current.focus || key === activity?.to));
+    }
+    for (const [key, value] of Object.entries({
+      door:s.doorOpen, lamp:s.actualLamp, plug:s.plugPowered, alarm:s.alarm, manual:s.manualClosed,
+      active:Boolean(s.playing && activity?.from && activity?.to)
+    })) signal(visual, key, value);
+    const values = {
+      lamp:s.actualLamp ? "Lit" : "Dark", plug:s.plugPowered ? "On" : "Off",
+      door:s.doorOpen ? "Open" : "Closed", temp:s.initialized ? s.measuredTemperature.toFixed(1) + " °C" : "–",
+      alarm:s.alarm ? "Active" : "Clear"
+    };
+    for (const node of stateValues) text(node, values[node.dataset.proValue]);
+    text(visual.querySelector(".phoenix-pro-svg-temp"),
+      s.app.temperature == null ? "–" : s.app.temperature.toFixed(1) + "°");
+    const lastDoor = active ? s.history.at(-1) : null;
+    el("latest-door").hidden = !lastDoor || index !== 6;
+    if (lastDoor) text(el("latest-door"), "Most recent phone receipt · " + sim.formatClock(lastDoor.time)
+      + " · Door " + (lastDoor.open ? "opened" : "closed") + " · " + s.history.length + " entries");
+  }
+
+  function togglePlayback() {
+    const s = sim.state;
+    if (s.scenario !== id || s.finished) sim.selectScenario(id);
+    if (sim.state.playing) sim.pause();
+    else sim.play();
+  }
+
+  function restart() {
+    sim.selectScenario(id);
+    sim.cueStep(0);
+  }
+
+  function updateFullscreen() {
+    const active = extended || document.fullscreenElement === stage;
+    screen.setAttribute("aria-pressed", String(active));
+    text(screen, active ? "Exit fullscreen" : "Fullscreen");
+  }
+
+  async function fullscreen() {
+    if (document.fullscreenElement === stage) {
+      await document.exitFullscreen();
+    } else if (extended) {
+      extended = false;
+    } else if (document.fullscreenEnabled && stage.requestFullscreen) {
+      try { await stage.requestFullscreen(); }
+      catch { extended = true; }
+    } else {
+      extended = true;
+    }
+    stage.classList.toggle("phoenix-pro-expanded", extended);
+    updateFullscreen();
+  }
+
+  function exportTrace() {
+    const s = sim.state;
+    if (s.scenario !== id) return;
+    const payload = {
+      simulationOnly: true, scenario: id, playbackRate: s.speed, clockMs: s.clock, sceneIndex:s.step,
+      scenes: scenes.map(({chapter, duration}) => ({chapter, durationMs:duration})),
+      events: s.trace, phoneDoorHistory: s.history.map(entry => ({ ...entry, phoneTime:sim.formatClock(entry.time) }))
+    };
+    const url = URL.createObjectURL(new Blob([JSON.stringify(payload, null, 2)], {type:"application/json"}));
+    const link = document.createElement("a");
+    link.href = url;
+    link.download = "CSE322_professor_simulation_trace.json";
+    document.body.append(link);
+    link.click();
+    link.remove();
+    setTimeout(() => URL.revokeObjectURL(url), 1500);
+    text(el("announcement"), "Simulation trace exported.");
+  }
+
+  play.addEventListener("click", togglePlayback);
+  el("previous").addEventListener("click", () => cue(activeIndex - 1));
+  el("next").addEventListener("click", () => cue(activeIndex + 1));
+  el("reset").addEventListener("click", restart);
+  el("export").addEventListener("click", exportTrace);
+  screen.addEventListener("click", fullscreen);
+  document.addEventListener("fullscreenchange", updateFullscreen);
+  el("room").addEventListener("click", async () => {
+    if (document.fullscreenElement === stage || extended) await fullscreen();
+    const target = scenes[Math.max(0, activeIndex)].focus;
+    window.PhoenixRoom?.focus(target === "app" ? "firmware" : target);
+    document.getElementById("twin")?.scrollIntoView();
+  });
+  stage.addEventListener("keydown", event => {
+    if (event.altKey || event.ctrlKey || event.metaKey || event.target.closest("input,select,textarea,[contenteditable='true']")) return;
+    const key = event.key.toLowerCase();
+    if (key === " " && event.target.closest("button,a,summary")) return;
+    const actions = {
+      " ":togglePlayback,
+      arrowleft:() => { if (!el("previous").disabled) cue(activeIndex - 1); },
+      arrowright:() => { if (!el("next").disabled) cue(activeIndex + 1); },
+      home:restart, f:fullscreen,
+      escape:() => { if (extended) fullscreen(); }
+    };
+    if (!actions[key] || (key === "escape" && !extended)) return;
+    event.preventDefault();
+    actions[key]();
+  });
+
+  if ("IntersectionObserver" in window) {
+    const observer = new IntersectionObserver(([entry]) => signal(stage, "inView", entry.isIntersecting));
+    observer.observe(stage);
+  } else {
+    signal(stage, "inView", true);
+  }
+
+  sim.subscribe(render);
+})();
+</script>
+<!-- Phoenix scripts end -->
 </body>
 </html>

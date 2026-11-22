@@ -1,0 +1,4 @@
+{
+  "enabled": ["room", "firmware", "faults", "presenter"],
+  "simulation": true
+}

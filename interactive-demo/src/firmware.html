@@ -1,0 +1,58 @@
+<section id="firmware-xray" class="xray" aria-labelledby="xray-title">
+  <header class="xray-heading">
+    <div><p class="eyebrow">FIRMWARE X-RAY</p><h2 id="xray-title">Trace the execution.</h2></div>
+    <p class="muted">Follow a command through UART1 and the parser, or trace a sampled input back to the phone. The register views illustrate the firmware design.</p>
+  </header>
+  <div class="xray-console panel">
+    <div class="xray-toolbar">
+      <div class="xray-instrument"><span class="xray-instrument-mark" aria-hidden="true"><svg class="icon"><use href="#i-chip"/></svg></span><div><strong>TM4C123GH6PM</strong><p>SIMULATED EXECUTION</p></div></div>
+      <div class="xray-traces" role="group" aria-label="Execution trace"><button type="button" data-xray-scenario="lamp" aria-pressed="false">Lamp</button><button type="button" data-xray-scenario="plug" aria-pressed="false">Socket</button><button type="button" data-xray-scenario="door" aria-pressed="false">Door</button><button type="button" data-xray-scenario="temperature" aria-pressed="false">Temperature</button></div>
+      <div class="xray-clock"><span data-xray-clock>09:41:00.000</span><span data-xray-mode role="status">LIVE OBSERVATION</span></div>
+    </div>
+    <div class="xray-controls" aria-label="Firmware trace playback">
+      <button class="btn btn-primary" type="button" data-xray-action="play"><svg class="icon" aria-hidden="true"><use href="#i-play"/></svg><span>Play</span></button>
+      <button class="btn" type="button" data-xray-action="pause">Pause</button>
+      <button class="btn" type="button" data-xray-action="previous">← Step back</button>
+      <button class="btn" type="button" data-xray-action="next">Step forward →</button>
+      <button class="btn" type="button" data-xray-action="reset">Reset</button>
+      <label class="xray-speed">Speed<select id="xray-speed" aria-label="Firmware trace speed"><option value="0.5">0.5×</option><option value="1" selected>1×</option><option value="2">2×</option></select></label>
+    </div>
+    <div class="xray-desk">
+      <div class="xray-schematic">
+        <div class="xray-caption"><span>CONTROL AND TELEMETRY PATH</span><span>9600 BAUD · ASCII + LF</span></div>
+        <div class="xray-rail xray-link" aria-label="Bluetooth command ingress">
+          <button type="button" class="xray-node" data-xray-node="app" data-xray-inspect="phone" aria-pressed="false"><small>COMMAND / RECEIPT</small><strong>Phone App</strong></button>
+          <button type="button" class="xray-node" data-xray-node="bt" data-xray-inspect="transport" aria-pressed="false"><small>BLUETOOTH LINK</small><strong>HC-05</strong></button>
+          <button type="button" class="xray-node" data-xray-node="rx" data-xray-inspect="uart" aria-pressed="false"><small>PB0 / U1Rx</small><strong>UART1 RX</strong></button>
+        </div>
+        <div class="xray-spine" aria-hidden="true"><span></span><i></i><span></span></div>
+        <button type="button" class="xray-node xray-cpu" data-xray-node="cpu" data-xray-inspect="parser" aria-pressed="false"><span class="xray-cpu-icon" aria-hidden="true"><svg class="icon"><use href="#i-chip"/></svg></span><span><small>EMBEDDED C · FIRMWARE</small><strong>Command parser</strong></span><code data-xray-parser>Awaiting LF</code></button>
+        <div class="xray-spine" aria-hidden="true"><span></span><i></i><span></span></div>
+        <div class="xray-rail xray-peripherals" aria-label="Peripheral paths">
+          <button type="button" class="xray-node" data-xray-node="gpio" data-xray-inspect="gpio" aria-pressed="true"><small>PA2 / PA3 / PA4</small><strong>GPIO</strong></button>
+          <button type="button" class="xray-node" data-xray-node="adc" data-xray-inspect="adc" aria-pressed="false"><small>PE3 / AIN0</small><strong>ADC</strong></button>
+          <button type="button" class="xray-node" data-xray-node="tx" data-xray-inspect="uart" aria-pressed="false"><small>PB1 / U1Tx</small><strong>UART1 TX</strong></button>
+        </div>
+        <div class="xray-rail xray-endpoints" aria-label="Physical endpoints and return path">
+          <button type="button" class="xray-node" data-xray-node="device" data-xray-inspect="device" aria-pressed="false"><small>RELAY / DOOR SENSOR</small><strong>Physical I/O</strong></button>
+          <button type="button" class="xray-node" data-xray-node="compare" data-xray-inspect="compare" aria-pressed="false"><small>LM35 / THRESHOLD</small><strong>Sample &amp; compare</strong></button>
+          <div class="xray-return"><span aria-hidden="true">↳</span><span><strong>HC-05 → Phone</strong><small>ACK / TELEMETRY / STATUS</small></span></div>
+        </div>
+        <div class="xray-event"><span data-xray-stage>READY</span><strong data-xray-event>Waiting for a command or input change.</strong></div>
+      </div>
+      <aside class="xray-registers" aria-labelledby="xray-register-title">
+        <div class="xray-inspector-head"><span class="eyebrow">REGISTER INSPECTOR</span><span>CONCEPTUAL</span></div>
+        <div class="xray-register-tabs" role="group" aria-label="Inspect a firmware subsystem"><button type="button" data-xray-register="gpio" aria-pressed="true">GPIO</button><button type="button" data-xray-register="uart" aria-pressed="false">UART1</button><button type="button" data-xray-register="adc" aria-pressed="false">ADC</button><button type="button" data-xray-register="compare" aria-pressed="false">Compare</button></div>
+        <h3 id="xray-register-title" data-xray-inspector-title>GPIO data and configuration</h3>
+        <p data-xray-inspector-copy>Logical values are derived from the simulator.</p>
+        <div class="xray-register-body" data-xray-inspector-values></div>
+        <p class="xray-source" data-xray-inspector-source></p>
+        <details class="xray-source-notes"><summary>Source references</summary><p>Pin assignments and message framing come from <code>hardware/pin-mapping.md</code> and <code>docs/bluetooth-protocol.md</code>. The function names refer to <code>src/simulation.js</code>, included in the standalone viewer. Actual register values depend on the firmware implementation and board wiring.</p></details>
+      </aside>
+    </div>
+    <div class="xray-trace-panel">
+      <div class="xray-trace-title"><h3>Execution history</h3><span>SIMULATION CLOCK</span></div>
+      <ol data-xray-history aria-label="Recent firmware trace events"></ol>
+    </div>
+  </div>
+</section>

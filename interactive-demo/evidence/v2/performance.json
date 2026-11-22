@@ -1,0 +1,293 @@
+{
+  "browser": "157.0.4341.60",
+  "channel": "msedge",
+  "flags": {
+    "headlessWebGL": [
+      "--use-angle=swiftshader",
+      "--enable-unsafe-swiftshader"
+    ],
+    "commandCenter": []
+  },
+  "system": {
+    "os": "Windows_NT",
+    "release": "10.0.26200",
+    "cpu": "13th Gen Intel(R) Core(TM) i7-1355U",
+    "logicalCores": 12
+  },
+  "hashes": {
+    "candidate": "0ac24b61e73d83666ea56e4a05e51a6097708e18949668fde19781392757351e",
+    "baseline": "91785bd2a48d7cf792e499e2d6ca20c636462e405855b5e9bb915ab06290d490"
+  },
+  "visuals": {},
+  "performance": {
+    "desktop": {
+      "baseline": {
+        "initialHeapMiB": 3.01,
+        "windows": [
+          {
+            "frames": 93,
+            "fps": 46.5,
+            "p95Ms": 33.4,
+            "maximumMs": 216.6,
+            "heapMiB": 3.47
+          },
+          {
+            "frames": 120,
+            "fps": 60,
+            "p95Ms": 16.8,
+            "maximumMs": 17.1,
+            "heapMiB": 3.51
+          },
+          {
+            "frames": 119,
+            "fps": 59.49,
+            "p95Ms": 16.9,
+            "maximumMs": 33.3,
+            "heapMiB": 3.07
+          }
+        ],
+        "meanFps": 55.33,
+        "maximumFrameMs": 216.6,
+        "peakSampledHeapMiB": 3.51,
+        "errors": [],
+        "requests": []
+      },
+      "candidate": {
+        "initialHeapMiB": 3.2,
+        "windows": [
+          {
+            "frames": 115,
+            "fps": 57.48,
+            "p95Ms": 17.1,
+            "maximumMs": 66.7,
+            "heapMiB": 3.63
+          },
+          {
+            "frames": 120,
+            "fps": 60,
+            "p95Ms": 16.8,
+            "maximumMs": 17.2,
+            "heapMiB": 2.95
+          },
+          {
+            "frames": 120,
+            "fps": 59.99,
+            "p95Ms": 16.8,
+            "maximumMs": 17,
+            "heapMiB": 3.57
+          }
+        ],
+        "meanFps": 59.16,
+        "maximumFrameMs": 66.7,
+        "peakSampledHeapMiB": 3.63,
+        "errors": [],
+        "requests": []
+      },
+      "room": {
+        "init": {
+          "draws": 1,
+          "framesPending": 0,
+          "initialized": true,
+          "subscriptions": 1,
+          "width": 940,
+          "height": 529,
+          "initializationMs": 3123.4000000059605,
+          "firstFrameMs": 3308.300000011921,
+          "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)"
+        },
+        "orbit": {
+          "initialHeapMiB": 8.09,
+          "windows": [
+            {
+              "frames": 20,
+              "fps": 9.92,
+              "p95Ms": 333.3,
+              "maximumMs": 333.3,
+              "heapMiB": 7.38
+            },
+            {
+              "frames": 29,
+              "fps": 14.14,
+              "p95Ms": 116.6,
+              "maximumMs": 116.7,
+              "heapMiB": 3.04
+            },
+            {
+              "frames": 30,
+              "fps": 14.75,
+              "p95Ms": 100,
+              "maximumMs": 116.6,
+              "heapMiB": 3.68
+            }
+          ],
+          "meanFps": 12.94,
+          "maximumFrameMs": 333.3,
+          "peakSampledHeapMiB": 8.09
+        },
+        "idleDraws": 0,
+        "offscreenDraws": 0,
+        "teardown": {
+          "draws": 86,
+          "framesPending": 0,
+          "initialized": false,
+          "subscriptions": 0,
+          "width": 0,
+          "height": 0,
+          "initializationMs": 304.10000002384186
+        },
+        "errors": [],
+        "requests": []
+      }
+    },
+    "mobile": {
+      "baseline": {
+        "initialHeapMiB": 3.04,
+        "windows": [
+          {
+            "frames": 118,
+            "fps": 59,
+            "p95Ms": 17.2,
+            "maximumMs": 33.4,
+            "heapMiB": 3.35
+          },
+          {
+            "frames": 119,
+            "fps": 59.49,
+            "p95Ms": 16.9,
+            "maximumMs": 33.1,
+            "heapMiB": 3.37
+          },
+          {
+            "frames": 120,
+            "fps": 60,
+            "p95Ms": 16.9,
+            "maximumMs": 17.8,
+            "heapMiB": 3.88
+          }
+        ],
+        "meanFps": 59.5,
+        "maximumFrameMs": 33.4,
+        "peakSampledHeapMiB": 3.88,
+        "errors": [],
+        "requests": []
+      },
+      "candidate": {
+        "initialHeapMiB": 3.25,
+        "windows": [
+          {
+            "frames": 119,
+            "fps": 59.5,
+            "p95Ms": 16.9,
+            "maximumMs": 33.3,
+            "heapMiB": 3.64
+          },
+          {
+            "frames": 121,
+            "fps": 60,
+            "p95Ms": 16.9,
+            "maximumMs": 17.3,
+            "heapMiB": 3.81
+          },
+          {
+            "frames": 120,
+            "fps": 60,
+            "p95Ms": 16.9,
+            "maximumMs": 17.1,
+            "heapMiB": 3.31
+          }
+        ],
+        "meanFps": 59.83,
+        "maximumFrameMs": 33.3,
+        "peakSampledHeapMiB": 3.81,
+        "errors": [],
+        "requests": []
+      },
+      "room": {
+        "init": {
+          "draws": 1,
+          "framesPending": 0,
+          "initialized": true,
+          "subscriptions": 1,
+          "width": 352,
+          "height": 345,
+          "initializationMs": 609.8000000119209,
+          "firstFrameMs": 698.5,
+          "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)"
+        },
+        "orbit": {
+          "initialHeapMiB": 8.24,
+          "windows": [
+            {
+              "frames": 72,
+              "fps": 36,
+              "p95Ms": 50,
+              "maximumMs": 166.67,
+              "heapMiB": 7.05
+            },
+            {
+              "frames": 98,
+              "fps": 49,
+              "p95Ms": 33.4,
+              "maximumMs": 33.4,
+              "heapMiB": 7.89
+            },
+            {
+              "frames": 85,
+              "fps": 42.5,
+              "p95Ms": 33.4,
+              "maximumMs": 50,
+              "heapMiB": 3.23
+            }
+          ],
+          "meanFps": 42.5,
+          "maximumFrameMs": 166.67,
+          "peakSampledHeapMiB": 8.24
+        },
+        "idleDraws": 0,
+        "offscreenDraws": 0,
+        "teardown": {
+          "draws": 210,
+          "framesPending": 0,
+          "initialized": false,
+          "subscriptions": 0,
+          "width": 0,
+          "height": 0,
+          "initializationMs": 42.5
+        },
+        "errors": [],
+        "requests": []
+      }
+    }
+  },
+  "replayReset": {
+    "0": {
+      "count": 0,
+      "heapMiB": 1.29,
+      "reset": {
+        "clock": 0,
+        "trace": 1,
+        "pending": false
+      }
+    },
+    "1": {
+      "count": 4,
+      "heapMiB": 1.63,
+      "reset": {
+        "clock": 0,
+        "trace": 1,
+        "pending": false
+      }
+    },
+    "2": {
+      "count": 8,
+      "heapMiB": 1.65,
+      "reset": {
+        "clock": 0,
+        "trace": 1,
+        "pending": false
+      }
+    },
+    "errors": [],
+    "requests": []
+  }
+}
