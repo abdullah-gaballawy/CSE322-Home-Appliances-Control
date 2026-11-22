@@ -354,8 +354,10 @@ code,.mono{font-family:var(--mono)}
   #demo-events li span{grid-column:1 / -1}
   .demo-route>span{flex-direction:column}
 }
-@media(max-width:355px){
+@media(max-width:380px){
   .mast .brand>span:last-child{max-width:105px;white-space:normal}
+}
+@media(max-width:355px){
   .mast-demo .icon{display:none}
   .hero h1{font-size:3.2rem}
 }
@@ -1175,7 +1177,10 @@ body::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:-1;ba
 .mythic-palette-head{display:flex;align-items:center;gap:12px;border-bottom:1px solid #334b61;padding:16px 17px}
 .mythic-palette-head svg{width:19px;height:19px;stroke:#73dfe9;fill:none;stroke-width:2}
 #mythic-search{border:0;background:transparent;color:#e7f6ff;outline:0;flex:1;font-size:1rem;min-height:39px;padding:0}
+#mythic-search:focus-visible{outline:2px solid var(--cyan);outline-offset:3px}
 #mythic-search::placeholder{color:#839bae}
+#mythic-mobile-actions{width:100%;text-align:left;border:0;border-radius:5px;background:#173340;padding:9px;min-height:44px}
+@media(min-width:1151px){#mythic-mobile-actions{display:none}}
 #mythic-palette-close{border:1px solid #435467;background:#172435;color:#b7c8d9;padding:5px 8px;border-radius:5px}
 #mythic-results{max-height:min(50vh,450px);overflow-y:auto;padding:9px}
 .mythic-result{width:100%;display:grid;grid-template-columns:33px 1fr auto;align-items:center;gap:12px;min-height:57px;padding:9px 11px;border:1px solid transparent;border-radius:8px;background:transparent;color:#e9f4ff;text-align:left;cursor:pointer}
@@ -1205,6 +1210,7 @@ body.mythic-tour-active::after{position:fixed;inset:0;content:"";pointer-events:
 @media(max-width:1150px){.mythic-cockpit{grid-template-columns:minmax(0,1.4fr) minmax(300px,.93fr)}.mythic-map-head{padding:17px}.mythic-stage{min-height:365px}.mythic-node{width:101px;font-size:.88em}.mythic-node.core{width:143px}.mythic-scenario-band{grid-template-columns:repeat(2,minmax(0,1fr))}.mythic-nav-tools{display:none}}
 @media(max-width:880px){.mythic-head{align-items:start;flex-direction:column;gap:10px}.mythic-cockpit{grid-template-columns:1fr}.mythic-side{grid-template-columns:1.05fr .95fr;grid-template-rows:auto}.mythic-controls{grid-template-columns:1fr}.mythic-hero-label.first{right:1%}.mythic-hero-label.second{left:1%}}
 @media(max-width:650px){#command-center{padding-block:55px}.mythic-head{margin-bottom:22px}.mythic-stage{min-height:342px}.mythic-node{width:89px;min-height:63px;padding:6px 3px}.mythic-node strong{font-size:.68rem}.mythic-node small{font-size:.52rem}.mythic-node.core{width:126px;min-height:94px}.mythic-node.app{left:15%;top:23%}.mythic-node.bt{left:36%;top:15%}.mythic-node.door{left:15%;top:78%}.mythic-node.temp{left:37%;top:85%}.mythic-node.lamp{left:85%;top:23%}.mythic-node.plug{left:85%;top:78%}.mythic-side{grid-template-columns:1fr}.mythic-scenario-band{grid-template-columns:1fr 1fr}.mythic-scenario-card{padding:13px;min-height:100px}.mythic-scenario-card strong{font-size:.83rem}.mythic-controls{padding:15px}.mythic-map-foot{padding:12px;font-size:.61rem}.mythic-hero-label{display:none}.mythic-tour{flex-wrap:wrap;bottom:10px}.mythic-tour-controls{width:100%;justify-content:flex-end}.mythic-stat strong{font-size:1.48rem}}
+@media(max-width:430px){.mythic-node.bt{left:41%}.mythic-node.temp{left:40%}}
 @media(max-width:390px){.mythic-node{width:77px}.mythic-node strong{font-size:.61rem}.mythic-node small{font-size:.49rem}.mythic-node.core{width:112px}.mythic-scenario-band{grid-template-columns:1fr}.mythic-kbd{display:none}}
 @media(prefers-reduced-motion:reduce){.hero h1 em,.hero-visual::before,.mythic-hero-label,.mythic-sweep,.mythic-circuit-svg path.live,.mythic-pulse{animation:none!important}.mythic-node,.mythic-action,.mythic-scenario-card{transition:none!important}}
 
@@ -1250,7 +1256,7 @@ body.mythic-tour-active::after{position:fixed;inset:0;content:"";pointer-events:
   <div class="mast-inner">
     <a href="#top" class="brand"><span class="brand-mark"><svg class="icon"><use href="#i-chip"/></svg></span><span>CSE322 <b> / </b> EMBEDDED SYSTEMS</span></a>
     <nav aria-label="Primary"><a href="#architecture">Architecture</a><a href="#twin">Digital twin</a><a href="#protocol">Protocol</a><a href="#scenarios">Scenarios</a><a href="#roadmap">Roadmap</a></nav>
-    <details id="mobile-nav"><summary>Sections</summary><nav aria-label="Sections"><a href="#architecture">Architecture</a><a href="#twin">Digital twin</a><a href="#firmware">Firmware</a><a href="#protocol">Protocol lab</a><a href="#application">Mobile app</a><a href="#scenarios">Scenarios</a><a href="#flow">Data flow</a><a href="#hardware">Hardware</a><a href="#roadmap">Roadmap</a><a href="#learn">Engineering concepts</a></nav></details>
+    <details id="mobile-nav"><summary>Sections</summary><nav aria-label="Sections"><button id="mythic-mobile-actions" type="button" aria-haspopup="dialog">Quick actions</button><a href="#architecture">Architecture</a><a href="#twin">Digital twin</a><a href="#firmware">Firmware</a><a href="#protocol">Protocol lab</a><a href="#application">Mobile app</a><a href="#scenarios">Scenarios</a><a href="#flow">Data flow</a><a href="#hardware">Hardware</a><a href="#roadmap">Roadmap</a><a href="#learn">Engineering concepts</a></nav></details>
     <a class="mast-demo" href="#demo"><svg class="icon"><use href="#i-play"/></svg> Full demo</a>
   </div>
 </header>
@@ -1374,7 +1380,7 @@ body.mythic-tour-active::after{position:fixed;inset:0;content:"";pointer-events:
    <div class="mythic-map-foot"><span>ACTIVE SIGNAL</span><strong id="mythic-active-path" aria-live="polite">SYSTEM IDLE · WAITING FOR COMMAND</strong></div>
   </div>
   <div class="mythic-side">
-   <div class="mythic-panel mythic-side-stats"><div class="mythic-side-head"><strong>B / LIVE TELEMETRY</strong><a href="#application">OPEN PHONE ↗</a></div>
+   <div class="mythic-panel mythic-side-stats"><div class="mythic-side-head"><strong class="simulation-label">SIMULATED TELEMETRY</strong><a href="#application">OPEN PHONE ↗</a></div>
     <div class="mythic-stat-grid">
      <div class="mythic-stat bt"><small>LINK STATUS</small><strong id="mythic-stat-link">Connected</strong><em>HC-05 · simulated</em></div>
      <div class="mythic-stat lamp"><small>ACTUAL LAMP</small><strong id="mythic-stat-lamp">Dark</strong><em>Relay OR manual switch</em></div>
@@ -1605,7 +1611,7 @@ body.mythic-tour-active::after{position:fixed;inset:0;content:"";pointer-events:
     <p class="muted">The HC-05 bridges Bluetooth and UART1. The project exchanges ASCII lines at <strong>9600 baud</strong>, with a newline at the end of each message. This lab uses a simulated link.</p>
   </header>
   <div class="wire panel">
-    <div class="wire-tools"><span class="mono"><i class="led" data-tone="link"></i> <span data-value="wire-link">CONNECTED</span></span><button class="btn" type="button" data-control="connection"><svg class="icon"><use href="#i-bt"/></svg> <span data-value="link-button">Disconnect</span></button></div>
+    <div class="wire-tools"><span class="mono"><i class="led" data-tone="link"></i> <span class="simulation-label">SIMULATED LINK</span> · <span data-value="wire-link">CONNECTED</span></span><button class="btn" type="button" data-control="connection"><svg class="icon"><use href="#i-bt"/></svg> <span data-value="link-button">Disconnect</span></button></div>
     <div class="packet-track" aria-label="Current message processing stage">
       <span data-stage-group="app">App / ASCII</span><span data-stage-group="radio">HC-05</span><span data-stage-group="serial">UART1 / LF</span><span data-stage-group="parse">Parser</span><span data-stage-group="action">Board action</span><span data-stage-group="return">Phone receives</span>
     </div>
@@ -1635,7 +1641,7 @@ body.mythic-tour-active::after{position:fixed;inset:0;content:"";pointer-events:
     <div class="phone-frame">
       <div class="phone-notch" aria-hidden="true"></div>
       <div class="phone-screen">
-        <div class="phone-status"><time data-value="phone-clock">09:41:00</time><span><i class="led" data-tone="link"></i> <span data-value="wire-link">CONNECTED</span></span></div>
+        <div class="phone-status"><time data-value="phone-clock">09:41:00</time><span><i class="led" data-tone="link"></i> <span class="simulation-label">SIMULATED</span> · <span data-value="wire-link">CONNECTED</span></span></div>
         <header class="phone-head"><h3>Smart Home<br>Overview</h3><div class="remote-icon"><svg class="icon"><use href="#i-bt"/></svg></div></header>
         <div class="phone-tabs" role="tablist" aria-label="Phone screens"><button type="button" role="tab" id="app-tab-overview" aria-selected="true" aria-controls="phone-overview" data-tab="overview">Overview</button><button type="button" role="tab" id="app-tab-history" aria-selected="false" aria-controls="phone-history" data-tab="history" tabindex="-1">Door history</button></div>
         <div id="phone-overview" role="tabpanel" aria-labelledby="app-tab-overview" tabindex="0">
@@ -1652,7 +1658,7 @@ body.mythic-tour-active::after{position:fixed;inset:0;content:"";pointer-events:
     </div>
     <div class="app-side">
       <div class="chart-card panel">
-        <div class="chart-head"><div><p class="eyebrow">PHONE TELEMETRY · 1 Hz</p><h3>Room temperature</h3></div><strong data-value="app-temp">26.0 °C</strong></div>
+        <div class="chart-head"><div><p class="eyebrow simulation-label">SIMULATED TELEMETRY · 1 Hz</p><h3>Room temperature</h3></div><strong data-value="app-temp">26.0 °C</strong></div>
         <svg id="temp-chart" viewBox="0 0 640 216" role="img" aria-labelledby="chart-title chart-desc"><title id="chart-title">Temperature over simulated time</title><desc id="chart-desc">The graph displays temperature packets received by the phone.</desc><defs><linearGradient id="chartArea" x2="0" y2="1"><stop stop-color="#59dce8" stop-opacity=".3"/><stop offset="1" stop-color="#59dce8" stop-opacity="0"/></linearGradient></defs><g id="chart-grid"></g><path id="chart-area" fill="url(#chartArea)"/><path id="chart-threshold" fill="none" stroke="#f7bf6f" stroke-dasharray="5 6"/><path id="chart-trace" fill="none" stroke="#66e4ef" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/><g id="chart-end"></g></svg>
         <div class="chart-legend"><span><i></i> Received temperature</span><span><i></i> Confirmed limit</span></div>
         <p id="chart-caption" class="muted">Only received samples are plotted. A gap marks missed telemetry.</p>
@@ -1676,7 +1682,7 @@ body.mythic-tour-active::after{position:fixed;inset:0;content:"";pointer-events:
       <div class="scenario-step" aria-live="polite"><p class="eyebrow">CURRENT STEP</p><strong id="scenario-step-title">Ready to begin</strong><p id="scenario-step-detail">Select an experiment to load its starting state.</p><p class="scenario-route mono" id="scenario-route"></p></div>
       <div class="scenario-controls">
         <button class="btn btn-primary" id="scenario-play" type="button">Play</button><button class="btn" id="scenario-pause" type="button">Pause</button><button class="btn" id="scenario-previous" type="button">← Previous</button><button class="btn" id="scenario-next" type="button">Next →</button><button class="btn" id="scenario-reset" type="button">Reset</button>
-        <label class="speed-control">Speed <select id="scenario-speed"><option value=".5">0.5×</option><option value="1" selected>1×</option><option value="2">2×</option></select></label>
+        <label class="speed-control">Speed <select id="scenario-speed"><option value="0.5">0.5×</option><option value="1" selected>1×</option><option value="2">2×</option></select></label>
         <button class="btn scenario-free" type="button" data-control="free">Reset to free play</button>
       </div>
       <div class="scenario-state" aria-label="Current system state"><span>Link <b data-value="wire-link">CONNECTED</b></span><span>Lamp <b data-value="actual-lamp">Dark</b></span><span>Plug <b data-value="socket">Off</b></span><span>Door <b data-value="door-state">Closed</b></span><span>Temp <b data-value="measured">26.0 °C</b></span><span>Alarm <b data-value="board-alarm">Clear</b></span></div>
@@ -1910,6 +1916,7 @@ body.mythic-tour-active::after{position:fixed;inset:0;content:"";pointer-events:
   let stepDeadline = Infinity;
   let sequence = 0;
   let linkVersion = 0;
+  let lastStatusObservation = -Infinity;
   let commandQueue = [];
   let activeCommand = null;
   let priorityUntil = 0;
@@ -1948,6 +1955,7 @@ body.mythic-tour-active::after{position:fixed;inset:0;content:"";pointer-events:
     };
     sequence = 0;
     linkVersion = 0;
+    lastStatusObservation = -Infinity;
     commandQueue = [];
     activeCommand = null;
     scheduled = [];
@@ -2240,32 +2248,37 @@ body.mythic-tour-active::after{position:fixed;inset:0;content:"";pointer-events:
   }
 
   function sendStatus(command) {
-    const snapshot = {
-      lamp: state.lampRelay, plug: state.plugRelay, door: state.doorOpen ? "OPEN" : "CLOSED",
-      temperature: state.measuredTemperature, alarm: state.alarm
-    };
-    const detail = "Lamp relay " + (snapshot.lamp ? "on" : "off") + " · Plug relay " +
-      (snapshot.plug ? "on" : "off") + " · Door " + snapshot.door.toLowerCase() +
-      " · " + snapshot.temperature.toFixed(1) + " °C · Alarm " + (snapshot.alarm ? "on" : "off");
-    recordState(command.record, "executed", "Firmware assembled a snapshot of the five required fields.");
-    activity("status", "status", "Firmware reads lamp, plug, door, temperature and alarm state.",
+    recordState(command.record, "executed", "Firmware is preparing the five required fields.");
+    activity("status", "status", "Firmware prepares to report lamp, plug, door, temperature and alarm state.",
       paths.toBoard, "firmware");
-    schedule(250, () => transmit({
-      text: "Status reply fields · conceptual", kind: "status", detail,
-      path: paths.fromBoard, wire: false, origin: command.origin,
-      onReceipt() {
-        state.status = snapshot;
-        Object.assign(state.app, { lampRelay: snapshot.lamp, plugRelay: snapshot.plug,
-          doorOpen: snapshot.door === "OPEN", temperature: snapshot.temperature, alarm: snapshot.alarm, fresh: true });
-        recordState(command.record, "confirmed", "The phone received the conceptual status fields.");
-        activity("status", "status", "Phone status refreshed. Door history records only door event messages.",
-          paths.fromBoard, "bt", "app");
-      },
-      onComplete(delivered) {
-        if (!delivered) recordState(command.record, "executed", "The board prepared the snapshot. The phone missed it.");
-        finishCommand(command);
-      }
-    }));
+    schedule(250, () => {
+      // Capture at TX so an earlier telemetry packet cannot be overwritten by an older snapshot.
+      const observedAt = state.clock;
+      const snapshot = {
+        lamp: state.lampRelay, plug: state.plugRelay, door: state.doorOpen ? "OPEN" : "CLOSED",
+        temperature: state.measuredTemperature, alarm: state.alarm
+      };
+      const detail = "Lamp relay " + (snapshot.lamp ? "on" : "off") + " · Plug relay " +
+        (snapshot.plug ? "on" : "off") + " · Door " + snapshot.door.toLowerCase() +
+        " · " + snapshot.temperature.toFixed(1) + " °C · Alarm " + (snapshot.alarm ? "on" : "off");
+      transmit({
+        text: "Status reply fields · conceptual", kind: "status", detail,
+        path: paths.fromBoard, wire: false, origin: command.origin,
+        onReceipt() {
+          state.status = snapshot;
+          lastStatusObservation = observedAt;
+          Object.assign(state.app, { lampRelay: snapshot.lamp, plugRelay: snapshot.plug,
+            doorOpen: snapshot.door === "OPEN", temperature: snapshot.temperature, alarm: snapshot.alarm, fresh: true });
+          recordState(command.record, "confirmed", "The phone received the conceptual status fields.");
+          activity("status", "status", "Phone status refreshed. Door history records only door event messages.",
+            paths.fromBoard, "bt", "app");
+        },
+        onComplete(delivered) {
+          if (!delivered) recordState(command.record, "executed", "The board prepared the snapshot. The phone missed it.");
+          finishCommand(command);
+        }
+      });
+    });
   }
 
   function toggleManual() {
@@ -2276,6 +2289,8 @@ body.mythic-tour-active::after{position:fixed;inset:0;content:"";pointer-events:
 
   function toggleDoor() {
     const open = !state.doorOpen;
+    const origin = linkVersion;
+    const observedAt = state.clock;
     state.doorOpen = open;
     activity("door", "local", "The door " + (open ? "opens" : "closes") + " and the magnetic switch changes state.",
       paths.door, "door", "pa4");
@@ -2283,10 +2298,11 @@ body.mythic-tour-active::after{position:fixed;inset:0;content:"";pointer-events:
     schedule(195, () => activity("door", "gpio", "Firmware detects the transition on digital input PA4.",
       paths.door, "pa4", "firmware"));
     schedule(415, () => transmit({
-      text: open ? "DOOR:OPEN" : "DOOR:CLOSED", kind: "door", path: paths.door,
+      text: open ? "DOOR:OPEN" : "DOOR:CLOSED", kind: "door", path: paths.door, origin,
       detail: "Door transition. The phone stamps its local receipt time.",
       onReceipt() {
-        state.app.doorOpen = open;
+        // Keep the receipt in history even if a newer status snapshot already represents the door.
+        if (observedAt >= lastStatusObservation) state.app.doorOpen = open;
         append(state.history, { id: ++sequence, open, time: state.clock });
         activity("door", "phoneRx", "The phone logs the door transition at " + formatClock(state.clock) + ".",
           paths.door, "bt", "app");
@@ -2324,11 +2340,12 @@ body.mythic-tour-active::after{position:fixed;inset:0;content:"";pointer-events:
     const alarm = state.measuredTemperature > limit;
     if (alarm === state.alarm) return;
     state.alarm = alarm;
+    const origin = linkVersion;
     activity("alarm", "compare", state.measuredTemperature.toFixed(1) + " °C " +
       (alarm ? "exceeds " : "is at or below ") + state.limit + " °C. Alarm " +
       (alarm ? "triggered." : "cleared."), paths.temperature, "pe3", "firmware", 2);
     schedule(100, () => transmit({
-      text: alarm ? "ALARM:1" : "ALARM:0", kind: "alarm", path: paths.fromBoard, priority: 2,
+      text: alarm ? "ALARM:1" : "ALARM:0", kind: "alarm", path: paths.fromBoard, origin, priority: 2,
       detail: alarm ? "Temperature exceeds the configured limit." : "Temperature returned to the limit or below.",
       onReceipt() {
         state.app.alarm = alarm;
@@ -4216,9 +4233,9 @@ body.mythic-tour-active::after{position:fixed;inset:0;content:"";pointer-events:
   Sim.subscribe(render);
 })();</script>
 
-<dialog id="mythic-palette" aria-label="Command palette"><div class="mythic-palette-head"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m16 16 5 5"/></svg><input id="mythic-search" type="text" placeholder="Jump to a system, run a scenario, or send a command..." autocomplete="off" aria-label="Search commands"><button id="mythic-palette-close" type="button" aria-label="Close command palette">ESC</button></div><div id="mythic-results" role="listbox" aria-label="Available commands"></div><div class="mythic-palette-foot">↑ ↓ navigate · ↵ activate · Esc to close · Ctrl / ⌘ + K to open</div></dialog>
+<dialog id="mythic-palette" aria-label="Command palette"><div class="mythic-palette-head"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m16 16 5 5"/></svg><input id="mythic-search" type="text" placeholder="Jump to a system, run a scenario, or send a command..." autocomplete="off" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="mythic-results" aria-label="Search commands"><button id="mythic-palette-close" type="button" aria-label="Close command palette">ESC</button></div><div id="mythic-results" role="listbox" aria-label="Available commands"></div><div class="mythic-palette-foot">↑ ↓ navigate · ↵ activate · Esc to close · Ctrl / ⌘ + K to open</div></dialog>
 <div class="mythic-toast-stack" id="mythic-toast-stack" aria-live="polite" aria-atomic="false"></div>
-<div class="mythic-tour" id="mythic-tour" data-open="false" role="region" aria-label="Guided project tour"><span class="mythic-tour-count" id="mythic-tour-count">01 / 06</span><div class="mythic-tour-text"><strong id="mythic-tour-title">Welcome to the system</strong><p id="mythic-tour-desc">Learn how components communicate.</p></div><div class="mythic-tour-controls"><button type="button" id="mythic-tour-prev">← Back</button><button type="button" id="mythic-tour-next">Next →</button><button type="button" id="mythic-tour-end" aria-label="Exit guided tour">✕</button></div></div>
+<div class="mythic-tour" id="mythic-tour" data-open="false" role="region" aria-label="Guided project tour"><span class="mythic-tour-count" id="mythic-tour-count">01 / 06</span><div class="mythic-tour-text"><strong id="mythic-tour-title" tabindex="-1" aria-describedby="mythic-tour-desc">Welcome to the system</strong><p id="mythic-tour-desc">Learn how components communicate.</p></div><div class="mythic-tour-controls"><button type="button" id="mythic-tour-prev">← Back</button><button type="button" id="mythic-tour-next">Next →</button><button type="button" id="mythic-tour-end" aria-label="Exit guided tour">✕</button></div></div>
 
 <script>
 /* ═══════════ MYTHIC OPERATOR LAYER ═══════════
@@ -4235,6 +4252,8 @@ body.mythic-tour-active::after{position:fixed;inset:0;content:"";pointer-events:
   const esc=s=>String(s ?? '');
   const icons={nav:'⌖',action:'⌁',scenario:'◈',tool:'✦'};
   let lastEventId=0, lastToastId=0, tourIndex=-1, optionsShown=[];
+  let renderedState, tourOpener;
+  const toastTimers = new Map();
   const nav=[
    ['Command center','#command-center','Main operational cockpit'],
    ['System architecture','#architecture','Pins, modules and physical paths'],
@@ -4249,14 +4268,19 @@ body.mythic-tour-active::after{position:fixed;inset:0;content:"";pointer-events:
    ['Learn the basics','#learn','Engineering concepts'],
    ['Final demonstration','#demo','Complete demonstration timeline']
   ];
+  function removeToast(element) {
+   clearTimeout(toastTimers.get(element));
+   toastTimers.delete(element);
+   element.remove();
+  }
   const toast=(title,message)=>{
    const root=$('mythic-toast-stack');if(!root)return;
    const el=document.createElement('div');el.className='mythic-toast';
    const a=document.createElement('strong');a.textContent=title;
    const b=document.createElement('span');b.textContent=message;
    el.append(a,b);root.prepend(el);
-   while(root.children.length>3)root.lastChild.remove();
-   setTimeout(()=>el.remove(),4400);
+   while(root.children.length>3)removeToast(root.lastChild);
+   toastTimers.set(el, setTimeout(() => removeToast(el),4400));
   };
   const triggerAction=key=>{
    switch(key){
@@ -4292,6 +4316,12 @@ body.mythic-tour-active::after{position:fixed;inset:0;content:"";pointer-events:
   $$('[data-mythic-scenario]').forEach(btn=>btn.addEventListener('click',()=>selectScenario(btn.dataset.mythicScenario)));
   // Live cockpit. Rendering is batched by Sim.subscribe, never runs a second physics loop.
   function render(state){
+   if (renderedState !== state) {
+    renderedState = state;
+    lastEventId = 0;
+    lastToastId = 0;
+    for (const element of toastTimers.keys()) removeToast(element);
+   }
    $('mythic-clock').textContent=sim.formatClock(state.clock).slice(0,12);
    $('mythic-system-status').textContent=!state.initialized?'BOOT PENDING':state.connected?'SIMULATION ONLINE':'BLUETOOTH OFFLINE';
    $('mythic-stat-link').textContent=state.connected?'Connected':'Offline';
@@ -4359,19 +4389,30 @@ body.mythic-tour-active::after{position:fixed;inset:0;content:"";pointer-events:
    optionsShown=commands.filter(x=>(x.label+' '+x.detail).toLowerCase().includes(needle)).slice(0,14);
    activeIndex=Math.max(0,Math.min(activeIndex,optionsShown.length-1));
    const host=$('mythic-results');host.replaceChildren();
-   if(!optionsShown.length){const empty=document.createElement('p');empty.textContent='No matching command. Try “lamp”, “door”, “alarm” or “architecture”.';empty.style.cssText='padding:16px;color:#9db6c9';host.append(empty);return;}
+   if(!optionsShown.length){search.removeAttribute('aria-activedescendant');const empty=document.createElement('p');empty.textContent='No matching command. Try “lamp”, “door”, “alarm” or “architecture”.';empty.style.cssText='padding:16px;color:#9db6c9';host.append(empty);return;}
    optionsShown.forEach((x,i)=>{
-    const btn=document.createElement('button');btn.type='button';btn.className='mythic-result';btn.setAttribute('role','option');btn.setAttribute('aria-selected',String(i===activeIndex));
-    if(i===activeIndex)btn.style.background='#173044';
+    const btn=document.createElement('button');btn.type='button';btn.id='mythic-option-'+i;btn.tabIndex=-1;btn.className='mythic-result';btn.setAttribute('role','option');
     const icon=document.createElement('span');icon.className='mythic-result-icon';icon.textContent=icons[x.type]||'✦';
     const text=document.createElement('span');const strong=document.createElement('strong');strong.textContent=x.label;
     const small=document.createElement('small');small.textContent=x.detail;text.append(strong,small);
     const hint=document.createElement('kbd');hint.textContent=x.type.toUpperCase();
-    btn.append(icon,text,hint);btn.addEventListener('pointerenter',()=>{activeIndex=i});btn.addEventListener('click',()=>activate(x));
+    btn.append(icon,text,hint);btn.addEventListener('pointerenter',()=>{activeIndex=i;selectOption()});btn.addEventListener('click',()=>activate(x));
     host.append(btn);
    });
+   selectOption();
   }
-  const openPalette=()=>{if(dialog.open)return;search.value='';activeIndex=0;dialog.showModal();paintOptions();search.focus()};
+  function selectOption(scroll = false) {
+   const selected = $('mythic-option-' + activeIndex);
+   if (!selected) return;
+   search.setAttribute('aria-activedescendant', selected.id);
+   for (const option of $$('#mythic-results [role=option]')) {
+    option.setAttribute('aria-selected', String(option === selected));
+    option.style.background = option === selected ? '#173044' : '';
+   }
+   if (scroll) selected.scrollIntoView({block:'nearest'});
+  }
+  const openPalette=()=>{if(dialog.open)return;search.value='';activeIndex=0;dialog.showModal();search.setAttribute('aria-expanded','true');paintOptions();search.focus()};
+  dialog.addEventListener('close',()=>{if(!dialog.open)search.setAttribute('aria-expanded','false')});
   $('mythic-palette-close').addEventListener('click',()=>dialog.close());
   search.addEventListener('input',()=>{activeIndex=0;paintOptions()});
   search.addEventListener('keydown',ev=>{
@@ -4379,18 +4420,25 @@ body.mythic-tour-active::after{position:fixed;inset:0;content:"";pointer-events:
    ev.preventDefault();if(ev.key==='ArrowDown')activeIndex=(activeIndex+1)%Math.max(1,optionsShown.length);
    else if(ev.key==='ArrowUp')activeIndex=(activeIndex-1+optionsShown.length)%Math.max(1,optionsShown.length);
    else if(optionsShown[activeIndex]){activate(optionsShown[activeIndex]);return;}
-   paintOptions();
+   selectOption(true);
   });
   const navButton=document.createElement('button');navButton.type='button';navButton.className='mythic-kbd';
   navButton.innerHTML='<span>⌕&nbsp; Quick actions</span><kbd>⌘ K</kbd>';navButton.addEventListener('click',openPalette);
+  navButton.setAttribute('aria-haspopup','dialog');
   const holder=document.createElement('div');holder.className='mythic-nav-tools';holder.append(navButton);
   const mast=document.querySelector('.mast-inner');mast.insertBefore(holder,mast.querySelector('#mobile-nav'));
+  $('mythic-mobile-actions').addEventListener('click',()=>{
+   const menu=$('mobile-nav');
+   menu.open=false;
+   menu.querySelector('summary').focus({preventScroll:true});
+   openPalette();
+  });
   // keyboard shortcut: no interception when user is typing.
   document.addEventListener('keydown',ev=>{
     const typing=['INPUT','TEXTAREA','SELECT'].includes(document.activeElement?.tagName)||document.activeElement?.isContentEditable;
     if((ev.ctrlKey||ev.metaKey)&&ev.key.toLowerCase()==='k'){ev.preventDefault();openPalette();}
     else if(ev.key==='/'&&!typing&&!dialog.open){ev.preventDefault();openPalette();}
-    else if(ev.key==='Escape'&&tourIndex!==-1){endTour();}
+    else if(ev.key==='Escape'&&tourIndex!==-1&&!dialog.open){endTour();}
   });
   // Guided tour with real section anchors; reduced-motion aware.
   const tour=[
@@ -4410,8 +4458,17 @@ body.mythic-tour-active::after{position:fixed;inset:0;content:"";pointer-events:
     $('mythic-tour-prev').disabled=tourIndex===0;
     $('mythic-tour-next').textContent=tourIndex===tour.length-1?'Finish ✓':'Next →';
   };
-  function startTour(){tourIndex=0;document.body.classList.add('mythic-tour-active');$('mythic-tour').dataset.open='true';updateTour()}
-  function endTour(){tourIndex=-1;document.body.classList.remove('mythic-tour-active');$('mythic-tour').dataset.open='false';$$('.mythic-spotlit').forEach(x=>x.classList.remove('mythic-spotlit'))}
+  function startTour(){
+   if(tourIndex===-1)tourOpener=document.activeElement;
+   tourIndex=0;document.body.classList.add('mythic-tour-active');$('mythic-tour').dataset.open='true';updateTour();
+   $('mythic-tour-title').focus({preventScroll:true});
+  }
+  function endTour(){
+   tourIndex=-1;document.body.classList.remove('mythic-tour-active');$('mythic-tour').dataset.open='false';
+   $$('.mythic-spotlit').forEach(x=>x.classList.remove('mythic-spotlit'));
+   tourOpener?.focus();
+   tourOpener=null;
+  }
   $('mythic-tour-prev').addEventListener('click',()=>{tourIndex=Math.max(0,tourIndex-1);updateTour()});
   $('mythic-tour-next').addEventListener('click',()=>{if(tourIndex===tour.length-1)endTour();else{tourIndex++;updateTour()}});
   $('mythic-tour-end').addEventListener('click',endTour);
@@ -4425,7 +4482,7 @@ body.mythic-tour-active::after{position:fixed;inset:0;content:"";pointer-events:
   const visual=document.querySelector('.hero-visual');
   if(visual){
     const a=document.createElement('div');a.className='mythic-hero-label first';a.innerHTML='<small>SIGNAL / CHANNEL 01</small><strong><i></i>BLUETOOTH CLASSIC</strong>';
-    const b=document.createElement('div');b.className='mythic-hero-label second';b.innerHTML='<small>PROCESSOR STATE</small><strong>ARM CORTEX-M4 // ACTIVE</strong>';
+    const b=document.createElement('div');b.className='mythic-hero-label second';b.innerHTML='<small>SIMULATED CONTROLLER</small><strong>ARM CORTEX-M4</strong>';
     visual.append(a,b);
   }
   // Scroll progress; passive + rAF scheduling.
