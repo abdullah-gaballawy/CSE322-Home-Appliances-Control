@@ -12,6 +12,13 @@
       <button type="button" class="btn" id="professor-fullscreen" aria-pressed="false">Fullscreen</button>
     </div>
     <progress id="professor-progress" value="0" max="300000" aria-label="Presentation progress"></progress>
+    <div class="phoenix-pro-controls">
+      <button class="btn btn-primary" id="professor-play" type="button">Start presentation</button>
+      <button class="btn" id="professor-previous" type="button" aria-keyshortcuts="ArrowLeft">← Previous</button>
+      <button class="btn" id="professor-next" type="button" aria-keyshortcuts="ArrowRight">Next →</button>
+      <button class="btn" id="professor-reset" type="button" aria-keyshortcuts="Home">Restart</button>
+      <button class="btn" id="professor-room" type="button">Inspect twin ↗</button>
+    </div>
     <div class="phoenix-pro-frame">
       <div class="phoenix-pro-story" aria-live="polite" aria-atomic="true">
         <p class="eyebrow" id="professor-scene-label">01 / 08 · STARTUP</p>
@@ -66,13 +73,6 @@
       </div>
     </div>
     <ol class="phoenix-pro-scenes" id="professor-scenes" aria-label="Presentation scenes"></ol>
-    <div class="phoenix-pro-controls">
-      <button class="btn btn-primary" id="professor-play" type="button">Start presentation</button>
-      <button class="btn" id="professor-previous" type="button" aria-keyshortcuts="ArrowLeft">← Previous</button>
-      <button class="btn" id="professor-next" type="button" aria-keyshortcuts="ArrowRight">Next →</button>
-      <button class="btn" id="professor-reset" type="button" aria-keyshortcuts="Home">Restart</button>
-      <button class="btn" id="professor-room" type="button">Inspect twin ↗</button>
-    </div>
     <div class="phoenix-pro-notes">
       <details id="professor-notes"><summary>Presenter notes</summary><p id="professor-note"></p><p id="professor-latest-door" hidden></p></details>
       <button class="btn" id="professor-export" type="button">Export simulated trace</button>

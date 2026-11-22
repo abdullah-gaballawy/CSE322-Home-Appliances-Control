@@ -152,7 +152,7 @@
       else button.removeAttribute("aria-current");
     });
     el("summary").hidden = index !== scenes.length - 1;
-    window.PhoenixRoom?.focus(current.focus === "app" ? "firmware" : current.focus);
+    if (index >= 0) window.PhoenixRoom?.focus(current.focus === "app" ? "firmware" : current.focus);
   }
 
   function render(s) {

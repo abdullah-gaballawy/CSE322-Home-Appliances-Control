@@ -637,10 +637,17 @@
     if (!button) return;
     if (button.id === "phoenix-room-3d") selectMode("3d");
     if (button.id === "phoenix-room-2d") selectMode("2d");
+    if (button.id === "phoenix-room-reset-sim") {
+      sim.free();
+      resetCamera();
+    }
     const inspected = button.dataset.roomSelect || button.dataset.roomHotspot;
     if (inspected) contextualFocus(inspected,false);
     if (button.dataset.roomCamera) cameraActions[button.dataset.roomCamera]();
     if (button.dataset.roomAct) sim[deviceActions[button.dataset.roomAct]]();
+  });
+  document.querySelector("[data-phoenix-open-room]")?.addEventListener("click", event => {
+    if (!event.ctrlKey && !event.metaKey && !event.shiftKey && !event.altKey) selectMode("3d");
   });
   find("trace").addEventListener("click",() => window.Architecture?.inspect(components[selection].connection));
   stage.addEventListener("keydown",event => {

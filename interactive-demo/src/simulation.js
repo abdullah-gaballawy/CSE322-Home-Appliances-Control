@@ -106,11 +106,15 @@ window.Sim = (() => {
     }
   }
 
-  function schedule(delay, run) {
-    const task = { when: state.clock + delay, run };
+  function schedule(delay, run, scenario = null) {
+    const task = { when: state.clock + delay, run, scenario };
     const followingIndex = scheduled.findIndex(entry => entry.when > task.when);
     if (followingIndex === -1) scheduled.push(task);
     else scheduled.splice(followingIndex, 0, task);
+  }
+
+  function scheduleScenarioAction(delay, run) {
+    schedule(delay, run, state.scenario);
   }
 
   function advance(target, runScenario) {
@@ -753,7 +757,7 @@ window.Sim = (() => {
       case "disconnect": return [
         step("Cut a link in flight", "Begin an app transmission, then cut Bluetooth before UART1 receives the complete line.", paths.link, 1150, () => {
           faultCommand();
-          schedule(630, () => injectFault(id, state.fault.options));
+          scheduleScenarioAction(630, () => injectFault(id, state.fault.options));
         }),
         step("Move the door offline", "The local PA4 input changes. The phone still shows its earlier status and receives no door event.",
           paths.door, 1300, toggleDoor)
@@ -819,7 +823,7 @@ window.Sim = (() => {
   }
 
   const scenarioActions = Object.freeze({
-    send, toggleDoor, toggleManual, setTemperature, setConnection, boot, schedule
+    send, toggleDoor, toggleManual, setTemperature, setConnection, boot, schedule: scheduleScenarioAction
   });
 
   function registerScenario(scenario) {
@@ -927,6 +931,8 @@ window.Sim = (() => {
       if (!state.initialized && state.step === -1) {
         resetRuntime();
       } else if (state.scenario) {
+        // User input leaves the script but lets packets already in transit complete.
+        scheduled = scheduled.filter(task => task.scenario !== state.scenario);
         state.scenario = null;
         state.finished = false;
         stepDeadline = Infinity;

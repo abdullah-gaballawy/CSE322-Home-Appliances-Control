@@ -1082,6 +1082,13 @@ body::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:-1;ba
 .hero-spec::before{content:"";position:absolute;inset:0 0 auto;height:1px;background:linear-gradient(90deg,transparent,#7decf08a,transparent)}
 .hero-spec>div{border-right:1px solid #34445a55}
 .hero-spec strong{font-size:.83rem}
+.phoenix-jump{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1px;margin-top:15px;border:1px solid #2b445b;border-radius:11px;background:#2b445b;overflow:hidden}
+.phoenix-jump a{display:flex;align-items:center;gap:9px;min-height:48px;padding:9px 13px;background:#101d2d;color:#d8eaf8;font-size:.84rem;font-weight:600}
+.phoenix-jump a:hover{background:#163547;color:#defcfe}
+.phoenix-jump a:focus-visible{outline-offset:-4px}
+.phoenix-jump .icon:first-child{color:var(--cyan)}
+.phoenix-jump .icon:last-child{margin-left:auto;color:#90b1c7}
+@media(max-width:640px){.phoenix-jump{grid-template-columns:repeat(2,minmax(0,1fr))}.phoenix-jump a{gap:5px;padding-inline:7px;font-size:.76rem}}
 /* New operations theater */
 #command-center{max-width:1590px;position:relative;padding-block:80px 94px;border-top:0}
 #command-center::before{position:absolute;inset:20px 4% auto;content:"";height:1px;background:linear-gradient(90deg,transparent,#78c9e177,transparent)}
@@ -1525,12 +1532,13 @@ body.mythic-tour-active::after{position:fixed;inset:0;content:"";pointer-events:
   font-size:.76rem;
   overflow-wrap:anywhere;
 }
+#phoenix-room .phoenix-room-reset { width:100%;min-height:44px;margin-top:10px }
 @media (max-width:840px) {
   #phoenix-room .phoenix-room-layout {grid-template-columns:1fr}
   #phoenix-room .phoenix-room-stage {min-height:clamp(345px,62vw,470px)}
   #phoenix-room .phoenix-room-inspector {display:grid;grid-template-columns:1fr 1fr;gap:12px}
   #phoenix-room .phoenix-room-inspect-content {margin:0;padding:0;border:0}
-  #phoenix-room .phoenix-room-phone {grid-column:1/-1}
+  #phoenix-room .phoenix-room-phone,#phoenix-room .phoenix-room-reset {grid-column:1/-1}
 }
 @media (max-width:525px) {
   #phoenix-room .phoenix-room-switcher {align-items:stretch;flex-direction:column;padding:9px}
@@ -2161,7 +2169,7 @@ body.mythic-tour-active::after{position:fixed;inset:0;content:"";pointer-events:
 .phoenix-pro-scenes button span { display: block; color: #9cb8cd; font: .67rem var(--mono); margin-bottom: 4px; }
 .phoenix-pro-scenes button:hover, .phoenix-pro-scenes button[aria-current="step"] { border-color: #68c9d5; background: #1a3849; color: #d5f4f8; }
 .phoenix-pro-controls, .phoenix-pro-notes { display: flex; flex-wrap: wrap; align-items: start; gap: 7px 10px; }
-.phoenix-pro-controls { margin-top: 12px; }
+.phoenix-pro-controls { margin: 0 0 17px; }
 .phoenix-pro-notes { margin-top: 17px; padding-top: 9px; border-top: 1px solid #2c465d; }
 .phoenix-pro-notes details { flex: 1 1 310px; min-width: 0; }
 .phoenix-pro-notes summary { cursor: pointer; min-height: 44px; padding-block: 10px; color: #e3f1f9; font-weight: 625; }
@@ -2235,7 +2243,7 @@ body.mythic-tour-active::after{position:fixed;inset:0;content:"";pointer-events:
   <div class="mast-inner">
     <a href="#top" class="brand"><span class="brand-mark"><svg class="icon"><use href="#i-chip"/></svg></span><span>CSE322 <b> / </b> EMBEDDED SYSTEMS</span></a>
     <nav aria-label="Primary"><a href="#architecture">Architecture</a><a href="#twin">Digital twin</a><a href="#protocol">Protocol</a><a href="#scenarios">Scenarios</a><a href="#roadmap">Roadmap</a></nav>
-    <details id="mobile-nav"><summary>Sections</summary><nav aria-label="Sections"><button id="mythic-mobile-actions" type="button" aria-haspopup="dialog">Quick actions</button><a href="#architecture">Architecture</a><a href="#twin">Digital twin</a><a href="#firmware">Firmware</a><a href="#protocol">Protocol lab</a><a href="#application">Mobile app</a><a href="#scenarios">Scenarios</a><a href="#flow">Data flow</a><a href="#hardware">Hardware</a><a href="#roadmap">Roadmap</a><a href="#learn">Engineering concepts</a></nav></details>
+    <details id="mobile-nav"><summary>Sections</summary><nav aria-label="Sections"><button id="mythic-mobile-actions" type="button" aria-haspopup="dialog">Quick actions</button><a href="#architecture">Architecture</a><a href="#twin">Digital twin</a><a href="#firmware">Firmware</a><a href="#firmware-xray">Firmware X-Ray</a><a href="#protocol">Protocol lab</a><a href="#failure-lab">Failure lab</a><a href="#application">Mobile app</a><a href="#scenarios">Scenarios</a><a href="#flow">Data flow</a><a href="#hardware">Hardware</a><a href="#roadmap">Roadmap</a><a href="#learn">Engineering concepts</a><a href="#professor">Professor mode</a></nav></details>
     <a class="mast-demo" href="#demo"><svg class="icon"><use href="#i-play"/></svg> Full demo</a>
   </div>
 </header>
@@ -2243,11 +2251,11 @@ body.mythic-tour-active::after{position:fixed;inset:0;content:"";pointer-events:
 <section class="hero section" aria-labelledby="hero-title">
   <div class="hero-grid">
     <div class="hero-copy">
-      <p class="eyebrow hero-kicker"><span></span> ELECTRONICS LAB <i></i> FALL 2026</p>
+      <p class="eyebrow hero-kicker"><span></span> MYTHIC V2 <i></i> OFFLINE SIMULATION</p>
       <h1 id="hero-title">Home<br>appliances<br><em>control.</em></h1>
       <p class="hero-subtitle">An interactive Bluetooth smart home engineering experience.</p>
       <p class="hero-desc">Follow a phone command into the TM4C123 LaunchPad, then watch it operate a lamp, switch a socket, and report what’s happening in the room.</p>
-      <div class="hero-actions"><a class="btn btn-primary" href="#architecture">Explore the system <svg class="icon"><use href="#i-arrow"/></svg></a><button class="btn btn-play" type="button" data-run="hero"><svg class="icon"><use href="#i-play"/></svg> Watch the complete workflow</button></div>
+      <div class="hero-actions"><a class="btn btn-primary" href="#architecture">Explore the system <svg class="icon"><use href="#i-arrow"/></svg></a><button class="btn btn-play" type="button" data-run="hero"><svg class="icon"><use href="#i-play"/></svg> Watch the complete workflow</button><a class="btn btn-play" href="#phoenix-room" data-phoenix-open-room><svg class="icon" aria-hidden="true"><use href="#i-door"/></svg> Open 3D room</a></div>
     </div>
     <div class="hero-visual" aria-hidden="true"><svg class="hero-svg" viewBox="0 0 780 650" role="img" xmlns="http://www.w3.org/2000/svg">
   <rect x="45" y="36" width="696" height="572" rx="40" fill="url(#dotgrid)" opacity=".8"/>
@@ -2330,6 +2338,12 @@ body.mythic-tour-active::after{position:fixed;inset:0;content:"";pointer-events:
     <div><svg class="icon"><use href="#i-bt"/></svg><span><small>COMMUNICATION</small><strong>Bluetooth HC-05 · 9600 baud</strong></span></div>
     <div><svg class="icon"><use href="#i-clock"/></svg><span><small>SENSORS &amp; ACTUATORS</small><strong>Real-time monitoring · 1 Hz</strong></span></div>
   </div>
+  <nav class="phoenix-jump" aria-label="Phoenix feature shortcuts">
+    <a href="#phoenix-room"><svg class="icon" aria-hidden="true"><use href="#i-door"/></svg> 3D room <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+    <a href="#firmware-xray"><svg class="icon" aria-hidden="true"><use href="#i-chip"/></svg> Firmware X-Ray <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+    <a href="#failure-lab"><svg class="icon" aria-hidden="true"><use href="#i-terminal"/></svg> Failure lab <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+    <a href="#professor"><svg class="icon" aria-hidden="true"><use href="#i-play"/></svg> Professor mode <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+  </nav>
 </section>
 
 <section class="section" id="command-center" aria-labelledby="command-center-title">
@@ -2500,6 +2514,7 @@ body.mythic-tour-active::after{position:fixed;inset:0;content:"";pointer-events:
         <button type="button" data-room-act="manual"><span>Wall switch</span><strong id="phoenix-room-manual">Open</strong></button>
       </div>
       <p class="phoenix-room-phone" id="phoenix-room-confirmation">Phone confirmation · —</p>
+      <button type="button" class="btn phoenix-room-reset" id="phoenix-room-reset-sim">Reset simulation and camera</button>
     </aside>
   </div>
 </div>
@@ -3106,6 +3121,13 @@ body.mythic-tour-active::after{position:fixed;inset:0;content:"";pointer-events:
       <button type="button" class="btn" id="professor-fullscreen" aria-pressed="false">Fullscreen</button>
     </div>
     <progress id="professor-progress" value="0" max="300000" aria-label="Presentation progress"></progress>
+    <div class="phoenix-pro-controls">
+      <button class="btn btn-primary" id="professor-play" type="button">Start presentation</button>
+      <button class="btn" id="professor-previous" type="button" aria-keyshortcuts="ArrowLeft">← Previous</button>
+      <button class="btn" id="professor-next" type="button" aria-keyshortcuts="ArrowRight">Next →</button>
+      <button class="btn" id="professor-reset" type="button" aria-keyshortcuts="Home">Restart</button>
+      <button class="btn" id="professor-room" type="button">Inspect twin ↗</button>
+    </div>
     <div class="phoenix-pro-frame">
       <div class="phoenix-pro-story" aria-live="polite" aria-atomic="true">
         <p class="eyebrow" id="professor-scene-label">01 / 08 · STARTUP</p>
@@ -3160,13 +3182,6 @@ body.mythic-tour-active::after{position:fixed;inset:0;content:"";pointer-events:
       </div>
     </div>
     <ol class="phoenix-pro-scenes" id="professor-scenes" aria-label="Presentation scenes"></ol>
-    <div class="phoenix-pro-controls">
-      <button class="btn btn-primary" id="professor-play" type="button">Start presentation</button>
-      <button class="btn" id="professor-previous" type="button" aria-keyshortcuts="ArrowLeft">← Previous</button>
-      <button class="btn" id="professor-next" type="button" aria-keyshortcuts="ArrowRight">Next →</button>
-      <button class="btn" id="professor-reset" type="button" aria-keyshortcuts="Home">Restart</button>
-      <button class="btn" id="professor-room" type="button">Inspect twin ↗</button>
-    </div>
     <div class="phoenix-pro-notes">
       <details id="professor-notes"><summary>Presenter notes</summary><p id="professor-note"></p><p id="professor-latest-door" hidden></p></details>
       <button class="btn" id="professor-export" type="button">Export simulated trace</button>
@@ -3297,11 +3312,15 @@ window.Sim = (() => {
     }
   }
 
-  function schedule(delay, run) {
-    const task = { when: state.clock + delay, run };
+  function schedule(delay, run, scenario = null) {
+    const task = { when: state.clock + delay, run, scenario };
     const followingIndex = scheduled.findIndex(entry => entry.when > task.when);
     if (followingIndex === -1) scheduled.push(task);
     else scheduled.splice(followingIndex, 0, task);
+  }
+
+  function scheduleScenarioAction(delay, run) {
+    schedule(delay, run, state.scenario);
   }
 
   function advance(target, runScenario) {
@@ -3944,7 +3963,7 @@ window.Sim = (() => {
       case "disconnect": return [
         step("Cut a link in flight", "Begin an app transmission, then cut Bluetooth before UART1 receives the complete line.", paths.link, 1150, () => {
           faultCommand();
-          schedule(630, () => injectFault(id, state.fault.options));
+          scheduleScenarioAction(630, () => injectFault(id, state.fault.options));
         }),
         step("Move the door offline", "The local PA4 input changes. The phone still shows its earlier status and receives no door event.",
           paths.door, 1300, toggleDoor)
@@ -4010,7 +4029,7 @@ window.Sim = (() => {
   }
 
   const scenarioActions = Object.freeze({
-    send, toggleDoor, toggleManual, setTemperature, setConnection, boot, schedule
+    send, toggleDoor, toggleManual, setTemperature, setConnection, boot, schedule: scheduleScenarioAction
   });
 
   function registerScenario(scenario) {
@@ -4118,6 +4137,8 @@ window.Sim = (() => {
       if (!state.initialized && state.step === -1) {
         resetRuntime();
       } else if (state.scenario) {
+        // User input leaves the script but lets packets already in transit complete.
+        scheduled = scheduled.filter(task => task.scenario !== state.scenario);
         state.scenario = null;
         state.finished = false;
         stepDeadline = Infinity;
@@ -5890,14 +5911,17 @@ window.Sim = (() => {
    ['System architecture','#architecture','Pins, modules and physical paths'],
    ['Interactive room','#twin','Operate the digital twin'],
    ['Firmware','#firmware','Explore embedded processing'],
+   ['Firmware X-Ray','#firmware-xray','Step through UART, parser, GPIO and ADC'],
    ['Bluetooth protocol','#protocol','Inspect ASCII messages'],
+   ['Failure lab','#failure-lab','Inject and replay transport and contact faults'],
    ['Mobile app','#application','App state and door history'],
    ['Scenario explorer','#scenarios','Guided causal walkthroughs'],
    ['Sequence diagram','#flow','Seven-lane message flow'],
    ['Hardware','#hardware','Inspect parts and safety'],
    ['Build roadmap','#roadmap','Project implementation milestones'],
    ['Learn the basics','#learn','Engineering concepts'],
-   ['Final demonstration','#demo','Complete demonstration timeline']
+   ['Final demonstration','#demo','Complete demonstration timeline'],
+   ['Professor mode','#professor','Five-minute guided engineering presentation']
   ];
   function removeToast(element) {
    clearTimeout(toastTimers.get(element));
@@ -6126,7 +6150,7 @@ window.Sim = (() => {
   // Add a second path to the most useful operator controls. Remains offline.
   const lead=document.querySelector('.hero-actions');
   if(lead){const btn=document.createElement('button');btn.className='btn btn-play';btn.type='button';btn.textContent='✦ Explore with a guide';btn.addEventListener('click',startTour);lead.append(btn)}
-  document.title='CSE322 · MYTHIC Smart Home Experience';
+  document.title='CSE322 · MYTHIC Smart Home Experience · Phoenix V2';
 })();
 </script>
 <!-- Phoenix scripts start -->
@@ -6770,10 +6794,17 @@ window.Sim = (() => {
     if (!button) return;
     if (button.id === "phoenix-room-3d") selectMode("3d");
     if (button.id === "phoenix-room-2d") selectMode("2d");
+    if (button.id === "phoenix-room-reset-sim") {
+      sim.free();
+      resetCamera();
+    }
     const inspected = button.dataset.roomSelect || button.dataset.roomHotspot;
     if (inspected) contextualFocus(inspected,false);
     if (button.dataset.roomCamera) cameraActions[button.dataset.roomCamera]();
     if (button.dataset.roomAct) sim[deviceActions[button.dataset.roomAct]]();
+  });
+  document.querySelector("[data-phoenix-open-room]")?.addEventListener("click", event => {
+    if (!event.ctrlKey && !event.metaKey && !event.shiftKey && !event.altKey) selectMode("3d");
   });
   find("trace").addEventListener("click",() => window.Architecture?.inspect(components[selection].connection));
   stage.addEventListener("keydown",event => {
@@ -7572,7 +7603,7 @@ window.Sim = (() => {
       else button.removeAttribute("aria-current");
     });
     el("summary").hidden = index !== scenes.length - 1;
-    window.PhoenixRoom?.focus(current.focus === "app" ? "firmware" : current.focus);
+    if (index >= 0) window.PhoenixRoom?.focus(current.focus === "app" ? "firmware" : current.focus);
   }
 
   function render(s) {

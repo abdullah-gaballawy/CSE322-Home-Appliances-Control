@@ -109,7 +109,7 @@
 .phoenix-pro-scenes button span { display: block; color: #9cb8cd; font: .67rem var(--mono); margin-bottom: 4px; }
 .phoenix-pro-scenes button:hover, .phoenix-pro-scenes button[aria-current="step"] { border-color: #68c9d5; background: #1a3849; color: #d5f4f8; }
 .phoenix-pro-controls, .phoenix-pro-notes { display: flex; flex-wrap: wrap; align-items: start; gap: 7px 10px; }
-.phoenix-pro-controls { margin-top: 12px; }
+.phoenix-pro-controls { margin: 0 0 17px; }
 .phoenix-pro-notes { margin-top: 17px; padding-top: 9px; border-top: 1px solid #2c465d; }
 .phoenix-pro-notes details { flex: 1 1 310px; min-width: 0; }
 .phoenix-pro-notes summary { cursor: pointer; min-height: 44px; padding-block: 10px; color: #e3f1f9; font-weight: 625; }

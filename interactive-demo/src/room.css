@@ -303,12 +303,13 @@
   font-size:.76rem;
   overflow-wrap:anywhere;
 }
+#phoenix-room .phoenix-room-reset { width:100%;min-height:44px;margin-top:10px }
 @media (max-width:840px) {
   #phoenix-room .phoenix-room-layout {grid-template-columns:1fr}
   #phoenix-room .phoenix-room-stage {min-height:clamp(345px,62vw,470px)}
   #phoenix-room .phoenix-room-inspector {display:grid;grid-template-columns:1fr 1fr;gap:12px}
   #phoenix-room .phoenix-room-inspect-content {margin:0;padding:0;border:0}
-  #phoenix-room .phoenix-room-phone {grid-column:1/-1}
+  #phoenix-room .phoenix-room-phone,#phoenix-room .phoenix-room-reset {grid-column:1/-1}
 }
 @media (max-width:525px) {
   #phoenix-room .phoenix-room-switcher {align-items:stretch;flex-direction:column;padding:9px}
