@@ -2049,6 +2049,149 @@ body.mythic-tour-active::after{position:fixed;inset:0;content:"";pointer-events:
   #failure-lab #fault-events li { grid-template-columns: 80px minmax(0, 1fr); gap: 5px; }
   #failure-lab #fault-events time { font-size: .63rem; }
 }
+
+.phoenix-professor {
+  margin-top: clamp(54px, 9vw, 134px);
+  border-top: 1px solid #294352;
+  padding-top: clamp(26px, 5vw, 66px);
+}
+.phoenix-pro-heading { margin-bottom: 22px; }
+.phoenix-pro-heading h3 {
+  margin: .25em 0;
+  font-size: clamp(2rem, 4.4vw, 4rem);
+  font-weight: 640;
+  letter-spacing: -.06em;
+}
+.phoenix-pro-heading > p:last-child { color: var(--muted); max-width: 65ch; }
+.phoenix-pro-stage {
+  --pro-surface: #102030;
+  --pro-line: #304c62;
+  min-width: 0;
+  border: 1px solid var(--pro-line);
+  border-radius: 22px;
+  background: radial-gradient(ellipse at 75% 22%, #162e45, transparent 62%), #0b1321;
+  padding: clamp(12px, 3.2vw, 42px);
+  box-shadow: 0 22px 56px #03070e77;
+}
+.phoenix-pro-stage:fullscreen {
+  border: 0;
+  border-radius: 0;
+  padding: max(16px, 4vh) max(16px, 5vw);
+  overflow: auto;
+}
+.phoenix-pro-stage.phoenix-pro-expanded {
+  position: fixed;
+  z-index: 60;
+  inset: 0;
+  border-radius: 0;
+  overflow: auto;
+}
+.phoenix-pro-status { display: flex; flex-wrap: wrap; gap: 8px 16px; align-items: center; color: #cadfea; }
+.phoenix-pro-status > span:first-child { display: inline-flex; align-items: center; gap: 8px; color: #88dbe0; font: 650 .75rem var(--mono); letter-spacing: .1em; }
+.phoenix-pro-status > span:nth-child(2) { font-size: .83rem; }
+.phoenix-pro-status .phoenix-pro-elapsed { margin-left: auto; font: .79rem var(--mono); color: #b0c8db; }
+.phoenix-pro-status time { color: var(--cyan); }
+.phoenix-pro-stage .btn { min-height: 44px; }
+#professor-progress {
+  appearance: none;
+  width: 100%;
+  height: 4px;
+  border: 0;
+  border-radius: 8px;
+  background: #263b50;
+  margin: 13px 0 17px;
+  overflow: hidden;
+}
+#professor-progress::-webkit-progress-bar { background: #263b50; }
+#professor-progress::-webkit-progress-value { background: linear-gradient(90deg, #6db9e1, #5be3dd); }
+#professor-progress::-moz-progress-bar { background: linear-gradient(90deg, #6db9e1, #5be3dd); }
+.phoenix-pro-frame { display: grid; grid-template-columns: minmax(0, .78fr) minmax(0, 1.22fr); gap: clamp(15px, 3vw, 40px); align-items: center; }
+.phoenix-pro-story { min-width: 0; }
+.phoenix-pro-story h4 { font-size: clamp(1.8rem, 3.25vw, 3.35rem); line-height: 1.05; letter-spacing: -.046em; margin: .24em 0 .42em; text-wrap: balance; }
+.phoenix-pro-story > p:not(.eyebrow) { color: #cad6e6; max-width: 50ch; }
+.phoenix-pro-next { display: flex; flex-wrap: wrap; column-gap: 10px; align-items: baseline; margin-top: 16px; font-size: .86rem; }
+.phoenix-pro-next span { color: var(--violet); font: 600 .66rem var(--mono); letter-spacing: .1em; }
+.phoenix-pro-next strong { color: #d5daf2; }
+.phoenix-pro-visual { min-width: 0; border: 1px solid #385971; border-radius: 14px; overflow: hidden; background: radial-gradient(ellipse at 62% 31%, #233c4b, #112338 58%, #0b1727); }
+.phoenix-pro-visual svg { width: 100%; max-height: 295px; }
+.phoenix-pro-door-open, .phoenix-pro-beam { opacity: 0; transition: opacity .25s ease; }
+.phoenix-pro-door-shut, .phoenix-pro-bulb, .phoenix-pro-socket, .phoenix-pro-switch { transition: opacity .25s, fill .25s; }
+.phoenix-pro-visual[data-door="true"] .phoenix-pro-door-shut { opacity: 0; }
+.phoenix-pro-visual[data-door="true"] .phoenix-pro-door-open,
+.phoenix-pro-visual[data-lamp="true"] .phoenix-pro-beam { opacity: 1; }
+.phoenix-pro-visual[data-lamp="true"] .phoenix-pro-bulb { fill: #ffdd9d; }
+.phoenix-pro-visual[data-plug="true"] .phoenix-pro-socket { fill: #70efaa; }
+.phoenix-pro-visual[data-manual="true"] .phoenix-pro-switch { fill: #67e4b8; }
+.phoenix-pro-visual [data-pro-device][data-highlight="true"] { filter: drop-shadow(0 0 5px #78eff0); }
+.phoenix-pro-stage[data-in-view="true"] .phoenix-pro-visual[data-active="true"] .phoenix-pro-wire { animation: phoenix-pro-wire .65s linear infinite; }
+@keyframes phoenix-pro-wire { to { stroke-dashoffset: -20; } }
+.phoenix-pro-activity {
+  padding: 8px 12px;
+  min-height: 55px;
+  background: #0b1829;
+  border-top: 1px solid var(--pro-line);
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  font-size: .8rem;
+}
+.phoenix-pro-activity span { color: var(--violet); font: 650 .69rem var(--mono); flex: none; }
+.phoenix-pro-activity strong { font-weight: 520; overflow-wrap: anywhere; }
+.phoenix-pro-state { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); }
+.phoenix-pro-state > div { padding: 7px clamp(3px, 1vw, 12px); border: 1px solid var(--pro-line); border-width: 1px 1px 0 0; }
+.phoenix-pro-state > div:last-child { border-right: 0; }
+.phoenix-pro-state span, .phoenix-pro-state b { display: block; }
+.phoenix-pro-state span { font-size: .72rem; color: #b5c9dc; }
+.phoenix-pro-state b { font-size: .82rem; }
+.phoenix-pro-visual[data-alarm="true"] [data-pro-value="alarm"] { color: var(--red); }
+.phoenix-pro-scenes { display: grid; grid-template-columns: repeat(8, minmax(0, 1fr)); gap: 5px; padding: 0; margin: 19px 0 11px; list-style: none; }
+.phoenix-pro-scenes button {
+  background: #101d2c;
+  border: 1px solid #2e435d;
+  border-radius: 7px;
+  color: #c5d5e5;
+  padding: 7px 8px;
+  width: 100%;
+  height: 100%;
+  min-height: 46px;
+  text-align: left;
+  font-size: .78rem;
+  line-height: 1.2;
+}
+.phoenix-pro-scenes button span { display: block; color: #9cb8cd; font: .67rem var(--mono); margin-bottom: 4px; }
+.phoenix-pro-scenes button:hover, .phoenix-pro-scenes button[aria-current="step"] { border-color: #68c9d5; background: #1a3849; color: #d5f4f8; }
+.phoenix-pro-controls, .phoenix-pro-notes { display: flex; flex-wrap: wrap; align-items: start; gap: 7px 10px; }
+.phoenix-pro-controls { margin-top: 12px; }
+.phoenix-pro-notes { margin-top: 17px; padding-top: 9px; border-top: 1px solid #2c465d; }
+.phoenix-pro-notes details { flex: 1 1 310px; min-width: 0; }
+.phoenix-pro-notes summary { cursor: pointer; min-height: 44px; padding-block: 10px; color: #e3f1f9; font-weight: 625; }
+.phoenix-pro-notes p { font-size: .87rem; color: #c5d6e4; max-width: 63ch; }
+.phoenix-pro-notes p + p { margin-top: 6px; color: var(--cyan); }
+.phoenix-pro-keyboard { margin: 9px 0 0; font-size: .75rem; color: #a9c0d4; }
+.phoenix-pro-summary { padding: 12px 15px; margin-top: 17px; background: #142337; border: 1px solid #3c5269; border-radius: 10px; }
+.phoenix-pro-summary h4 { font-size: 1.33rem; margin: 0 0 9px; }
+.phoenix-pro-summary dl { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+.phoenix-pro-summary dt { color: var(--cyan); font-weight: 620; font-size: .87rem; }
+.phoenix-pro-summary dd { margin: 4px 0 0; font-size: .83rem; color: #c4d6e4; }
+@media (max-width: 1020px) { .phoenix-pro-scenes { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+@media (max-width: 740px) {
+  .phoenix-pro-frame, .phoenix-pro-summary dl { grid-template-columns: 1fr; }
+  .phoenix-pro-story h4 { text-wrap: unset; }
+  .phoenix-pro-next { margin-top: 9px; }
+}
+@media (max-width: 450px) {
+  .phoenix-pro-stage { border-radius: 13px; }
+  .phoenix-pro-scenes { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .phoenix-pro-status { gap: 5px 8px; }
+  .phoenix-pro-status > span:first-child { font-size: .65rem; letter-spacing: 0; }
+  .phoenix-pro-status .phoenix-pro-elapsed { font-size: .66rem; }
+  .phoenix-pro-status button { flex-basis: auto; min-height: 44px; }
+  .phoenix-pro-state b { font-size: .74rem; overflow-wrap: anywhere; }
+  .phoenix-pro-activity { font-size: .77rem; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .phoenix-pro-stage .phoenix-pro-visual[data-active="true"] .phoenix-pro-wire { animation: none; }
+}
 </style>
 <!-- Phoenix styles end -->
 </head>
@@ -2948,7 +3091,99 @@ body.mythic-tour-active::after{position:fixed;inset:0;content:"";pointer-events:
     </div>
     <details class="demo-timeline" id="demo-timeline"><summary>Demonstration timeline <span id="demo-progress">Ready</span></summary><ol id="demo-steps"></ol><div class="demo-events"><h3 id="demo-events-title">Simulation event log</h3><ol id="demo-events" tabindex="0" aria-labelledby="demo-events-title"><li>Run the demo to see events here.</li></ol></div></details>
   </div>
-<!-- Phoenix presenter start --><!-- Phoenix presenter end -->
+<!-- Phoenix presenter start -->
+<section id="professor" class="phoenix-professor" aria-labelledby="professor-title">
+  <header class="phoenix-pro-heading">
+    <p class="eyebrow">PROFESSOR MODE · SIMULATED WALKTHROUGH</p>
+    <h3 id="professor-title">Present the whole system.</h3>
+    <p>Follow eight scenes in five simulated minutes, or cue each demonstration and advance when the room is ready.</p>
+  </header>
+  <div class="phoenix-pro-stage" id="professor-stage" tabindex="0" role="region" aria-label="Presentation stage and controls">
+    <div class="phoenix-pro-status">
+      <span><i class="led" aria-hidden="true"></i> SIMULATION</span>
+      <span id="professor-play-state">Ready</span>
+      <span class="phoenix-pro-elapsed"><time id="professor-clock">00:00</time> <span aria-hidden="true">/</span><span class="sr-only">of</span> 05:00</span>
+      <button type="button" class="btn" id="professor-fullscreen" aria-pressed="false">Fullscreen</button>
+    </div>
+    <progress id="professor-progress" value="0" max="300000" aria-label="Presentation progress"></progress>
+    <div class="phoenix-pro-frame">
+      <div class="phoenix-pro-story" aria-live="polite" aria-atomic="true">
+        <p class="eyebrow" id="professor-scene-label">01 / 08 · STARTUP</p>
+        <h4 id="professor-scene-title">Bring the controller online.</h4>
+        <p id="professor-scene-copy">Initialize the TM4C123, establish the simulated HC-05 link, and request the board’s current state.</p>
+        <p class="phoenix-pro-next"><span>UP NEXT</span><strong id="professor-next-title">Lamp and wall switch</strong></p>
+      </div>
+      <div class="phoenix-pro-visual" id="professor-visual">
+        <svg viewBox="0 0 600 315" role="img" aria-label="Simulated house and controller signal path">
+          <defs>
+            <pattern id="professor-grid" width="19" height="19" patternUnits="userSpaceOnUse"><path d="M19 0H0V19" fill="none" stroke="#9dc8df" opacity=".12"/></pattern>
+            <linearGradient id="professor-wall" x2="1" y2="1"><stop stop-color="#213c50"/><stop offset="1" stop-color="#0f2233"/></linearGradient>
+            <linearGradient id="professor-floor" x2="1" y2="1"><stop stop-color="#284253"/><stop offset="1" stop-color="#101d2f"/></linearGradient>
+            <linearGradient id="professor-beam" x2="0" y2="1"><stop stop-color="#ffd78b" stop-opacity=".64"/><stop offset="1" stop-color="#f8a75a" stop-opacity=".05"/></linearGradient>
+          </defs>
+          <rect width="600" height="315" fill="url(#professor-grid)"/>
+          <path d="M173 192 348 109 537 182 349 276Z" fill="url(#professor-floor)" stroke="#4b7586"/>
+          <path d="M173 192 349 276 537 182v9L349 286 173 201Z" fill="#0b1422" stroke="#416176"/>
+          <path d="M173 192V98L348 18v91Z" fill="url(#professor-wall)" stroke="#668b99"/>
+          <path d="m348 18 189 73v91l-189-73Z" fill="url(#professor-wall)" stroke="#668b99"/>
+          <path d="M175 190 350 107l183 72M177 102l171-80 185 72M211 209l175-85m-138 103 171-85m-132 104 170-85m-131 106 167-89M219 170l177 81M264 150l173 82m-131-102 171 81" fill="none" stroke="#6e929e" opacity=".35"/>
+          <g data-pro-device="door">
+            <path d="M265 149l55-26V54l-55 26Z" fill="#07121f" stroke="#85a6ad" stroke-width="2"/>
+            <path class="phoenix-pro-door-shut" d="M268 146l49-23V59l-49 22Z" fill="#365c6d" stroke="#82abb3"/>
+            <path class="phoenix-pro-door-open" d="M268 146l38 29v-66l-38-28Z" fill="#365c6d" stroke="#86adb7"/>
+            <circle cx="283" cy="77" r="3.4" fill="#69e8bd"/>
+          </g>
+          <g data-pro-device="lamp">
+            <path d="m412 45 4 2v50" fill="none" stroke="#b1c5cc" stroke-width="2"/>
+            <path d="m403 98 8-8 14 5 10 25-38-14Z" fill="#a37a59" stroke="#e2c49d"/>
+            <ellipse cx="416" cy="111" rx="19" ry="4" transform="rotate(21 416 111)" class="phoenix-pro-bulb" fill="#899091"/>
+          </g>
+          <path d="m396 105 39 16 46 78q-63 30-121-11Z" fill="url(#professor-beam)" class="phoenix-pro-beam"/>
+          <g data-pro-device="lm35"><path d="m476 123 30 12v15l-30-11Z" fill="#172e42" stroke="#7fc1cd"/><path d="m482 130 16 7m-16-2 9 4" stroke="#66e4ee" fill="none"/></g>
+          <g data-pro-device="plug"><path d="m492 155 22 9v16l-22-9Z" fill="#a0b3b7" stroke="#bdcbd0"/><path d="m497 163 3 1m4 2 3 1" stroke="#213847" stroke-linecap="round" stroke-width="2.3"/><circle cx="503" cy="173" r="2" class="phoenix-pro-socket" fill="#223846"/></g>
+          <g data-pro-device="manual"><path d="m355 90 15 6v18l-15-6Z" fill="#adc3c5" stroke="#bed0c8"/><path d="m360 97 5 2v9l-5-2Z" class="phoenix-pro-switch" fill="#33434e"/></g>
+          <path class="phoenix-pro-wire" d="M87 164H139q20 0 28 27l22 56h80m-32 28h75l51-25h59l68-65M186 253q40-15 73-98m-7 112 134-57 29-86" fill="none" stroke="#65dfe6" stroke-width="1.5" stroke-dasharray="4 6"/>
+          <g data-pro-device="firmware" transform="translate(221 237) rotate(-11 63 36)"><use href="#board-art" width="119" height="73"/></g>
+          <g data-pro-device="app">
+            <rect x="50" y="100" width="62" height="108" rx="11" fill="#0a1726" stroke="#78a8bc" stroke-width="2"/>
+            <path d="M73 109h16m-25 55 9-3 7 3 12-11 7-3m-35 28h34m-34 9h30" fill="none" stroke="#68dfe8" stroke-width="1.5"/>
+            <text x="81" y="139" text-anchor="middle" class="phoenix-pro-svg-temp" fill="#d9f7ff" font-family="monospace" font-size="14">26.0°</text>
+          </g>
+          <g class="phoenix-pro-svg-labels" fill="#abc4d1" font-family="monospace" font-size="10" letter-spacing=".8">
+            <text x="49" y="87">PHONE</text><text x="373" y="297">TM4C123 · SIMULATED</text><text x="21" y="289">9600 BAUD · UART1</text>
+          </g>
+        </svg>
+        <p class="phoenix-pro-activity"><span id="professor-activity-stage">SIGNAL</span><strong id="professor-activity">Start the presentation to initialize the simulated controller.</strong></p>
+        <div class="phoenix-pro-state" aria-label="Live simulation status">
+          <div><span>Lamp</span><b data-pro-value="lamp">Dark</b></div><div><span>Socket</span><b data-pro-value="plug">Off</b></div><div><span>Door</span><b data-pro-value="door">Closed</b></div><div><span>Sample</span><b data-pro-value="temp">26.0 °C</b></div><div><span>Alarm</span><b data-pro-value="alarm">Clear</b></div>
+        </div>
+      </div>
+    </div>
+    <ol class="phoenix-pro-scenes" id="professor-scenes" aria-label="Presentation scenes"></ol>
+    <div class="phoenix-pro-controls">
+      <button class="btn btn-primary" id="professor-play" type="button">Start presentation</button>
+      <button class="btn" id="professor-previous" type="button" aria-keyshortcuts="ArrowLeft">← Previous</button>
+      <button class="btn" id="professor-next" type="button" aria-keyshortcuts="ArrowRight">Next →</button>
+      <button class="btn" id="professor-reset" type="button" aria-keyshortcuts="Home">Restart</button>
+      <button class="btn" id="professor-room" type="button">Inspect twin ↗</button>
+    </div>
+    <div class="phoenix-pro-notes">
+      <details id="professor-notes"><summary>Presenter notes</summary><p id="professor-note"></p><p id="professor-latest-door" hidden></p></details>
+      <button class="btn" id="professor-export" type="button">Export simulated trace</button>
+    </div>
+    <p id="professor-keyboard" class="phoenix-pro-keyboard">With focus on the stage, use Space to play or pause, ← and → to cue scenes, Home to restart, and F for fullscreen.</p>
+    <div class="phoenix-pro-summary" id="professor-summary" hidden>
+      <h4>Engineering handoff</h4>
+      <dl>
+        <div><dt>Course behavior covered</dt><dd>Lamp and parallel switch, plug power, door status, one-second LM35 samples, threshold alarm, and phone-side door history.</dd></div>
+        <div><dt>Evidence in this presentation</dt><dd>Simulated pin routes, local device states, ASCII commands, conceptual status fields, and phone receipt timestamps.</dd></div>
+        <div><dt>Physical validation pending</dt><dd>The team has a LaunchPad and IAR. HC-05 pairing and signal levels, LM35 calibration, relay isolation and the powered prototype still need bench validation.</dd></div>
+      </dl>
+    </div>
+    <p class="sr-only" id="professor-announcement" role="status"></p>
+  </div>
+</section>
+<!-- Phoenix presenter end -->
 </section>
 </main>
 <footer class="footer section"><div><a href="#top" class="brand"><span class="brand-mark"><svg class="icon"><use href="#i-chip"/></svg></span><span>CSE322 <b> / </b> HOME APPLIANCES CONTROL</span></a><p>Assignment source · CSE322–CSE411s Project Description, pp. 1–3 · Fall 2026</p></div><a class="btn" href="#top">Back to top ↑</a></footer>
@@ -3109,7 +3344,7 @@ window.Sim = (() => {
       record.lifecycle.push({ state: transmissionState, time: state.clock });
     }
     record.state = transmissionState;
-    record.detail = detail;
+    record.detail = record.duplicate ? "Simulated repeat of an existing app line. " + detail : detail;
     dirty = true;
   }
 
@@ -7181,6 +7416,296 @@ window.Sim = (() => {
   }
 
   Sim.subscribe(render);
+})();
+
+(() => {
+  const stage = document.getElementById("professor-stage");
+  const sim = window.Sim;
+  if (!stage || !sim?.registerScenario) return;
+
+  const id = "professor";
+  const scenes = [
+    {
+      chapter: "Startup", title: "Bring the controller online.", duration: 32000, focus: "firmware",
+      copy: "Initialize the TM4C123, establish the simulated HC-05 link, and request the board’s current state.",
+      note: "Point out that the phone talks to HC-05, which bridges to UART1 at 9600 baud. STATUS? requests five fields. The course leaves the reply encoding open.",
+      path: ["app","bt","uart","firmware"],
+      run(a) {
+        a.boot();
+        a.schedule(1150, () => a.setConnection(true));
+        a.schedule(2100, () => a.send("STATUS?"));
+      }
+    },
+    {
+      chapter: "Lamp and wall switch", title: "Two paths can light one lamp.", duration: 43000, focus: "lamp",
+      copy: "Send LAMP:1, close the manual switch, then send LAMP:0. The lamp stays lit until the manual contact opens.",
+      note: "Compare PA2 with the actual light. The recorded ACK changes the phone’s relay readout. The simulated lamp follows the OR of both parallel contacts.",
+      path: ["app","bt","uart","firmware","pa2","lampRelay","lamp","manual"],
+      run(a) {
+        a.send("LAMP:1");
+        a.schedule(9000, a.toggleManual);
+        a.schedule(16000, () => a.send("LAMP:0"));
+        a.schedule(30000, a.toggleManual);
+      }
+    },
+    {
+      chapter: "Plug control", title: "The socket follows PA3.", duration: 34000, focus: "plug",
+      copy: "Send PLUG:1 and PLUG:0. The simulated socket loses power when its single relay opens.",
+      note: "Pause while the relay is energized to show the difference from the lamp’s wall-switch path. This presentation shows contact logic at a conceptual level.",
+      path: ["app","bt","uart","firmware","pa3","plugRelay","plug"],
+      run(a) {
+        a.send("PLUG:1");
+        a.schedule(16000, () => a.send("PLUG:0"));
+      }
+    },
+    {
+      chapter: "Door sensing", title: "A door movement becomes a message.", duration: 32000, focus: "door",
+      copy: "Open the door. The magnetic switch changes PA4, and the firmware sends DOOR:OPEN through UART1 and HC-05.",
+      note: "The simulated pin is an input. The phone cannot sense the door directly. Its door status changes when it receives the serial line.",
+      path: ["door","pa4","firmware","uart","bt","app"],
+      run(a) { a.toggleDoor(); }
+    },
+    {
+      chapter: "Temperature sampling", title: "Sample the room once a second.", duration: 32000, focus: "lm35",
+      copy: "Move the room to 27.5 °C. The LM35’s nominal voltage goes into PE3 / AIN0 and the next sample reaches the phone.",
+      note: "At 27.5 °C, describe the nominal 275 mV output and the conceptual ADC conversion. Compare the simulator’s one-second cadence with the intentionally slowed packet animation.",
+      path: ["lm35","pe3","firmware","uart","bt","app"],
+      run(a) { a.setTemperature(27.5); }
+    },
+    {
+      chapter: "Threshold and alarm", title: "Above means strictly above.", duration: 44000, focus: "lm35",
+      copy: "Send LIMIT:30. Heat the room to 34 °C, then return to exactly 30 °C. At equality the alarm clears.",
+      note: "Point to ALARM:1 when the last sample exceeds the limit and ALARM:0 when it reaches equality. The threshold is set by a whole-number ASCII command.",
+      path: ["app","bt","uart","firmware","pe3","lm35"],
+      run(a) {
+        a.send("LIMIT:30");
+        a.schedule(6500, () => a.setTemperature(34));
+        a.schedule(23000, () => a.setTemperature(30));
+      }
+    },
+    {
+      chapter: "Phone event history", title: "The phone supplies the time.", duration: 40000, focus: "app",
+      copy: "Close, reopen and close the door again. Each received edge adds a timestamp from the simulated phone clock.",
+      note: "Open the Phone event log to compare message receipts with the stored entries. STATUS? can refresh the current door state without creating a log entry.",
+      path: ["door","pa4","firmware","uart","bt","app"],
+      run(a) {
+        a.toggleDoor();
+        a.schedule(8500, a.toggleDoor);
+        a.schedule(16000, a.toggleDoor);
+      }
+    },
+    {
+      chapter: "Engineering handoff", title: "Review the simulation evidence.", duration: 43000, focus: "firmware",
+      copy: "Request a final status snapshot. Review the covered course behaviors and the checks remaining for the physical prototype.",
+      note: "Export the simulated trace if a reviewer wants the exact sequence. Discuss the hardware that still needs acquisition and bench testing.",
+      path: ["app","bt","uart","firmware"],
+      run(a) { a.send("STATUS?"); }
+    }
+  ];
+  sim.registerScenario({
+    id, title: "Professor presentation", description: "Five-minute simulation across all six course requirements.",
+    traceCapacity: 1800, coldStart: true,
+    steps: scenes.map(scene => ({ title:scene.chapter, description:scene.copy, path:scene.path,
+      duration:scene.duration, run:scene.run }))
+  });
+
+  const el = name => stage.querySelector("#professor-" + name);
+  const visual = el("visual");
+  const progress = el("progress");
+  const screen = el("fullscreen");
+  const play = el("play");
+  const total = scenes.reduce((sum, scene) => sum + scene.duration, 0);
+  const stateValues = Array.from(visual.querySelectorAll("[data-pro-value]"));
+  const devices = Array.from(visual.querySelectorAll("[data-pro-device]"));
+  const sceneButtons = [];
+  let activeIndex;
+  let extended = false;
+
+  function format(time) {
+    const seconds = Math.floor(time / 1000);
+    return String(Math.floor(seconds / 60)).padStart(2, "0") + ":" + String(seconds % 60).padStart(2, "0");
+  }
+
+  function text(node, value) {
+    if (node.textContent !== value) node.textContent = value;
+  }
+
+  function signal(element, key, value) {
+    const serialized = String(value);
+    if (element.dataset[key] !== serialized) element.dataset[key] = serialized;
+  }
+
+  function cue(index) {
+    const wasPlaying = sim.state.scenario === id && sim.state.playing;
+    if (sim.state.scenario !== id) sim.selectScenario(id);
+    sim.cueStep(Math.max(0, Math.min(index, scenes.length - 1)));
+    if (wasPlaying) sim.play();
+  }
+
+  for (const [index, scene] of scenes.entries()) {
+    const row = document.createElement("li");
+    const button = document.createElement("button");
+    const number = document.createElement("span");
+    button.type = "button";
+    button.dataset.proScene = String(index);
+    number.textContent = String(index + 1).padStart(2, "0");
+    button.append(number, document.createTextNode(scene.chapter));
+    button.addEventListener("click", () => cue(index));
+    row.append(button);
+    el("scenes").append(row);
+    sceneButtons.push(button);
+  }
+
+  function showScene(index) {
+    if (index === activeIndex) return;
+    activeIndex = index;
+    const current = scenes[Math.max(index, 0)];
+    const next = scenes[index + 1] ?? scenes[0];
+    text(el("scene-label"), String(Math.max(index, 0) + 1).padStart(2, "0") + " / 08 · " + current.chapter.toUpperCase());
+    text(el("scene-title"), current.title);
+    text(el("scene-copy"), current.copy);
+    text(el("note"), current.note);
+    text(el("next-title"), index === scenes.length - 1 ? "Questions and bench validation" :
+      (index === -1 ? scenes[1].chapter : next.chapter));
+    sceneButtons.forEach((button, i) => {
+      if (i === index) button.setAttribute("aria-current", "step");
+      else button.removeAttribute("aria-current");
+    });
+    el("summary").hidden = index !== scenes.length - 1;
+    window.PhoenixRoom?.focus(current.focus === "app" ? "firmware" : current.focus);
+  }
+
+  function render(s) {
+    const active = s.scenario === id;
+    const index = active ? s.step : -1;
+    showScene(index);
+    signal(stage, "scene", index);
+    signal(stage, "playing", active && s.playing);
+    progress.value = active ? Math.min(s.clock, total) : 0;
+    text(el("clock"), format(progress.value));
+    text(el("play-state"), active && s.finished ? "Complete" : active && s.playing ? "Playing" :
+      active && index >= 0 ? "Paused" : "Ready");
+    text(play, !active || index < 0 ? "Start presentation" : s.finished ? "Replay presentation" :
+      s.playing ? "Pause" : "Resume");
+    el("previous").disabled = index <= 0;
+    el("next").disabled = index >= scenes.length - 1;
+    el("export").disabled = !active || index < 0;
+
+    const activity = active ? s.activity : null;
+    text(el("activity-stage"), activity?.stage ? activity.stage.replaceAll("-", " ").replace(/([a-z])([A-Z])/g, "$1 $2").toUpperCase() : "SIGNAL");
+    text(el("activity"), activity?.text ?? "Start the presentation to initialize the simulated controller.");
+    const current = scenes[Math.max(index, 0)];
+    for (const device of devices) {
+      const key = device.dataset.proDevice;
+      signal(device, "highlight", active && (key === current.focus || key === activity?.to));
+    }
+    for (const [key, value] of Object.entries({
+      door:s.doorOpen, lamp:s.actualLamp, plug:s.plugPowered, alarm:s.alarm, manual:s.manualClosed,
+      active:Boolean(s.playing && activity?.from && activity?.to)
+    })) signal(visual, key, value);
+    const values = {
+      lamp:s.actualLamp ? "Lit" : "Dark", plug:s.plugPowered ? "On" : "Off",
+      door:s.doorOpen ? "Open" : "Closed", temp:s.initialized ? s.measuredTemperature.toFixed(1) + " °C" : "–",
+      alarm:s.alarm ? "Active" : "Clear"
+    };
+    for (const node of stateValues) text(node, values[node.dataset.proValue]);
+    text(visual.querySelector(".phoenix-pro-svg-temp"),
+      s.app.temperature == null ? "–" : s.app.temperature.toFixed(1) + "°");
+    const lastDoor = active ? s.history.at(-1) : null;
+    el("latest-door").hidden = !lastDoor || index !== 6;
+    if (lastDoor) text(el("latest-door"), "Most recent phone receipt · " + sim.formatClock(lastDoor.time)
+      + " · Door " + (lastDoor.open ? "opened" : "closed") + " · " + s.history.length + " entries");
+  }
+
+  function togglePlayback() {
+    const s = sim.state;
+    if (s.scenario !== id || s.finished) sim.selectScenario(id);
+    if (sim.state.playing) sim.pause();
+    else sim.play();
+  }
+
+  function restart() {
+    sim.selectScenario(id);
+    sim.cueStep(0);
+  }
+
+  function updateFullscreen() {
+    const active = extended || document.fullscreenElement === stage;
+    screen.setAttribute("aria-pressed", String(active));
+    text(screen, active ? "Exit fullscreen" : "Fullscreen");
+  }
+
+  async function fullscreen() {
+    if (document.fullscreenElement === stage) {
+      await document.exitFullscreen();
+    } else if (extended) {
+      extended = false;
+    } else if (document.fullscreenEnabled && stage.requestFullscreen) {
+      try { await stage.requestFullscreen(); }
+      catch { extended = true; }
+    } else {
+      extended = true;
+    }
+    stage.classList.toggle("phoenix-pro-expanded", extended);
+    updateFullscreen();
+  }
+
+  function exportTrace() {
+    const s = sim.state;
+    if (s.scenario !== id) return;
+    const payload = {
+      simulationOnly: true, scenario: id, playbackRate: s.speed, clockMs: s.clock, sceneIndex:s.step,
+      scenes: scenes.map(({chapter, duration}) => ({chapter, durationMs:duration})),
+      events: s.trace, phoneDoorHistory: s.history.map(entry => ({ ...entry, phoneTime:sim.formatClock(entry.time) }))
+    };
+    const url = URL.createObjectURL(new Blob([JSON.stringify(payload, null, 2)], {type:"application/json"}));
+    const link = document.createElement("a");
+    link.href = url;
+    link.download = "CSE322_professor_simulation_trace.json";
+    document.body.append(link);
+    link.click();
+    link.remove();
+    setTimeout(() => URL.revokeObjectURL(url), 1500);
+    text(el("announcement"), "Simulation trace exported.");
+  }
+
+  play.addEventListener("click", togglePlayback);
+  el("previous").addEventListener("click", () => cue(activeIndex - 1));
+  el("next").addEventListener("click", () => cue(activeIndex + 1));
+  el("reset").addEventListener("click", restart);
+  el("export").addEventListener("click", exportTrace);
+  screen.addEventListener("click", fullscreen);
+  document.addEventListener("fullscreenchange", updateFullscreen);
+  el("room").addEventListener("click", async () => {
+    if (document.fullscreenElement === stage || extended) await fullscreen();
+    const target = scenes[Math.max(0, activeIndex)].focus;
+    window.PhoenixRoom?.focus(target === "app" ? "firmware" : target);
+    document.getElementById("twin")?.scrollIntoView();
+  });
+  stage.addEventListener("keydown", event => {
+    if (event.altKey || event.ctrlKey || event.metaKey || event.target.closest("input,select,textarea,[contenteditable='true']")) return;
+    const key = event.key.toLowerCase();
+    if (key === " " && event.target.closest("button,a,summary")) return;
+    const actions = {
+      " ":togglePlayback,
+      arrowleft:() => { if (!el("previous").disabled) cue(activeIndex - 1); },
+      arrowright:() => { if (!el("next").disabled) cue(activeIndex + 1); },
+      home:restart, f:fullscreen,
+      escape:() => { if (extended) fullscreen(); }
+    };
+    if (!actions[key] || (key === "escape" && !extended)) return;
+    event.preventDefault();
+    actions[key]();
+  });
+
+  if ("IntersectionObserver" in window) {
+    const observer = new IntersectionObserver(([entry]) => signal(stage, "inView", entry.isIntersecting));
+    observer.observe(stage);
+  } else {
+    signal(stage, "inView", true);
+  }
+
+  sim.subscribe(render);
 })();
 </script>
 <!-- Phoenix scripts end -->

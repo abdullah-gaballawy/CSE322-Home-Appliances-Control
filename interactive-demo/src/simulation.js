@@ -153,7 +153,7 @@ window.Sim = (() => {
       record.lifecycle.push({ state: transmissionState, time: state.clock });
     }
     record.state = transmissionState;
-    record.detail = detail;
+    record.detail = record.duplicate ? "Simulated repeat of an existing app line. " + detail : detail;
     dirty = true;
   }
 
