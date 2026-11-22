@@ -2,6 +2,12 @@
 
 Open `index.html` directly in a modern browser. The viewer is a single offline file with inline HTML, CSS, SVG and JavaScript.
 
+## Phoenix review base
+
+The `feature/mythic-v2-complete` branch starts at P0 commit `205ab6931e916b5d36e7967e87ce847ff8add1ac`. [PR #7](https://github.com/abdullah-gaballawy/CSE322-Home-Appliances-Control/pull/7) was open when V2 started. The V2 PR targets the P0 branch for review, with P0 integration and a later retarget to `main` handled through the normal review process.
+
+The [architecture](https://github.com/abdullah-gaballawy/CSE322-Home-Appliances-Control/blob/002b89622c02dc6a5ed5f375d944ba96db01a30f/docs/mythic-v2-architecture.md) and [acceptance matrix](https://github.com/abdullah-gaballawy/CSE322-Home-Appliances-Control/blob/002b89622c02dc6a5ed5f375d944ba96db01a30f/docs/mythic-v2-acceptance-tests.md) come from draft PR #3. For contributors, `npm run build` inlines the enabled local modules into `index.html`. `npm run build:check` verifies the checked-in HTML matches them.
+
 ## Controls
 
 - Use the Command Center and room to operate the lamp relay, plug relay, door and wall switch. The wall switch can keep the lamp lit with the relay off.

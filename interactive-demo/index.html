@@ -1215,6 +1215,7 @@ body.mythic-tour-active::after{position:fixed;inset:0;content:"";pointer-events:
 @media(prefers-reduced-motion:reduce){.hero h1 em,.hero-visual::before,.mythic-hero-label,.mythic-sweep,.mythic-circuit-svg path.live,.mythic-pulse{animation:none!important}.mythic-node,.mythic-action,.mythic-scenario-card{transition:none!important}}
 
 </style>
+<!-- Phoenix styles start --><!-- Phoenix styles end -->
 </head>
 <body id="top">
 <a class="skip" href="#main">Skip to content</a>
@@ -1456,6 +1457,7 @@ body.mythic-tour-active::after{position:fixed;inset:0;content:"";pointer-events:
     <div><p class="eyebrow">INTERACTIVE SIMULATION</p><h2 id="twin-title">The room responds.</h2></div>
     <p class="muted">Send a command from the phone or operate the physical controls. Watch the relay, the appliance and the app update at different points in the journey.</p>
   </header>
+  <!-- Phoenix room start --><!-- Phoenix room end -->
   <div class="twin-grid">
     <div class="room panel" id="room-scene">
       <div class="room-bar"><span><i class="led"></i> SIMULATED ROOM</span><strong data-value="room-temp">26.0 °C</strong></div>
@@ -1602,6 +1604,7 @@ body.mythic-tour-active::after{position:fixed;inset:0;content:"";pointer-events:
       <dl class="edu-fw-values"><div><dt>Last sample</dt><dd data-fw-temp>—</dd></div><div><dt>Board alarm</dt><dd data-fw-alarm>—</dd></div></dl>
     </aside>
   </div>
+<!-- Phoenix firmware start --><!-- Phoenix firmware end -->
 </section>
 
 
@@ -1629,6 +1632,7 @@ body.mythic-tour-active::after{position:fixed;inset:0;content:"";pointer-events:
     <div><p class="eyebrow">SELECTED MESSAGE</p><h3 id="message-title">Packet inspector</h3><p class="muted" id="message-detail">Select a console entry to see the sender, receiver and the reason for the message.</p><p class="mono" id="message-path"></p><a id="message-map" class="remote-link" href="#architecture" hidden>Show route on architecture <svg class="icon"><use href="#i-arrow"/></svg></a></div>
     <div><p class="eyebrow">STATUS? · CONCEPTUAL REPLY</p><p class="muted">The assignment defines these fields and leaves their wire encoding open. Lamp reports the board-controlled relay in this exhibit.</p><div id="status-result" class="status-result"><span>Send <code>STATUS?</code> to populate the fields.</span></div></div>
   </div>
+<!-- Phoenix faults start --><!-- Phoenix faults end -->
 </section>
 
 
@@ -1892,10 +1896,11 @@ body.mythic-tour-active::after{position:fixed;inset:0;content:"";pointer-events:
     </div>
     <details class="demo-timeline" id="demo-timeline"><summary>Demonstration timeline <span id="demo-progress">Ready</span></summary><ol id="demo-steps"></ol><div class="demo-events"><h3 id="demo-events-title">Simulation event log</h3><ol id="demo-events" tabindex="0" aria-labelledby="demo-events-title"><li>Run the demo to see events here.</li></ol></div></details>
   </div>
+<!-- Phoenix presenter start --><!-- Phoenix presenter end -->
 </section>
 </main>
 <footer class="footer section"><div><a href="#top" class="brand"><span class="brand-mark"><svg class="icon"><use href="#i-chip"/></svg></span><span>CSE322 <b> / </b> HOME APPLIANCES CONTROL</span></a><p>Assignment source · CSE322–CSE411s Project Description, pp. 1–3 · Fall 2026</p></div><a class="btn" href="#top">Back to top ↑</a></footer>
-<script>window.Sim = (() => {
+<!-- Phoenix engine start --><script>window.Sim = (() => {
   const paths = {
     lamp: ["user", "app", "bt", "uart", "firmware", "pa2", "lampRelay", "lamp"],
     plug: ["user", "app", "bt", "uart", "firmware", "pa3", "plugRelay", "plug"],
@@ -4231,7 +4236,7 @@ body.mythic-tour-active::after{position:fixed;inset:0;content:"";pointer-events:
     for (const header of all(".section-head")) observer.observe(header);
   }
   Sim.subscribe(render);
-})();</script>
+})();</script><!-- Phoenix engine end -->
 
 <dialog id="mythic-palette" aria-label="Command palette"><div class="mythic-palette-head"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m16 16 5 5"/></svg><input id="mythic-search" type="text" placeholder="Jump to a system, run a scenario, or send a command..." autocomplete="off" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="mythic-results" aria-label="Search commands"><button id="mythic-palette-close" type="button" aria-label="Close command palette">ESC</button></div><div id="mythic-results" role="listbox" aria-label="Available commands"></div><div class="mythic-palette-foot">↑ ↓ navigate · ↵ activate · Esc to close · Ctrl / ⌘ + K to open</div></dialog>
 <div class="mythic-toast-stack" id="mythic-toast-stack" aria-live="polite" aria-atomic="false"></div>
@@ -4498,5 +4503,6 @@ body.mythic-tour-active::after{position:fixed;inset:0;content:"";pointer-events:
   document.title='CSE322 · MYTHIC Smart Home Experience';
 })();
 </script>
+<!-- Phoenix scripts start --><!-- Phoenix scripts end -->
 </body>
 </html>
