@@ -1,0 +1,253 @@
+{
+  "browser": "157.0.4341.60",
+  "channel": "msedge",
+  "flags": [
+    "--use-angle=swiftshader",
+    "--enable-unsafe-swiftshader"
+  ],
+  "system": {
+    "os": "Windows_NT",
+    "release": "10.0.26200",
+    "cpu": "13th Gen Intel(R) Core(TM) i7-1355U",
+    "logicalCores": 12
+  },
+  "hashes": {
+    "candidate": "0ac24b61e73d83666ea56e4a05e51a6097708e18949668fde19781392757351e",
+    "baseline": "91785bd2a48d7cf792e499e2d6ca20c636462e405855b5e9bb915ab06290d490"
+  },
+  "visuals": {
+    "desktop": {
+      "sizes": {
+        "hero": {
+          "viewport": [
+            1440,
+            900
+          ],
+          "documentWidth": 1440
+        },
+        "command-center": {
+          "viewport": [
+            1440,
+            900
+          ],
+          "documentWidth": 1440
+        },
+        "3d-room": {
+          "viewport": [
+            1440,
+            900
+          ],
+          "documentWidth": 1440
+        },
+        "firmware-xray": {
+          "viewport": [
+            1440,
+            900
+          ],
+          "documentWidth": 1440
+        },
+        "failure-lab": {
+          "viewport": [
+            1440,
+            900
+          ],
+          "documentWidth": 1440
+        },
+        "professor": {
+          "viewport": [
+            1440,
+            900
+          ],
+          "documentWidth": 1440
+        }
+      },
+      "room": {
+        "mode": "3d",
+        "draws": 28,
+        "framesPending": 1,
+        "initialized": true,
+        "subscriptions": 1,
+        "width": 940,
+        "height": 529,
+        "initializationMs": 0
+      },
+      "errors": [],
+      "requests": []
+    },
+    "laptop": {
+      "sizes": {
+        "hero": {
+          "viewport": [
+            1366,
+            768
+          ],
+          "documentWidth": 1366
+        },
+        "command-center": {
+          "viewport": [
+            1366,
+            768
+          ],
+          "documentWidth": 1366
+        },
+        "3d-room": {
+          "viewport": [
+            1366,
+            768
+          ],
+          "documentWidth": 1366
+        },
+        "firmware-xray": {
+          "viewport": [
+            1366,
+            768
+          ],
+          "documentWidth": 1366
+        },
+        "failure-lab": {
+          "viewport": [
+            1366,
+            768
+          ],
+          "documentWidth": 1366
+        },
+        "professor": {
+          "viewport": [
+            1366,
+            768
+          ],
+          "documentWidth": 1366
+        }
+      },
+      "room": {
+        "mode": "3d",
+        "draws": 28,
+        "framesPending": 1,
+        "initialized": true,
+        "subscriptions": 1,
+        "width": 891,
+        "height": 529,
+        "initializationMs": 0
+      },
+      "errors": [],
+      "requests": []
+    },
+    "mobile": {
+      "sizes": {
+        "hero": {
+          "viewport": [
+            390,
+            844
+          ],
+          "documentWidth": 390
+        },
+        "command-center": {
+          "viewport": [
+            390,
+            844
+          ],
+          "documentWidth": 390
+        },
+        "3d-room": {
+          "viewport": [
+            390,
+            844
+          ],
+          "documentWidth": 390
+        },
+        "firmware-xray": {
+          "viewport": [
+            390,
+            844
+          ],
+          "documentWidth": 390
+        },
+        "failure-lab": {
+          "viewport": [
+            390,
+            844
+          ],
+          "documentWidth": 390
+        },
+        "professor": {
+          "viewport": [
+            390,
+            844
+          ],
+          "documentWidth": 390
+        }
+      },
+      "room": {
+        "mode": "3d",
+        "draws": 28,
+        "framesPending": 1,
+        "initialized": true,
+        "subscriptions": 1,
+        "width": 352,
+        "height": 345,
+        "initializationMs": 0
+      },
+      "errors": [],
+      "requests": []
+    },
+    "small-mobile": {
+      "sizes": {
+        "hero": {
+          "viewport": [
+            360,
+            740
+          ],
+          "documentWidth": 360
+        },
+        "command-center": {
+          "viewport": [
+            360,
+            740
+          ],
+          "documentWidth": 360
+        },
+        "3d-room": {
+          "viewport": [
+            360,
+            740
+          ],
+          "documentWidth": 360
+        },
+        "firmware-xray": {
+          "viewport": [
+            360,
+            740
+          ],
+          "documentWidth": 360
+        },
+        "failure-lab": {
+          "viewport": [
+            360,
+            740
+          ],
+          "documentWidth": 360
+        },
+        "professor": {
+          "viewport": [
+            360,
+            740
+          ],
+          "documentWidth": 360
+        }
+      },
+      "room": {
+        "mode": "3d",
+        "draws": 28,
+        "framesPending": 1,
+        "initialized": true,
+        "subscriptions": 1,
+        "width": 322,
+        "height": 345,
+        "initializationMs": 0
+      },
+      "errors": [],
+      "requests": []
+    }
+  },
+  "performance": {}
+}

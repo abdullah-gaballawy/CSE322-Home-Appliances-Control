@@ -18,21 +18,21 @@ const views = [
 ];
 const url = file => pathToFileURL(path.resolve(file)).href;
 const checksum = async file => createHash("sha256").update(await readFile(file)).digest("hex");
-const launchOptions = {
-  channel:process.env.MYTHIC_BROWSER_CHANNEL || undefined, headless:true,
-  args:["--use-angle=swiftshader","--enable-unsafe-swiftshader"]
-};
+const defaults = {channel:process.env.MYTHIC_BROWSER_CHANNEL || undefined, headless:true};
+const webglFlags = ["--use-angle=swiftshader","--enable-unsafe-swiftshader"];
 await mkdir(output, {recursive:true});
-const browser = await chromium.launch(launchOptions);
+const browser = await chromium.launch({...defaults, args:webglFlags});
+let nativeBrowser;
 const report = {
-  browser:browser.version(), channel:launchOptions.channel ?? "Playwright Chromium", flags:launchOptions.args,
+  browser:browser.version(), channel:defaults.channel ?? "Playwright Chromium",
+  flags:{headlessWebGL:webglFlags, commandCenter:[]},
   system:{os:os.type(),release:os.release(),cpu:os.cpus()[0]?.model, logicalCores:os.cpus().length},
   hashes:{candidate:await checksum(candidate),baseline:await checksum(baseline)},
   visuals:{}, performance:{},
 };
 
-async function withPage(view, worker) {
-  const context = await browser.newContext({
+async function withPage(view, worker, instance = browser) {
+  const context = await instance.newContext({
     viewport:{width:view.width, height:view.height}, offline:true, hasTouch:Boolean(view.touch),
     isMobile:Boolean(view.touch), deviceScaleFactor:1, reducedMotion:"no-preference"
   });
@@ -134,14 +134,14 @@ async function samples(page, cdp) {
     maximumFrameMs:Math.max(...windows.map(item => item.maximumMs)), peakSampledHeapMiB:Math.max(initialHeapMiB,...windows.map(item => item.heapMiB)) };
 }
 
-async function benchmarkMain(file, view) {
+async function benchmarkMain(file, view, instance) {
   return withPage(view, async (page, context) => {
     await page.goto(url(file));
     await align(page,".mythic-status-line");
     const cdp = await context.newCDPSession(page);
     await page.evaluate(() => { Sim.selectScenario("full"); Sim.play(); });
     return samples(page,cdp);
-  });
+  }, instance);
 }
 
 async function benchmarkRoom(view) {
@@ -152,8 +152,13 @@ async function benchmarkRoom(view) {
     const init = await page.evaluate(() => new Promise((resolve,reject) => {
       const start = performance.now();
       if (!PhoenixRoom.selectMode("3d")) return reject(new Error("WebGL unavailable"));
-      function frame(now) {
-        if (PhoenixRoom.diagnostics.draws > 0) resolve({...PhoenixRoom.diagnostics, firstFrameMs:now-start});
+      function frame() {
+        if (PhoenixRoom.diagnostics.draws > 0) {
+          const gl = document.getElementById("phoenix-room-canvas").getContext("webgl");
+          const debug = gl.getExtension("WEBGL_debug_renderer_info");
+          resolve({...PhoenixRoom.diagnostics,firstFrameMs:performance.now()-start,
+            renderer:debug ? gl.getParameter(debug.UNMASKED_RENDERER_WEBGL) : gl.getParameter(gl.RENDERER)});
+        }
         else if (performance.now()-start > 4000) reject(new Error("3D did not render a first frame"));
         else requestAnimationFrame(frame);
       }
@@ -189,6 +194,31 @@ async function benchmarkRoom(view) {
   });
 }
 
+async function benchmarkReplay(instance) {
+  return withPage(views[0], async (page, context) => {
+    await page.goto(url(candidate));
+    await page.evaluate(() => { Sim.free(); Sim.pause(); });
+    const cdp = await context.newCDPSession(page);
+    const snapshots = [];
+    for (const count of [0,4,8]) {
+      if (count) await page.evaluate(() => {
+        for (let cycle = 0; cycle < 4; cycle++) {
+          Sim.selectScenario("professor");
+          Sim.seekStep(7);
+          Sim.free();
+          Sim.pause();
+        }
+      });
+      await cdp.send("HeapProfiler.collectGarbage");
+      const reset = await page.evaluate(() => ({
+        clock:Sim.state.clock, trace:Sim.state.trace.length, pending:Sim.state.busy
+      }));
+      snapshots.push({count, heapMiB:await heapMiB(cdp), reset});
+    }
+    return snapshots;
+  }, instance);
+}
+
 try {
   if (mode !== "--performance-only") {
     for (const view of views) {
@@ -197,17 +227,20 @@ try {
     }
   }
   if (mode !== "--visual-only") {
+    nativeBrowser = await chromium.launch(defaults);
     for (const view of [views[0],views[2]]) {
       report.performance[view.id] = {
-        baseline:await benchmarkMain(baseline,view),
-        candidate:await benchmarkMain(candidate,view),
+        baseline:await benchmarkMain(baseline,view,nativeBrowser),
+        candidate:await benchmarkMain(candidate,view,nativeBrowser),
         room:await benchmarkRoom(view),
       };
       console.log("Sampled P0, V2 and WebGL frame timing at " + view.width + "×" + view.height);
     }
+    report.replayReset = await benchmarkReplay(nativeBrowser);
   }
   const suffix = mode === "--visual-only" ? "visuals" : mode === "--performance-only" ? "performance" : "capture";
   await writeFile(path.join(output,suffix+".json"),JSON.stringify(report,null,2)+"\n");
 } finally {
+  await nativeBrowser?.close();
   await browser.close();
 }
