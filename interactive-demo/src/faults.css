@@ -1,0 +1,229 @@
+#failure-lab {
+  margin-top: clamp(38px, 7vw, 92px);
+  padding-top: clamp(24px, 5vw, 56px);
+  border-top: 1px solid #28384b;
+  scroll-margin-top: 85px;
+  --fault-grid: #25384a;
+  --fault-metal: #121f30;
+  --fault-casing: #0a1320;
+}
+#failure-lab .fault-workbench {
+  overflow: hidden;
+  display: grid;
+  grid-template-columns: minmax(210px, .36fr) minmax(0, 1fr);
+  min-width: 0;
+  border: 1px solid #344b62;
+  border-radius: 18px;
+  background: radial-gradient(ellipse at 85% 5%, #1b2c46 0%, transparent 49%), #101a29;
+  box-shadow: 0 22px 70px #03091466;
+}
+#failure-lab .fault-cases {
+  min-width: 0;
+  padding: 22px 14px 20px;
+  background: linear-gradient(160deg, #101d2a, #0b1422);
+  border-right: 1px solid var(--fault-grid);
+}
+#failure-lab .fault-cases > .fault-mono { padding: 0 10px 11px; }
+#failure-lab .fault-mono,
+#failure-lab .fault-clock {
+  color: #a5bdce;
+  font: 650 .69rem/1.35 var(--mono);
+  letter-spacing: .07em;
+  text-transform: uppercase;
+}
+#failure-lab .fault-case {
+  appearance: none;
+  width: 100%;
+  display: grid;
+  grid-template-columns: 31px minmax(0, 1fr);
+  align-items: center;
+  gap: 9px;
+  min-height: 51px;
+  margin: 2px 0;
+  padding: 7px 8px;
+  border: 1px solid transparent;
+  border-radius: 8px;
+  background: transparent;
+  text-align: left;
+  color: var(--text);
+  cursor: pointer;
+}
+#failure-lab .fault-case:hover { background: #172638; }
+#failure-lab .fault-case[aria-pressed="true"] {
+  background: linear-gradient(105deg, #243848, #192738);
+  border-color: #4f687c;
+  box-shadow: inset 2px 0 var(--amber);
+}
+#failure-lab .fault-case code {
+  align-self: center;
+  padding: 4px 2px;
+  border: 1px solid #405ba0;
+  border-radius: 4px;
+  text-align: center;
+  color: #c5b3ff;
+  font: 650 .71rem/1.1 var(--mono);
+}
+#failure-lab .fault-case[aria-pressed="true"] code { border-color: #9a7550; color: #ffe0af; }
+#failure-lab .fault-case strong { font-size: .84rem; line-height: 1.24; }
+#failure-lab .fault-cases-note { margin: 16px 10px 0; color: #a4b2c8; font-size: .76rem; }
+#failure-lab .fault-station { min-width: 0; padding: clamp(16px, 3vw, 31px); }
+#failure-lab .fault-topline { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+#failure-lab .fault-sim {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  flex: none;
+  padding: 4px 7px;
+  border: 1px solid #407e6e;
+  border-radius: 4px;
+  color: #b2f0d6;
+  font: 650 .64rem/1.22 var(--mono);
+  letter-spacing: .07em;
+}
+#failure-lab .fault-sim i { width: 6px; height: 6px; border-radius: 50%; background: #7ee8b9; }
+#failure-lab .fault-description h3 { margin: 10px 0 6px; color: #eef7ff; font-size: clamp(1.6rem, 2.7vw, 2.42rem); line-height: 1.1; }
+#failure-lab .fault-description p { margin: 0; max-width: 65ch; color: #bdcad9; line-height: 1.55; }
+#failure-lab .fault-settings,
+#failure-lab .fault-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  min-width: 0;
+}
+#failure-lab .fault-settings { margin: 19px 0 10px; }
+#failure-lab .fault-settings label {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  max-width: 100%;
+  color: #b8ccdd;
+  font-size: .77rem;
+}
+#failure-lab .fault-settings select {
+  min-height: 44px;
+  max-width: 100%;
+  padding: 0 7px;
+  color: #e9f6ff;
+  border: 1px solid #456174;
+  border-radius: 6px;
+  background: #101a28;
+  font: 650 .74rem var(--mono);
+}
+#failure-lab .fault-actions .btn { min-height: 44px; padding: 8px 11px; }
+#failure-lab button:focus-visible, #failure-lab select:focus-visible {
+  outline: 2px solid var(--cyan);
+  outline-offset: 2px;
+}
+#failure-lab .fault-hint { margin: 8px 0 17px; font-size: .76rem; color: #a9bbcd; }
+#failure-lab .fault-checkpoint {
+  padding: 11px 14px 12px;
+  border: 1px solid var(--fault-grid);
+  border-radius: 8px;
+  background: linear-gradient(105deg, #132838, #152235);
+}
+#failure-lab .fault-checkpoint-meta { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 6px; }
+#failure-lab .fault-clock { color: #9cebf0; font-size: .72rem; white-space: nowrap; }
+#failure-lab .fault-checkpoint strong { display: block; font-size: .91rem; }
+#failure-lab .fault-checkpoint p { margin: 4px 0 0; color: #c2d0db; font-size: .81rem; overflow-wrap: anywhere; }
+#failure-lab .fault-instruments {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, .96fr);
+  gap: 12px;
+  margin-top: 13px;
+}
+#failure-lab .fault-ledger,
+#failure-lab .fault-comparison,
+#failure-lab .fault-wave,
+#failure-lab .fault-trace {
+  min-width: 0;
+  border: 1px solid var(--fault-grid);
+  border-radius: 8px;
+  padding: 12px 13px;
+  background: var(--fault-casing);
+}
+#failure-lab .fault-instrument-head { display: flex; align-items: baseline; flex-wrap: wrap; gap: 4px 9px; justify-content: space-between; margin: 0 0 9px; }
+#failure-lab .fault-instrument-head h4 { margin: 0; color: #e5f2fc; font-size: .85rem; }
+#failure-lab .fault-instrument-head code { color: #9ee7ea; font-size: .72rem; overflow-wrap: anywhere; }
+#failure-lab #fault-stages, #failure-lab #fault-events { list-style: none; margin: 0; padding: 0; }
+#failure-lab #fault-stages li {
+  position: relative;
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 6px;
+  min-height: 24px;
+  padding: 4px 0 4px 15px;
+  border-top: 1px solid #213145;
+  color: #adbed0;
+  font-size: .74rem;
+}
+#failure-lab #fault-stages li::before {
+  content: "";
+  position: absolute;
+  top: 10px;
+  left: 1px;
+  width: 5px;
+  height: 5px;
+  border: 1px solid #60758a;
+  border-radius: 50%;
+}
+#failure-lab #fault-stages li[data-reached="true"] { color: #e2f6ff; }
+#failure-lab #fault-stages li[data-reached="true"]::before {
+  background: #7fe7ea;
+  border-color: #7fe7ea;
+  box-shadow: 0 0 10px #7fe7ea55;
+}
+#failure-lab #fault-stages time, #failure-lab #fault-events time { color: #91aabe; font: .69rem var(--mono); }
+#failure-lab #fault-line-detail,
+#failure-lab #fault-freshness,
+#failure-lab #fault-wave-summary { min-height: 2.2em; margin: 7px 0 0; color: #b2c6d8; font-size: .75rem; }
+#failure-lab #fault-line-detail[data-dropped="true"],
+#failure-lab #fault-freshness[data-stale="true"] { color: #f4c488; }
+#failure-lab .fault-comparison dl { margin: 0; }
+#failure-lab .fault-comparison dl > div {
+  display: grid;
+  grid-template-columns: minmax(84px, 1fr) repeat(2, minmax(0, .85fr));
+  align-items: baseline;
+  gap: 5px;
+  min-height: 24px;
+  padding: 4px 0;
+  border-top: 1px solid #213145;
+}
+#failure-lab .fault-comparison dt { color: #aec1d3; font-size: .75rem; }
+#failure-lab .fault-comparison dd { margin: 0; color: #f2f8fc; font: 600 .71rem/1.4 var(--mono); overflow-wrap: anywhere; }
+#failure-lab .fault-comparison dd[data-mismatch="true"],
+#failure-lab .fault-comparison dd[data-stale="true"] { color: #ffd6a2; }
+#failure-lab .fault-comparison .btn { margin-top: 9px; min-height: 44px; font-size: .73rem; }
+#failure-lab .fault-wave, #failure-lab .fault-trace { margin-top: 12px; }
+#failure-lab .fault-wave svg { width: 100%; max-height: 155px; }
+#failure-lab .fault-wave-guides { fill: none; stroke: #31445c; stroke-dasharray: 2 5; }
+#failure-lab .fault-wave-labels { fill: #b3c3d7; font: 13px var(--mono); }
+#failure-lab .fault-wave-raw,
+#failure-lab .fault-wave-accepted { fill: none; stroke-width: 2.5; vector-effect: non-scaling-stroke; }
+#failure-lab .fault-wave-raw { stroke: #eac08c; }
+#failure-lab .fault-wave-accepted { stroke: #75e7e5; }
+#failure-lab #fault-events { max-height: 205px; overflow: auto; }
+#failure-lab #fault-events li { display: grid; grid-template-columns: 93px minmax(0, 1fr); gap: 8px; padding: 6px 0; border-top: 1px solid #213145; align-items: baseline; }
+#failure-lab #fault-events li.fault-empty { display: block; color: #aebfd3; padding: 7px 0; font-size: .78rem; }
+#failure-lab #fault-events strong { color: #b3eaf2; font-size: .75rem; }
+#failure-lab #fault-events [data-kind="fault"] strong { color: #f6cb93; }
+#failure-lab #fault-events p { margin: 0; color: #b9c9d8; font-size: .74rem; overflow-wrap: anywhere; }
+#failure-lab .fault-note { margin-top: 12px; color: #a9b9ca; font-size: .79rem; }
+
+@media (max-width: 960px) {
+  #failure-lab .fault-workbench { grid-template-columns: minmax(185px, .32fr) minmax(0, 1fr); }
+  #failure-lab .fault-instruments { grid-template-columns: minmax(0, 1fr); }
+}
+@media (max-width: 740px) {
+  #failure-lab .fault-workbench { grid-template-columns: minmax(0, 1fr); }
+  #failure-lab .fault-cases { padding: 13px 10px 11px; border-right: 0; border-bottom: 1px solid var(--fault-grid); }
+  #failure-lab #fault-case-list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 3px; }
+  #failure-lab .fault-case { min-height: 45px; }
+  #failure-lab .fault-cases-note { margin-top: 8px; }
+}
+@media (max-width: 460px) {
+  #failure-lab .fault-case { grid-template-columns: 25px minmax(0, 1fr); gap: 5px; padding-inline: 5px; }
+  #failure-lab .fault-case strong { font-size: .76rem; }
+  #failure-lab #fault-events li { grid-template-columns: 80px minmax(0, 1fr); gap: 5px; }
+  #failure-lab #fault-events time { font-size: .63rem; }
+}

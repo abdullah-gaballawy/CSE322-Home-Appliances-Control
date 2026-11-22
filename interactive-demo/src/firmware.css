@@ -262,8 +262,10 @@
   #firmware-xray .xray-return small { font-size: .57rem; }
   #firmware-xray .xray-caption { line-height: 1.3; }
   #firmware-xray .xray-cpu code { font-size: .6rem; }
-  #firmware-xray .xray-controls .btn { padding-inline: .56rem; }
-  #firmware-xray .xray-speed { margin-inline-start: 0; }
+  #firmware-xray .xray-controls { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  #firmware-xray .xray-controls .btn { padding-inline: .3rem; font-size: .76rem; }
+  #firmware-xray .xray-speed { gap: .28rem; margin-inline-start: 0; font-size: .74rem; }
+  #firmware-xray .xray-speed select { padding-inline: .4rem; }
 }
 @media (prefers-reduced-motion: reduce) {
   #firmware-xray .xray-node { transition: none; }

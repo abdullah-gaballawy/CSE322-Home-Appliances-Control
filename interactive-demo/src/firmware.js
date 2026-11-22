@@ -55,10 +55,10 @@
   const views = {
     gpio: {
       title: 'GPIO DATA, DIR & DEN',
-      copy: 'DATA reflects the logical port state. DIR selects input or output. DEN enables the digital path. The values below represent roles and logical states.',
+      copy: 'DATA reflects the logical port state. DIR selects input or output. DEN enables the digital path. During bounce, PA4 reflects the simulated raw contact.',
       source: 'executeCommand() · toggleDoor()',
       rows: state => [
-        ['DATA', state.initialized ? `PA2 ${switchState(state.lampRelay)} · PA3 ${switchState(state.plugRelay)} · PA4 ${doorState(state.doorOpen)}` : 'Controller off'],
+        ['DATA', state.initialized ? `PA2 ${switchState(state.lampRelay)} · PA3 ${switchState(state.plugRelay)} · PA4 ${doorState(state.fault?.contact?.rawOpen ?? state.doorOpen)}` : 'Controller off'],
         ['DIR', 'PA2 output · PA3 output · PA4 input'],
         ['DEN', 'PA2, PA3 and PA4 digital roles'],
         ['Polarity', 'Relay drive and switch voltage depend on wiring'],
@@ -122,9 +122,9 @@
       rows: state => [
         ['Latest ACK', state.app.lastAck || '—'],
         ['Lamp relay', switchState(state.app.lampRelay)],
-        ['Last reported', temperature(state.app.temperature)],
+        ['Last reported', temperature(state.app.temperature) + (state.app.temperatureStale ? ' · stale' : '')],
         ['Door receipt', state.history.length ? sim.formatClock(state.history.at(-1).time) : 'No door events'],
-        ['Status', state.app.fresh ? 'Current' : 'Stale or awaiting sync'],
+        ['Board snapshot', state.app.fresh ? 'Current' : 'Stale or awaiting sync'],
       ],
     },
     transport: {
@@ -135,7 +135,7 @@
         ['Link', state.connected ? 'Connected' : 'Disconnected'],
         ['App → MCU', 'HC-05 TXD → PB0 / U1Rx'],
         ['MCU → App', 'PB1 / U1Tx → HC-05 RXD'],
-        ['App status', state.app.fresh ? 'Current' : 'Stale or awaiting sync'],
+        ['Board snapshot', state.app.fresh ? 'Current' : 'Stale or awaiting sync'],
       ],
     },
     device: {

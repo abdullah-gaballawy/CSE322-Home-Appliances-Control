@@ -1,0 +1,89 @@
+<section class="fault-exhibit" id="failure-lab" aria-labelledby="failure-title">
+  <header class="section-head">
+    <div><p class="eyebrow">Engineering diagnostics</p><h2 id="failure-title">Stress the signal.</h2></div>
+    <p class="muted">Watch a simulated fault at the point where it changes a command, acknowledgment or sensor reading. Each experiment runs on the shared MYTHIC clock.</p>
+  </header>
+  <div class="fault-workbench" aria-label="Failure Lab">
+    <aside class="fault-cases" aria-label="Choose an experiment">
+      <p class="fault-mono">Fault experiments</p>
+      <div id="fault-case-list"></div>
+      <p class="fault-cases-note">Each replay begins from a clean simulated controller.</p>
+    </aside>
+    <div class="fault-station">
+      <div class="fault-topline"><span id="fault-phase" class="fault-mono">Link session</span><span class="fault-sim"><i aria-hidden="true"></i> SIMULATED</span></div>
+      <div class="fault-description"><h3 id="fault-experiment-title">Bluetooth disconnection</h3><p id="fault-experiment-description"></p></div>
+      <div class="fault-settings">
+        <label data-fault-setting="command">Replay command
+          <select id="fault-command"><option value="LAMP:1">LAMP:1</option><option value="PLUG:1">PLUG:1</option><option value="LIMIT:31">LIMIT:31</option></select>
+        </label>
+        <label data-fault-setting="delayMs" hidden>Extra packet delay
+          <select id="fault-delay"><option value="1200">1200 ms</option><option value="2200" selected>2200 ms</option><option value="3600">3600 ms</option><option value="5000">5000 ms</option></select>
+        </label>
+        <label data-fault-setting="debounceMs" hidden>Stable-time window
+          <select id="fault-debounce"><option value="0">Off · 0 ms</option><option value="25">25 ms</option><option value="45" selected>45 ms</option><option value="90">90 ms</option></select>
+        </label>
+        <label>Playback speed
+          <select id="fault-speed"><option value="0.5">0.5×</option><option value="1" selected>1×</option><option value="2">2×</option></select>
+        </label>
+      </div>
+      <div class="fault-actions" aria-label="Experiment controls">
+        <button class="btn btn-primary" type="button" data-fault-action="run">Run experiment</button>
+        <button class="btn" type="button" data-fault-action="inject">Disconnect now</button>
+        <button class="btn" type="button" data-fault-action="pause" disabled>Pause</button>
+        <button class="btn" type="button" data-fault-action="next">Step checkpoint</button>
+        <button class="btn" type="button" data-fault-action="reset" disabled>Reset</button>
+      </div>
+      <p class="fault-hint" id="fault-action-hint">Run the scripted experiment or inject into the current simulation.</p>
+      <div class="fault-checkpoint">
+        <div class="fault-checkpoint-meta"><span class="fault-mono">Checkpoint</span><span class="fault-clock" id="fault-clock">09:41:00.000</span></div>
+        <strong id="fault-step-title">Awaiting intervention</strong>
+        <p id="fault-step-description">Choose a fault, then run its deterministic experiment.</p>
+      </div>
+      <div class="fault-instruments">
+        <div class="fault-ledger">
+          <div class="fault-instrument-head"><h4>Transmission stages</h4><code id="fault-line">No app line yet</code></div>
+          <ol aria-label="Command transmission stages" id="fault-stages">
+            <li data-fault-stage="queued"><span>Created</span><time>—</time></li>
+            <li data-fault-stage="sending"><span>Transmitted</span><time>—</time></li>
+            <li data-fault-stage="received"><span>Delivered to UART1</span><time>—</time></li>
+            <li data-fault-stage="executed"><span>Executed on board</span><time>—</time></li>
+            <li data-fault-stage="receipt"><span>ACK or reply received</span><time>—</time></li>
+            <li data-fault-stage="confirmed"><span>Confirmed on phone</span><time>—</time></li>
+          </ol>
+          <p id="fault-line-detail">The relay confirmation changes only after the phone receives an acknowledgment or status reply.</p>
+        </div>
+        <div class="fault-comparison">
+          <div class="fault-instrument-head"><h4>Board and phone</h4><span class="fault-mono" id="fault-link">Connected</span></div>
+          <dl>
+            <div class="fault-mono" aria-hidden="true"><span>Signal</span><span>Board</span><span>Phone</span></div>
+            <div><dt>Lamp relay</dt><dd data-fault-read="board-lamp">OFF</dd><dd data-fault-read="app-lamp">OFF</dd></div>
+            <div><dt>Plug power</dt><dd data-fault-read="board-plug">OFF</dd><dd data-fault-read="app-plug">OFF</dd></div>
+            <div><dt>Door input</dt><dd data-fault-read="board-door">CLOSED</dd><dd data-fault-read="app-door">CLOSED</dd></div>
+            <div><dt>Temperature</dt><dd data-fault-read="board-temp">26.0 °C</dd><dd data-fault-read="app-temp">26.0 °C</dd></div>
+            <div><dt>Limit</dt><dd data-fault-read="board-limit">30 °C</dd><dd data-fault-read="app-limit">30 °C</dd></div>
+            <div><dt>Alarm</dt><dd data-fault-read="board-alarm">Clear</dd><dd data-fault-read="app-alarm">Clear</dd></div>
+          </dl>
+          <p id="fault-freshness" data-stale="false" role="status">The phone has a board snapshot.</p>
+          <button class="btn" type="button" data-fault-action="resync">Reconnect / request status</button>
+        </div>
+      </div>
+      <div class="fault-wave" id="fault-wave" hidden>
+        <div class="fault-instrument-head"><h4>PA4 contact and accepted level</h4><span class="fault-mono">Conceptual timing</span></div>
+        <svg viewBox="0 0 640 154" role="img" aria-labelledby="fault-wave-title fault-wave-description">
+          <title id="fault-wave-title">Simulated PA4 contact edges and accepted door input</title>
+          <desc id="fault-wave-description">A bounce experiment compares five raw contact edges with the transitions accepted by firmware.</desc>
+          <g class="fault-wave-guides"><path d="M102 34H624M102 61H624M102 96H624M102 123H624"/><path d="M102 19V137M232 19V137M363 19V137M494 19V137M624 19V137"/></g>
+          <g class="fault-wave-labels"><text x="0" y="55">RAW</text><text x="0" y="116">ACCEPTED</text><text x="102" y="151">0 ms</text><text x="624" y="151" text-anchor="end" id="fault-wave-end">200 ms</text></g>
+          <path id="fault-wave-raw" class="fault-wave-raw" d="M102 61H624"/>
+          <path id="fault-wave-accepted" class="fault-wave-accepted" d="M102 123H624"/>
+        </svg>
+        <p id="fault-wave-summary">Run the bounce experiment to compare the contact with a stable-time filter.</p>
+      </div>
+      <div class="fault-trace">
+        <div class="fault-instrument-head"><h4>Diagnostic timeline</h4><span class="fault-mono">Virtual phone clock</span></div>
+        <ol id="fault-events"><li class="fault-empty">Experiment events will appear here.</li></ol>
+      </div>
+    </div>
+  </div>
+  <p class="fault-note">Fault policy and debounce timing are educational model choices. The required ASCII lines and conceptual <code>STATUS?</code> fields stay unchanged.</p>
+</section>

@@ -211,6 +211,9 @@ code,.mono{font-family:var(--mono)}
 .phone-thermo>span{grid-column:1 / -1;color:#a7c8d3;font:.63rem var(--mono);letter-spacing:.06em}
 .phone-thermo strong{font-size:1.8rem;letter-spacing:-.06em;line-height:1;color:#dbf6f7}
 .phone-thermo small{font-size:.72rem;color:var(--green);text-align:right}
+.phoenix-sample-stale,.phone-thermo .phoenix-sample-stale{color:var(--amber);font:.7rem/1.4 var(--mono);text-align:left}
+.phone-thermo .phoenix-sample-stale{grid-column:1 / -1;padding-top:3px}
+.chart-head .chart-sample{display:grid;justify-items:end;text-align:right}
 .phone-states{display:grid;gap:2px;margin:.6rem 0;font-size:.79rem}
 .phone-states div{display:flex;justify-content:space-between;gap:5px;align-items:baseline}
 .phone-states dt{color:var(--muted)}
@@ -1806,13 +1809,245 @@ body.mythic-tour-active::after{position:fixed;inset:0;content:"";pointer-events:
   #firmware-xray .xray-return small { font-size: .57rem; }
   #firmware-xray .xray-caption { line-height: 1.3; }
   #firmware-xray .xray-cpu code { font-size: .6rem; }
-  #firmware-xray .xray-controls .btn { padding-inline: .56rem; }
-  #firmware-xray .xray-speed { margin-inline-start: 0; }
+  #firmware-xray .xray-controls { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  #firmware-xray .xray-controls .btn { padding-inline: .3rem; font-size: .76rem; }
+  #firmware-xray .xray-speed { gap: .28rem; margin-inline-start: 0; font-size: .74rem; }
+  #firmware-xray .xray-speed select { padding-inline: .4rem; }
 }
 @media (prefers-reduced-motion: reduce) {
   #firmware-xray .xray-node { transition: none; }
   #firmware-xray .xray-spine i { animation: none !important; }
   #firmware-xray .xray-node[data-active=true]::after { display: none; }
+}
+
+#failure-lab {
+  margin-top: clamp(38px, 7vw, 92px);
+  padding-top: clamp(24px, 5vw, 56px);
+  border-top: 1px solid #28384b;
+  scroll-margin-top: 85px;
+  --fault-grid: #25384a;
+  --fault-metal: #121f30;
+  --fault-casing: #0a1320;
+}
+#failure-lab .fault-workbench {
+  overflow: hidden;
+  display: grid;
+  grid-template-columns: minmax(210px, .36fr) minmax(0, 1fr);
+  min-width: 0;
+  border: 1px solid #344b62;
+  border-radius: 18px;
+  background: radial-gradient(ellipse at 85% 5%, #1b2c46 0%, transparent 49%), #101a29;
+  box-shadow: 0 22px 70px #03091466;
+}
+#failure-lab .fault-cases {
+  min-width: 0;
+  padding: 22px 14px 20px;
+  background: linear-gradient(160deg, #101d2a, #0b1422);
+  border-right: 1px solid var(--fault-grid);
+}
+#failure-lab .fault-cases > .fault-mono { padding: 0 10px 11px; }
+#failure-lab .fault-mono,
+#failure-lab .fault-clock {
+  color: #a5bdce;
+  font: 650 .69rem/1.35 var(--mono);
+  letter-spacing: .07em;
+  text-transform: uppercase;
+}
+#failure-lab .fault-case {
+  appearance: none;
+  width: 100%;
+  display: grid;
+  grid-template-columns: 31px minmax(0, 1fr);
+  align-items: center;
+  gap: 9px;
+  min-height: 51px;
+  margin: 2px 0;
+  padding: 7px 8px;
+  border: 1px solid transparent;
+  border-radius: 8px;
+  background: transparent;
+  text-align: left;
+  color: var(--text);
+  cursor: pointer;
+}
+#failure-lab .fault-case:hover { background: #172638; }
+#failure-lab .fault-case[aria-pressed="true"] {
+  background: linear-gradient(105deg, #243848, #192738);
+  border-color: #4f687c;
+  box-shadow: inset 2px 0 var(--amber);
+}
+#failure-lab .fault-case code {
+  align-self: center;
+  padding: 4px 2px;
+  border: 1px solid #405ba0;
+  border-radius: 4px;
+  text-align: center;
+  color: #c5b3ff;
+  font: 650 .71rem/1.1 var(--mono);
+}
+#failure-lab .fault-case[aria-pressed="true"] code { border-color: #9a7550; color: #ffe0af; }
+#failure-lab .fault-case strong { font-size: .84rem; line-height: 1.24; }
+#failure-lab .fault-cases-note { margin: 16px 10px 0; color: #a4b2c8; font-size: .76rem; }
+#failure-lab .fault-station { min-width: 0; padding: clamp(16px, 3vw, 31px); }
+#failure-lab .fault-topline { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+#failure-lab .fault-sim {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  flex: none;
+  padding: 4px 7px;
+  border: 1px solid #407e6e;
+  border-radius: 4px;
+  color: #b2f0d6;
+  font: 650 .64rem/1.22 var(--mono);
+  letter-spacing: .07em;
+}
+#failure-lab .fault-sim i { width: 6px; height: 6px; border-radius: 50%; background: #7ee8b9; }
+#failure-lab .fault-description h3 { margin: 10px 0 6px; color: #eef7ff; font-size: clamp(1.6rem, 2.7vw, 2.42rem); line-height: 1.1; }
+#failure-lab .fault-description p { margin: 0; max-width: 65ch; color: #bdcad9; line-height: 1.55; }
+#failure-lab .fault-settings,
+#failure-lab .fault-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  min-width: 0;
+}
+#failure-lab .fault-settings { margin: 19px 0 10px; }
+#failure-lab .fault-settings label {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  max-width: 100%;
+  color: #b8ccdd;
+  font-size: .77rem;
+}
+#failure-lab .fault-settings select {
+  min-height: 44px;
+  max-width: 100%;
+  padding: 0 7px;
+  color: #e9f6ff;
+  border: 1px solid #456174;
+  border-radius: 6px;
+  background: #101a28;
+  font: 650 .74rem var(--mono);
+}
+#failure-lab .fault-actions .btn { min-height: 44px; padding: 8px 11px; }
+#failure-lab button:focus-visible, #failure-lab select:focus-visible {
+  outline: 2px solid var(--cyan);
+  outline-offset: 2px;
+}
+#failure-lab .fault-hint { margin: 8px 0 17px; font-size: .76rem; color: #a9bbcd; }
+#failure-lab .fault-checkpoint {
+  padding: 11px 14px 12px;
+  border: 1px solid var(--fault-grid);
+  border-radius: 8px;
+  background: linear-gradient(105deg, #132838, #152235);
+}
+#failure-lab .fault-checkpoint-meta { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 6px; }
+#failure-lab .fault-clock { color: #9cebf0; font-size: .72rem; white-space: nowrap; }
+#failure-lab .fault-checkpoint strong { display: block; font-size: .91rem; }
+#failure-lab .fault-checkpoint p { margin: 4px 0 0; color: #c2d0db; font-size: .81rem; overflow-wrap: anywhere; }
+#failure-lab .fault-instruments {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, .96fr);
+  gap: 12px;
+  margin-top: 13px;
+}
+#failure-lab .fault-ledger,
+#failure-lab .fault-comparison,
+#failure-lab .fault-wave,
+#failure-lab .fault-trace {
+  min-width: 0;
+  border: 1px solid var(--fault-grid);
+  border-radius: 8px;
+  padding: 12px 13px;
+  background: var(--fault-casing);
+}
+#failure-lab .fault-instrument-head { display: flex; align-items: baseline; flex-wrap: wrap; gap: 4px 9px; justify-content: space-between; margin: 0 0 9px; }
+#failure-lab .fault-instrument-head h4 { margin: 0; color: #e5f2fc; font-size: .85rem; }
+#failure-lab .fault-instrument-head code { color: #9ee7ea; font-size: .72rem; overflow-wrap: anywhere; }
+#failure-lab #fault-stages, #failure-lab #fault-events { list-style: none; margin: 0; padding: 0; }
+#failure-lab #fault-stages li {
+  position: relative;
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 6px;
+  min-height: 24px;
+  padding: 4px 0 4px 15px;
+  border-top: 1px solid #213145;
+  color: #adbed0;
+  font-size: .74rem;
+}
+#failure-lab #fault-stages li::before {
+  content: "";
+  position: absolute;
+  top: 10px;
+  left: 1px;
+  width: 5px;
+  height: 5px;
+  border: 1px solid #60758a;
+  border-radius: 50%;
+}
+#failure-lab #fault-stages li[data-reached="true"] { color: #e2f6ff; }
+#failure-lab #fault-stages li[data-reached="true"]::before {
+  background: #7fe7ea;
+  border-color: #7fe7ea;
+  box-shadow: 0 0 10px #7fe7ea55;
+}
+#failure-lab #fault-stages time, #failure-lab #fault-events time { color: #91aabe; font: .69rem var(--mono); }
+#failure-lab #fault-line-detail,
+#failure-lab #fault-freshness,
+#failure-lab #fault-wave-summary { min-height: 2.2em; margin: 7px 0 0; color: #b2c6d8; font-size: .75rem; }
+#failure-lab #fault-line-detail[data-dropped="true"],
+#failure-lab #fault-freshness[data-stale="true"] { color: #f4c488; }
+#failure-lab .fault-comparison dl { margin: 0; }
+#failure-lab .fault-comparison dl > div {
+  display: grid;
+  grid-template-columns: minmax(84px, 1fr) repeat(2, minmax(0, .85fr));
+  align-items: baseline;
+  gap: 5px;
+  min-height: 24px;
+  padding: 4px 0;
+  border-top: 1px solid #213145;
+}
+#failure-lab .fault-comparison dt { color: #aec1d3; font-size: .75rem; }
+#failure-lab .fault-comparison dd { margin: 0; color: #f2f8fc; font: 600 .71rem/1.4 var(--mono); overflow-wrap: anywhere; }
+#failure-lab .fault-comparison dd[data-mismatch="true"],
+#failure-lab .fault-comparison dd[data-stale="true"] { color: #ffd6a2; }
+#failure-lab .fault-comparison .btn { margin-top: 9px; min-height: 44px; font-size: .73rem; }
+#failure-lab .fault-wave, #failure-lab .fault-trace { margin-top: 12px; }
+#failure-lab .fault-wave svg { width: 100%; max-height: 155px; }
+#failure-lab .fault-wave-guides { fill: none; stroke: #31445c; stroke-dasharray: 2 5; }
+#failure-lab .fault-wave-labels { fill: #b3c3d7; font: 13px var(--mono); }
+#failure-lab .fault-wave-raw,
+#failure-lab .fault-wave-accepted { fill: none; stroke-width: 2.5; vector-effect: non-scaling-stroke; }
+#failure-lab .fault-wave-raw { stroke: #eac08c; }
+#failure-lab .fault-wave-accepted { stroke: #75e7e5; }
+#failure-lab #fault-events { max-height: 205px; overflow: auto; }
+#failure-lab #fault-events li { display: grid; grid-template-columns: 93px minmax(0, 1fr); gap: 8px; padding: 6px 0; border-top: 1px solid #213145; align-items: baseline; }
+#failure-lab #fault-events li.fault-empty { display: block; color: #aebfd3; padding: 7px 0; font-size: .78rem; }
+#failure-lab #fault-events strong { color: #b3eaf2; font-size: .75rem; }
+#failure-lab #fault-events [data-kind="fault"] strong { color: #f6cb93; }
+#failure-lab #fault-events p { margin: 0; color: #b9c9d8; font-size: .74rem; overflow-wrap: anywhere; }
+#failure-lab .fault-note { margin-top: 12px; color: #a9b9ca; font-size: .79rem; }
+
+@media (max-width: 960px) {
+  #failure-lab .fault-workbench { grid-template-columns: minmax(185px, .32fr) minmax(0, 1fr); }
+  #failure-lab .fault-instruments { grid-template-columns: minmax(0, 1fr); }
+}
+@media (max-width: 740px) {
+  #failure-lab .fault-workbench { grid-template-columns: minmax(0, 1fr); }
+  #failure-lab .fault-cases { padding: 13px 10px 11px; border-right: 0; border-bottom: 1px solid var(--fault-grid); }
+  #failure-lab #fault-case-list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 3px; }
+  #failure-lab .fault-case { min-height: 45px; }
+  #failure-lab .fault-cases-note { margin-top: 8px; }
+}
+@media (max-width: 460px) {
+  #failure-lab .fault-case { grid-template-columns: 25px minmax(0, 1fr); gap: 5px; padding-inline: 5px; }
+  #failure-lab .fault-case strong { font-size: .76rem; }
+  #failure-lab #fault-events li { grid-template-columns: 80px minmax(0, 1fr); gap: 5px; }
+  #failure-lab #fault-events time { font-size: .63rem; }
 }
 </style>
 <!-- Phoenix styles end -->
@@ -2359,7 +2594,97 @@ body.mythic-tour-active::after{position:fixed;inset:0;content:"";pointer-events:
     <div><p class="eyebrow">SELECTED MESSAGE</p><h3 id="message-title">Packet inspector</h3><p class="muted" id="message-detail">Select a console entry to see the sender, receiver and the reason for the message.</p><p class="mono" id="message-path"></p><a id="message-map" class="remote-link" href="#architecture" hidden>Show route on architecture <svg class="icon"><use href="#i-arrow"/></svg></a></div>
     <div><p class="eyebrow">STATUS? · CONCEPTUAL REPLY</p><p class="muted">The assignment defines these fields and leaves their wire encoding open. Lamp reports the board-controlled relay in this exhibit.</p><div id="status-result" class="status-result"><span>Send <code>STATUS?</code> to populate the fields.</span></div></div>
   </div>
-<!-- Phoenix faults start --><!-- Phoenix faults end -->
+<!-- Phoenix faults start -->
+<section class="fault-exhibit" id="failure-lab" aria-labelledby="failure-title">
+  <header class="section-head">
+    <div><p class="eyebrow">Engineering diagnostics</p><h2 id="failure-title">Stress the signal.</h2></div>
+    <p class="muted">Watch a simulated fault at the point where it changes a command, acknowledgment or sensor reading. Each experiment runs on the shared MYTHIC clock.</p>
+  </header>
+  <div class="fault-workbench" aria-label="Failure Lab">
+    <aside class="fault-cases" aria-label="Choose an experiment">
+      <p class="fault-mono">Fault experiments</p>
+      <div id="fault-case-list"></div>
+      <p class="fault-cases-note">Each replay begins from a clean simulated controller.</p>
+    </aside>
+    <div class="fault-station">
+      <div class="fault-topline"><span id="fault-phase" class="fault-mono">Link session</span><span class="fault-sim"><i aria-hidden="true"></i> SIMULATED</span></div>
+      <div class="fault-description"><h3 id="fault-experiment-title">Bluetooth disconnection</h3><p id="fault-experiment-description"></p></div>
+      <div class="fault-settings">
+        <label data-fault-setting="command">Replay command
+          <select id="fault-command"><option value="LAMP:1">LAMP:1</option><option value="PLUG:1">PLUG:1</option><option value="LIMIT:31">LIMIT:31</option></select>
+        </label>
+        <label data-fault-setting="delayMs" hidden>Extra packet delay
+          <select id="fault-delay"><option value="1200">1200 ms</option><option value="2200" selected>2200 ms</option><option value="3600">3600 ms</option><option value="5000">5000 ms</option></select>
+        </label>
+        <label data-fault-setting="debounceMs" hidden>Stable-time window
+          <select id="fault-debounce"><option value="0">Off · 0 ms</option><option value="25">25 ms</option><option value="45" selected>45 ms</option><option value="90">90 ms</option></select>
+        </label>
+        <label>Playback speed
+          <select id="fault-speed"><option value="0.5">0.5×</option><option value="1" selected>1×</option><option value="2">2×</option></select>
+        </label>
+      </div>
+      <div class="fault-actions" aria-label="Experiment controls">
+        <button class="btn btn-primary" type="button" data-fault-action="run">Run experiment</button>
+        <button class="btn" type="button" data-fault-action="inject">Disconnect now</button>
+        <button class="btn" type="button" data-fault-action="pause" disabled>Pause</button>
+        <button class="btn" type="button" data-fault-action="next">Step checkpoint</button>
+        <button class="btn" type="button" data-fault-action="reset" disabled>Reset</button>
+      </div>
+      <p class="fault-hint" id="fault-action-hint">Run the scripted experiment or inject into the current simulation.</p>
+      <div class="fault-checkpoint">
+        <div class="fault-checkpoint-meta"><span class="fault-mono">Checkpoint</span><span class="fault-clock" id="fault-clock">09:41:00.000</span></div>
+        <strong id="fault-step-title">Awaiting intervention</strong>
+        <p id="fault-step-description">Choose a fault, then run its deterministic experiment.</p>
+      </div>
+      <div class="fault-instruments">
+        <div class="fault-ledger">
+          <div class="fault-instrument-head"><h4>Transmission stages</h4><code id="fault-line">No app line yet</code></div>
+          <ol aria-label="Command transmission stages" id="fault-stages">
+            <li data-fault-stage="queued"><span>Created</span><time>—</time></li>
+            <li data-fault-stage="sending"><span>Transmitted</span><time>—</time></li>
+            <li data-fault-stage="received"><span>Delivered to UART1</span><time>—</time></li>
+            <li data-fault-stage="executed"><span>Executed on board</span><time>—</time></li>
+            <li data-fault-stage="receipt"><span>ACK or reply received</span><time>—</time></li>
+            <li data-fault-stage="confirmed"><span>Confirmed on phone</span><time>—</time></li>
+          </ol>
+          <p id="fault-line-detail">The relay confirmation changes only after the phone receives an acknowledgment or status reply.</p>
+        </div>
+        <div class="fault-comparison">
+          <div class="fault-instrument-head"><h4>Board and phone</h4><span class="fault-mono" id="fault-link">Connected</span></div>
+          <dl>
+            <div class="fault-mono" aria-hidden="true"><span>Signal</span><span>Board</span><span>Phone</span></div>
+            <div><dt>Lamp relay</dt><dd data-fault-read="board-lamp">OFF</dd><dd data-fault-read="app-lamp">OFF</dd></div>
+            <div><dt>Plug power</dt><dd data-fault-read="board-plug">OFF</dd><dd data-fault-read="app-plug">OFF</dd></div>
+            <div><dt>Door input</dt><dd data-fault-read="board-door">CLOSED</dd><dd data-fault-read="app-door">CLOSED</dd></div>
+            <div><dt>Temperature</dt><dd data-fault-read="board-temp">26.0 °C</dd><dd data-fault-read="app-temp">26.0 °C</dd></div>
+            <div><dt>Limit</dt><dd data-fault-read="board-limit">30 °C</dd><dd data-fault-read="app-limit">30 °C</dd></div>
+            <div><dt>Alarm</dt><dd data-fault-read="board-alarm">Clear</dd><dd data-fault-read="app-alarm">Clear</dd></div>
+          </dl>
+          <p id="fault-freshness" data-stale="false" role="status">The phone has a board snapshot.</p>
+          <button class="btn" type="button" data-fault-action="resync">Reconnect / request status</button>
+        </div>
+      </div>
+      <div class="fault-wave" id="fault-wave" hidden>
+        <div class="fault-instrument-head"><h4>PA4 contact and accepted level</h4><span class="fault-mono">Conceptual timing</span></div>
+        <svg viewBox="0 0 640 154" role="img" aria-labelledby="fault-wave-title fault-wave-description">
+          <title id="fault-wave-title">Simulated PA4 contact edges and accepted door input</title>
+          <desc id="fault-wave-description">A bounce experiment compares five raw contact edges with the transitions accepted by firmware.</desc>
+          <g class="fault-wave-guides"><path d="M102 34H624M102 61H624M102 96H624M102 123H624"/><path d="M102 19V137M232 19V137M363 19V137M494 19V137M624 19V137"/></g>
+          <g class="fault-wave-labels"><text x="0" y="55">RAW</text><text x="0" y="116">ACCEPTED</text><text x="102" y="151">0 ms</text><text x="624" y="151" text-anchor="end" id="fault-wave-end">200 ms</text></g>
+          <path id="fault-wave-raw" class="fault-wave-raw" d="M102 61H624"/>
+          <path id="fault-wave-accepted" class="fault-wave-accepted" d="M102 123H624"/>
+        </svg>
+        <p id="fault-wave-summary">Run the bounce experiment to compare the contact with a stable-time filter.</p>
+      </div>
+      <div class="fault-trace">
+        <div class="fault-instrument-head"><h4>Diagnostic timeline</h4><span class="fault-mono">Virtual phone clock</span></div>
+        <ol id="fault-events"><li class="fault-empty">Experiment events will appear here.</li></ol>
+      </div>
+    </div>
+  </div>
+  <p class="fault-note">Fault policy and debounce timing are educational model choices. The required ASCII lines and conceptual <code>STATUS?</code> fields stay unchanged.</p>
+</section>
+<!-- Phoenix faults end -->
 </section>
 
 
@@ -2376,7 +2701,7 @@ body.mythic-tour-active::after{position:fixed;inset:0;content:"";pointer-events:
         <header class="phone-head"><h3>Smart Home<br>Overview</h3><div class="remote-icon"><svg class="icon"><use href="#i-bt"/></svg></div></header>
         <div class="phone-tabs" role="tablist" aria-label="Phone screens"><button type="button" role="tab" id="app-tab-overview" aria-selected="true" aria-controls="phone-overview" data-tab="overview">Overview</button><button type="button" role="tab" id="app-tab-history" aria-selected="false" aria-controls="phone-history" data-tab="history" tabindex="-1">Door history</button></div>
         <div id="phone-overview" role="tabpanel" aria-labelledby="app-tab-overview" tabindex="0">
-          <div class="phone-thermo"><span>ROOM TEMPERATURE</span><strong data-value="app-temp">26.0 °C</strong><small data-value="app-alarm" data-tone="app-alarm">Alarm clear</small></div>
+          <div class="phone-thermo"><span>ROOM TEMPERATURE</span><strong data-value="app-temp">26.0 °C</strong><small data-value="app-alarm" data-tone="app-alarm">Alarm clear</small><small class="phoenix-sample-stale" data-temperature-stale hidden>Stale sample · last received</small></div>
           <button class="remote-switch" type="button" data-control="lamp"><span><svg class="icon"><use href="#i-bulb"/></svg> Lamp relay</span><span><b data-value="app-lamp">Off</b><i class="switch"></i></span></button>
           <button class="remote-switch" type="button" data-control="plug"><span><svg class="icon"><use href="#i-plug"/></svg> Plug relay</span><span><b data-value="app-plug">Off</b><i class="switch"></i></span></button>
           <dl class="phone-states"><div><dt>Lamp · twin view</dt><dd data-value="actual-lamp">Dark</dd></div><div><dt>Door · last received</dt><dd data-value="app-door">Closed</dd></div></dl>
@@ -2389,7 +2714,7 @@ body.mythic-tour-active::after{position:fixed;inset:0;content:"";pointer-events:
     </div>
     <div class="app-side">
       <div class="chart-card panel">
-        <div class="chart-head"><div><p class="eyebrow simulation-label">SIMULATED TELEMETRY · 1 Hz</p><h3>Room temperature</h3></div><strong data-value="app-temp">26.0 °C</strong></div>
+        <div class="chart-head"><div><p class="eyebrow simulation-label">SIMULATED TELEMETRY · 1 Hz</p><h3>Room temperature</h3></div><div class="chart-sample"><strong data-value="app-temp">26.0 °C</strong><small class="phoenix-sample-stale" data-temperature-stale hidden>Stale sample</small></div></div>
         <svg id="temp-chart" viewBox="0 0 640 216" role="img" aria-labelledby="chart-title chart-desc"><title id="chart-title">Temperature over simulated time</title><desc id="chart-desc">The graph displays temperature packets received by the phone.</desc><defs><linearGradient id="chartArea" x2="0" y2="1"><stop stop-color="#59dce8" stop-opacity=".3"/><stop offset="1" stop-color="#59dce8" stop-opacity="0"/></linearGradient></defs><g id="chart-grid"></g><path id="chart-area" fill="url(#chartArea)"/><path id="chart-threshold" fill="none" stroke="#f7bf6f" stroke-dasharray="5 6"/><path id="chart-trace" fill="none" stroke="#66e4ef" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/><g id="chart-end"></g></svg>
         <div class="chart-legend"><span><i></i> Received temperature</span><span><i></i> Confirmed limit</span></div>
         <p id="chart-caption" class="muted">Only received samples are plotted. A gap marks missed telemetry.</p>
@@ -2627,7 +2952,9 @@ body.mythic-tour-active::after{position:fixed;inset:0;content:"";pointer-events:
 </section>
 </main>
 <footer class="footer section"><div><a href="#top" class="brand"><span class="brand-mark"><svg class="icon"><use href="#i-chip"/></svg></span><span>CSE322 <b> / </b> HOME APPLIANCES CONTROL</span></a><p>Assignment source · CSE322–CSE411s Project Description, pp. 1–3 · Fall 2026</p></div><a class="btn" href="#top">Back to top ↑</a></footer>
-<!-- Phoenix engine start --><script>window.Sim = (() => {
+<!-- Phoenix engine start -->
+<script>
+window.Sim = (() => {
   const paths = {
     lamp: ["user", "app", "bt", "uart", "firmware", "pa2", "lampRelay", "lamp"],
     plug: ["user", "app", "bt", "uart", "firmware", "pa3", "plugRelay", "plug"],
@@ -2649,6 +2976,8 @@ body.mythic-tour-active::after{position:fixed;inset:0;content:"";pointer-events:
   let sequence = 0;
   let linkVersion = 0;
   let lastStatusObservation = -Infinity;
+  let temperatureSampledAt = 0;
+  let lastTemperatureObservation = -Infinity;
   let commandQueue = [];
   let activeCommand = null;
   let priorityUntil = 0;
@@ -2665,10 +2994,12 @@ body.mythic-tour-active::after{position:fixed;inset:0;content:"";pointer-events:
       "." + String(total % 1000).padStart(3, "0");
   }
 
-  function resetRuntime(scenario = null) {
-    const initialized = scenario !== "full";
+  function resetRuntime(scenario = null, faultOptions) {
+    const initialized = scenario !== "full" && !scenarioById.get(scenario)?.coldStart;
     const connected = initialized;
     const known = value => connected ? value : null;
+    const experiment = experiments.find(item => item.scenario === scenario);
+    const options = faultOptions ?? (experiment && state?.scenario === scenario ? state.fault.options : defaultFaultOptions);
     state = {
       connected, initialized, lampRelay: false, plugRelay: false,
       lampRequested: false, plugRequested: false, manualClosed: false,
@@ -2678,8 +3009,13 @@ body.mythic-tour-active::after{position:fixed;inset:0;content:"";pointer-events:
       app: {
         lampRelay: known(false), plugRelay: known(false), doorOpen: known(false),
         temperature: known(26), limit: known(30), alarm: known(false),
-        lastAck: null, fresh: connected
+        lastAck: null, fresh: connected, temperatureAt: known(0),
+        get temperatureStale() {
+          return !state.connected || this.temperatureAt === null || state.clock - this.temperatureAt > 1650 ||
+            state.fault.heldTelemetry.some(sample => sample.observedAt > lastTemperatureObservation);
+        }
       },
+      fault: { experiment: experiment?.id ?? null, options, armed: [], heldTelemetry: [], contact: null },
       history: [], samples: connected ? [{ time: 0, value: 26 }] : [],
       outbound: [], inbound: [], trace: [], status: null,
       get actualLamp() { return this.lampRelay || this.manualClosed; },
@@ -2688,6 +3024,8 @@ body.mythic-tour-active::after{position:fixed;inset:0;content:"";pointer-events:
     sequence = 0;
     linkVersion = 0;
     lastStatusObservation = -Infinity;
+    temperatureSampledAt = 0;
+    lastTemperatureObservation = connected ? 0 : -Infinity;
     commandQueue = [];
     activeCommand = null;
     scheduled = [];
@@ -2716,7 +3054,7 @@ body.mythic-tour-active::after{position:fixed;inset:0;content:"";pointer-events:
   function activity(kind, stage, text, path, from = null, to = null, priority = 3) {
     const entry = append(state.trace, {
       id: ++sequence, time: state.clock, kind, stage, text, path, from, to
-    }, 220);
+    }, scenarioById.get(state.scenario)?.traceCapacity ?? 220);
     if (priority >= currentPriority || state.clock >= priorityUntil) {
       state.activity = entry;
       currentPriority = priority;
@@ -2759,12 +3097,17 @@ body.mythic-tour-active::after{position:fixed;inset:0;content:"";pointer-events:
   }
 
   function protocolRecord(direction, text, kind, path, transmissionState, detail) {
-    return append(state[direction], {
+    const record = {
       id: ++sequence, text, time: state.clock, state: transmissionState, detail, kind, path
-    }, 140);
+    };
+    if (direction === "outbound") record.lifecycle = [{ state: transmissionState, time: state.clock }];
+    return append(state[direction], record, 140);
   }
 
   function recordState(record, transmissionState, detail) {
+    if (record.lifecycle && record.state !== transmissionState) {
+      record.lifecycle.push({ state: transmissionState, time: state.clock });
+    }
     record.state = transmissionState;
     record.detail = detail;
     dirty = true;
@@ -2780,6 +3123,8 @@ body.mythic-tour-active::after{position:fixed;inset:0;content:"";pointer-events:
     linkVersion++;
     if (!connected) {
       state.app.fresh = false;
+      state.fault.armed = [];
+      state.fault.heldTelemetry = [];
       for (const record of state.inbound.filter(item => item.state === "sending")) {
         recordState(record, "dropped", "Phone link closed before receipt.");
       }
@@ -2800,7 +3145,7 @@ body.mythic-tour-active::after{position:fixed;inset:0;content:"";pointer-events:
   }
 
   function transmit({ text, kind, detail, path, onReceipt, onComplete,
-    origin = linkVersion, priority = 3, wire = true }) {
+    origin = linkVersion, priority = 3, wire = true, lostAck = false, delayMs = 0, observedAt }) {
     const linked = state.connected && origin === linkVersion;
     const record = protocolRecord("inbound", text, kind, path,
       linked ? "sending" : "dropped", linked ? detail : "Phone link unavailable. The app did not receive this board output.");
@@ -2813,20 +3158,33 @@ body.mythic-tour-active::after{position:fixed;inset:0;content:"";pointer-events:
     const canContinue = () => state.connected && origin === linkVersion && record.state === "sending";
     activity(kind, "boardTx", wire ? "UART1 TX · " + text + " ↵" :
       "Firmware prepares the conceptual status response.", path, "firmware", "uart", priority);
+    if (delayMs) {
+      record.delayMs = delayMs;
+      state.fault.heldTelemetry.push({ id: record.id, observedAt });
+      recordState(record, "sending", "Failure Lab holds this temperature packet for " + delayMs + " ms.");
+      activity("fault", "telemetry-held", record.detail, path, "uart", "bt");
+    }
     schedule(180, () => {
       if (canContinue()) activity(kind, "bluetooth", "HC-05 forwards board data over Bluetooth.",
         path, "uart", "bt", priority);
     });
-    schedule(350, () => {
-      if (canContinue()) activity(kind, "phoneRx", "The phone receives data over the serial link.",
+    schedule(350 + delayMs, () => {
+      if (!lostAck && canContinue()) activity(kind, "phoneRx", "The phone receives data over the serial link.",
         path, "bt", "app", priority);
     });
-    schedule(520, () => {
-      const delivered = canContinue();
+    schedule(520 + delayMs, () => {
+      if (delayMs) state.fault.heldTelemetry = state.fault.heldTelemetry.filter(sample => sample.id !== record.id);
+      const available = canContinue();
+      const delivered = available && !lostAck;
+      if (available && lostAck) {
+        recordState(record, "dropped", "Failure Lab discarded the acknowledgment before phone receipt.");
+        state.app.fresh = false;
+        activity("fault", "ack-lost", record.detail, path, "bt");
+      }
       if (delivered) {
         record.receivedAt = state.clock;
         recordState(record, "received", detail);
-        onReceipt?.();
+        onReceipt?.(record);
       }
       onComplete?.(delivered);
     });
@@ -2885,6 +3243,27 @@ body.mythic-tour-active::after{position:fixed;inset:0;content:"";pointer-events:
     activeCommand = command;
     const { text, path, record } = command;
     const validLink = () => activeCommand === command && state.connected && command.origin === linkVersion;
+    const receive = () => {
+      if (!validLink()) return;
+      command.received = true;
+      recordState(record, "received", "UART1 received the complete line. The firmware parser now inspects it.");
+      if (!command.duplicate && command.parsed && consumeFault("duplicate")) {
+        const repeat = protocolRecord("outbound", text, "command", path, "queued",
+          "Failure Lab queued a second delivery of the same transmitted ASCII line.");
+        repeat.wire = true;
+        repeat.duplicate = true;
+        commandQueue.unshift({ ...command, record: repeat, received: false, duplicate: true });
+        activity("fault", "duplicate-queued", repeat.detail, path, "bt", "uart");
+      }
+      activity("command", "parse", "Firmware parses the complete " + text + " line.", path, "uart", "firmware");
+      schedule(290, () => executeCommand(command));
+    };
+    if (command.duplicate) {
+      recordState(record, "sending", "The same line arrives a second time without another phone transmission.");
+      activity("fault", "duplicate-delivered", record.detail, path, "bt", "uart");
+      schedule(180, receive);
+      return;
+    }
     recordState(record, "sending", "App sends this line with a trailing LF.");
     activity("command", "app", "The app creates " + text + " and appends LF.", path, "user", "app");
     schedule(300, () => {
@@ -2892,16 +3271,17 @@ body.mythic-tour-active::after{position:fixed;inset:0;content:"";pointer-events:
         path, "app", "bt");
     });
     schedule(625, () => {
-      if (validLink()) activity("command", "uart", "HC-05 TXD feeds PB0 / U1Rx. UART1 collects bytes through LF.",
+      if (!validLink()) return;
+      if (consumeFault("drop-command")) {
+        recordState(record, "dropped", "Failure Lab dropped the app transmission before UART1 received the line.");
+        activity("fault", "command-dropped", record.detail, path, "bt");
+        finishCommand(command);
+        return;
+      }
+      activity("command", "uart", "HC-05 TXD feeds PB0 / U1Rx. UART1 collects bytes through LF.",
         path, "bt", "uart");
     });
-    schedule(950, () => {
-      if (!validLink()) return;
-      command.received = true;
-      recordState(record, "received", "UART1 received the complete line. The firmware parser now inspects it.");
-      activity("command", "parse", "Firmware parses the complete " + text + " line.", path, "uart", "firmware");
-      schedule(290, () => executeCommand(command));
-    });
+    schedule(950, receive);
   }
 
   function finishCommand(command) {
@@ -2963,6 +3343,7 @@ body.mythic-tour-active::after{position:fixed;inset:0;content:"";pointer-events:
     const ack = "ACK:" + text;
     transmit({
       text: ack, kind: "ack", path: paths.fromBoard, origin,
+      lostAck: state.connected && origin === linkVersion && Boolean(consumeFault("lost-ack")),
       detail: text === "LAMP:1" ? "Documented example. The ACK repeats the command." :
         "Protocol-pattern illustration. The ACK repeats the exact command.",
       onReceipt() {
@@ -2986,8 +3367,10 @@ body.mythic-tour-active::after{position:fixed;inset:0;content:"";pointer-events:
     schedule(250, () => {
       // Capture at TX so an earlier telemetry packet cannot be overwritten by an older snapshot.
       const observedAt = state.clock;
+      const statusTemperatureObservation = temperatureSampledAt;
       const snapshot = {
-        lamp: state.lampRelay, plug: state.plugRelay, door: state.doorOpen ? "OPEN" : "CLOSED",
+        lamp: state.lampRelay, plug: state.plugRelay,
+        door: (state.fault.contact?.stableOpen ?? state.doorOpen) ? "OPEN" : "CLOSED",
         temperature: state.measuredTemperature, alarm: state.alarm
       };
       const detail = "Lamp relay " + (snapshot.lamp ? "on" : "off") + " · Plug relay " +
@@ -2999,8 +3382,10 @@ body.mythic-tour-active::after{position:fixed;inset:0;content:"";pointer-events:
         onReceipt() {
           state.status = snapshot;
           lastStatusObservation = observedAt;
+          lastTemperatureObservation = statusTemperatureObservation;
           Object.assign(state.app, { lampRelay: snapshot.lamp, plugRelay: snapshot.plug,
-            doorOpen: snapshot.door === "OPEN", temperature: snapshot.temperature, alarm: snapshot.alarm, fresh: true });
+            doorOpen: snapshot.door === "OPEN", temperature: snapshot.temperature, temperatureAt: state.clock,
+            alarm: snapshot.alarm, fresh: true });
           recordState(command.record, "confirmed", "The phone received the conceptual status fields.");
           activity("status", "status", "Phone status refreshed. Door history records only door event messages.",
             paths.fromBoard, "bt", "app");
@@ -3021,12 +3406,19 @@ body.mythic-tour-active::after{position:fixed;inset:0;content:"";pointer-events:
 
   function toggleDoor() {
     const open = !state.doorOpen;
+    const prior = state.fault.contact?.stableOpen ?? state.doorOpen;
+    state.fault.contact = null;
+    state.doorOpen = open;
+    const detail = open === prior ? " and returns to the previously accepted PA4 level." :
+      " and the magnetic switch changes state.";
+    activity("door", "local", "The door " + (open ? "opens" : "closes") + detail, paths.door, "door", "pa4");
+    if (open !== prior) reportDoorTransition(open);
+  }
+
+  function reportDoorTransition(open) {
+    if (!state.initialized) return;
     const origin = linkVersion;
     const observedAt = state.clock;
-    state.doorOpen = open;
-    activity("door", "local", "The door " + (open ? "opens" : "closes") + " and the magnetic switch changes state.",
-      paths.door, "door", "pa4");
-    if (!state.initialized) return;
     schedule(195, () => activity("door", "gpio", "Firmware detects the transition on digital input PA4.",
       paths.door, "pa4", "firmware"));
     schedule(415, () => transmit({
@@ -3051,15 +3443,28 @@ body.mythic-tour-active::after{position:fixed;inset:0;content:"";pointer-events:
 
   function sampleTemperature() {
     const value = Number(state.temperature.toFixed(1));
+    const observedAt = state.clock;
+    const origin = linkVersion;
+    temperatureSampledAt = observedAt;
     state.measuredTemperature = value;
     activity("temperature", "adc", "PE3 / AIN0 samples approximately " + (value * 10).toFixed(0) +
       " mV. Firmware converts the reading to " + value.toFixed(1) + " °C.", paths.temperature, "pe3", "firmware", 1);
     schedule(125, () => {
+      const delayed = state.connected && origin === linkVersion ? consumeFault("delay-telemetry") : null;
       transmit({
-        text: "TEMP:" + value.toFixed(1), kind: "temperature", path: paths.temperature, priority: 1,
+        text: "TEMP:" + value.toFixed(1), kind: "temperature", path: paths.temperature, priority: 1, origin,
+        delayMs: delayed?.options.delayMs ?? 0, observedAt,
         detail: "Periodic temperature sample. The board takes a reading every simulation second.",
-        onReceipt() {
+        onReceipt(record) {
+          if (observedAt < lastTemperatureObservation) {
+            const annotation = "The phone received this older observation but kept its newer temperature.";
+            recordState(record, "received", annotation);
+            activity("fault", "telemetry-superseded", annotation, paths.temperature, "bt", "app");
+            return;
+          }
+          lastTemperatureObservation = observedAt;
           state.app.temperature = value;
+          state.app.temperatureAt = state.clock;
           append(state.samples, { time: state.clock, value }, 60);
         }
       });
@@ -3183,6 +3588,207 @@ body.mythic-tour-active::after{position:fixed;inset:0;content:"";pointer-events:
   ];
   const scenarioById = new Map(scenarios.map(scenario => [scenario.id, scenario]));
 
+  const defaultFaultOptions = Object.freeze({ command: "LAMP:1", delayMs: 2200, debounceMs: 45 });
+  const experiments = [
+    { id: "disconnect", code: "F1", title: "Bluetooth disconnection", phase: "Link session",
+      description: "Drop the link before UART1 receives a complete command. The board can still sense the door locally.",
+      injection: "Disconnect now", options: ["command"] },
+    { id: "drop-command", code: "F2", title: "Dropped command", phase: "App → UART1",
+      description: "Let the phone create and transmit a line, then drop it before UART1. Neither execution nor confirmation follows.",
+      injection: "Arm next command drop", options: ["command"] },
+    { id: "lost-ack", code: "F3", title: "Lost acknowledgment", phase: "Board → phone",
+      description: "Apply the command on the board while dropping its receipt on the phone. The displayed relay confirmation becomes stale.",
+      injection: "Arm next ACK loss", options: ["command"] },
+    { id: "delay-telemetry", code: "F4", title: "Delayed telemetry", phase: "LM35 → phone",
+      description: "Hold one temperature packet as the board continues sampling every simulated second. A late older sample can arrive without overwriting a newer observation.",
+      injection: "Arm next TEMP delay", options: ["delayMs"] },
+    { id: "reconnect", code: "F5", title: "Reconnect and resync", phase: "Conceptual STATUS?",
+      description: "Observe a missed door transition, reconnect with stale phone state, then receive the five conceptual status fields.",
+      injection: "Reconnect and request status", options: [] },
+    { id: "duplicate", code: "F6", title: "Duplicate delivery", phase: "HC-05 → UART1",
+      description: "Deliver a single transmitted line twice. Absolute relay and limit assignments are idempotent. Toggle-like or count-incrementing operations would need a duplicate guard.",
+      injection: "Arm next duplicate", options: ["command"] },
+    { id: "bounce", code: "F7", title: "Button bounce", phase: "PA4 digital input",
+      description: "One simulated door movement produces multiple raw contact edges. Compare a stable-time debounce window with a raw edge stream.",
+      injection: "Bounce door contact now", options: ["debounceMs"] }
+  ].map(experiment => ({ ...experiment, scenario: "fault-" + experiment.id }));
+  const experimentById = new Map(experiments.map(experiment => [experiment.id, experiment]));
+
+  function normalizeFaultOptions(options = {}) {
+    const validCommand = parseCommand(String(options.command ?? ""));
+    const command = validCommand && validCommand.type !== "status" ? String(options.command) : defaultFaultOptions.command;
+    const bounded = (key, min, max) => {
+      const value = Number(options[key] ?? defaultFaultOptions[key]);
+      return Number.isFinite(value) ? Math.min(max, Math.max(min, Math.round(value))) : defaultFaultOptions[key];
+    };
+    return { command, delayMs: bounded("delayMs", 1200, 6000), debounceMs: bounded("debounceMs", 0, 200) };
+  }
+
+  function armFault(id, options) {
+    if (!state.connected) {
+      activity("fault", "fault-blocked", "Connect Bluetooth before arming a transport fault.", paths.link, "app");
+      return;
+    }
+    state.fault.armed = state.fault.armed.filter(entry => entry.id !== id);
+    state.fault.armed.push({ id, options, origin: linkVersion });
+    activity("fault", "fault-armed", experimentById.get(id).title + " armed for one matching transmission.",
+      paths.link, "app", "bt");
+  }
+
+  function consumeFault(id) {
+    const index = state.fault.armed.findIndex(entry => entry.id === id && entry.origin === linkVersion);
+    if (index === -1) return null;
+    return state.fault.armed.splice(index, 1)[0];
+  }
+
+  function bounceContact(debounceMs) {
+    if (!state.initialized || state.fault.contact?.bouncing) return;
+    const prior = state.fault.contact?.stableOpen ?? state.doorOpen;
+    const target = !state.doorOpen;
+    const offsets = [0, 18, 36, 54, 72];
+    const contact = { rawOpen: prior, stableOpen: prior, debounceMs, bouncing: true, edges: [], accepted: [] };
+    state.fault.contact = contact;
+    state.doorOpen = target;
+    activity("fault", "contact-start", "One physical door movement changes a simulated PA4 contact.", paths.door, "door", "pa4");
+
+    function rawEdge(open, offset) {
+      if (state.fault.contact !== contact) return;
+      contact.rawOpen = open;
+      const entry = { time: state.clock, offset, open };
+      append(contact.edges, entry);
+      activity("fault", "contact-edge", "Raw PA4 contact " + (open ? "OPEN" : "CLOSED") + " at +" + offset + " ms.",
+        paths.door, "door", "pa4");
+      const accept = () => {
+        if (state.fault.contact !== contact || contact.edges.at(-1) !== entry || contact.stableOpen === open) return;
+        contact.stableOpen = open;
+        append(contact.accepted, { time: state.clock, offset: offset + debounceMs, open });
+        activity("fault", "contact-accepted", debounceMs ?
+          "Firmware accepts the level after " + debounceMs + " ms of stability." : "With the window off, firmware accepts this raw edge.",
+        paths.door, "pa4", "firmware");
+        reportDoorTransition(open);
+      };
+      if (debounceMs) schedule(debounceMs, accept);
+      else accept();
+    }
+
+    for (const [index, offset] of offsets.entries()) {
+      const edge = () => rawEdge(index % 2 ? !target : target, offset);
+      if (offset) schedule(offset, edge);
+      else edge();
+    }
+    // The final edge schedules its own acceptance, so settle strictly afterward.
+    schedule(offsets.at(-1) + debounceMs + 1, () => {
+      if (state.fault.contact !== contact) return;
+      contact.bouncing = false;
+      activity("fault", "contact-stable", contact.accepted.length + " transition(s) accepted from five raw edges.",
+        paths.door, "pa4", "firmware");
+    });
+  }
+
+  function injectFault(id, options = {}) {
+    if (!experimentById.has(id)) return;
+    const config = normalizeFaultOptions(options);
+    state.fault.experiment = id;
+    state.fault.options = config;
+    if (id === "disconnect") {
+      setConnection(false);
+      activity("fault", "link-cut", "Failure Lab opened the Bluetooth link.", paths.link, "bt");
+    } else if (id === "reconnect") {
+      setConnection(true);
+      send("STATUS?");
+    } else if (id === "bounce") {
+      bounceContact(config.debounceMs);
+    } else {
+      armFault(id, config);
+    }
+  }
+
+  const faultCommand = () => send(state.fault.options.command);
+  function faultSteps(id) {
+    switch (id) {
+      case "disconnect": return [
+        step("Cut a link in flight", "Begin an app transmission, then cut Bluetooth before UART1 receives the complete line.", paths.link, 1150, () => {
+          faultCommand();
+          schedule(630, () => injectFault(id, state.fault.options));
+        }),
+        step("Move the door offline", "The local PA4 input changes. The phone still shows its earlier status and receives no door event.",
+          paths.door, 1300, toggleDoor)
+      ];
+      case "drop-command": return [
+        step("Transmit one line", "Arm a one-shot drop and send the selected line over the simulated link.", paths.toBoard, 850, () => {
+          armFault(id, state.fault.options);
+          faultCommand();
+        }),
+        step("Verify that the board stayed put", "UART1 never completed the line. Compare the board state, phone state and acknowledgment ledger.",
+          paths.toBoard, 1300)
+      ];
+      case "lost-ack": return [
+        step("Deliver and execute", "Arm a one-shot acknowledgment loss. The complete command reaches the parser and changes the board.",
+          paths.toBoard, 1900, () => {
+            armFault(id, state.fault.options);
+            faultCommand();
+          }),
+        step("Observe the missing confirmation", "The board remains changed. The phone's confirmed state becomes stale until a status reply arrives.",
+          paths.fromBoard, 1300)
+      ];
+      case "delay-telemetry": return [
+        step("Hold the next temperature packet", "Set the room to 33 °C and hold exactly one outgoing sample.",
+          paths.temperature, 1480, () => {
+            armFault(id, state.fault.options);
+            setTemperature(33);
+          }),
+        step("Sample a newer temperature", "The board keeps sampling. The next 36 °C reading may arrive before the held packet.",
+          paths.temperature, 1200, () => setTemperature(36)),
+        step("Resolve out-of-order arrivals", "A late packet stays visible in the protocol log. It cannot overwrite a newer phone observation.",
+          paths.fromBoard, options => options.delayMs + 380)
+      ];
+      case "reconnect": return [
+        step("Lose connection before an input change", "The phone misses this local door event.", paths.link, 1180, () => {
+          setConnection(false);
+          toggleDoor();
+        }),
+        step("Restore transport", "The HC-05 link opens, but connection alone cannot refresh the phone's board state.",
+          paths.link, 840, () => setConnection(true)),
+        step("Receive a conceptual status snapshot", "Request the five course fields. The board sends a new snapshot while phone history keeps only received door events.",
+          paths.fromBoard, 2350, () => send("STATUS?"))
+      ];
+      case "duplicate": return [
+        step("Send one command", "The app transmits one ASCII line. The lab injects a second UART delivery of the same line.",
+          paths.toBoard, 2830, () => {
+            armFault(id, state.fault.options);
+            faultCommand();
+          }),
+        step("Process the duplicate", "Each complete line follows the same parser, output or configuration path, and acknowledgment policy.",
+          paths.toBoard, 2550)
+      ];
+      case "bounce": return [
+        step("Move the door once", "The physical door moves once while the modeled electrical contact emits five edges.",
+          paths.door, 300, () => bounceContact(state.fault.options.debounceMs)),
+        step("Observe the accepted PA4 transitions", "The debounce window filters short alternations. Compare the raw edges with the delivered phone history.",
+          paths.door, 1500)
+      ];
+    }
+  }
+
+  for (const experiment of experiments) {
+    scenarioById.set(experiment.scenario, { ...experiment, id: experiment.scenario, steps: faultSteps(experiment.id) });
+  }
+
+  const scenarioActions = Object.freeze({
+    send, toggleDoor, toggleManual, setTemperature, setConnection, boot, schedule
+  });
+
+  function registerScenario(scenario) {
+    const { id, title, description, steps, traceCapacity, coldStart } = scenario;
+    if (typeof id !== "string" || !id || scenarioById.has(id) || !steps?.length ||
+      !steps.every(item => Number.isFinite(item.duration) && item.duration > 0 && typeof item.run === "function")) return false;
+    scenarioById.set(id, {
+      id, title, description, steps, coldStart: coldStart === true,
+      traceCapacity: Number.isFinite(traceCapacity) ? Math.max(220, Math.min(traceCapacity, 2000)) : 220
+    });
+    return true;
+  }
+
   function selectScenario(id) {
     if (scenarioById.has(id)) resetRuntime(id);
   }
@@ -3191,13 +3797,14 @@ body.mythic-tour-active::after{position:fixed;inset:0;content:"";pointer-events:
     state.finished = false;
     const current = scenarioById.get(state.scenario).steps[index];
     state.step = index;
-    stepDeadline = state.clock + current.duration;
+    const duration = typeof current.duration === "function" ? current.duration(state.fault.options) : current.duration;
+    stepDeadline = state.clock + duration;
     activity("system", "ready", current.title + ". " + current.description, current.path, null, null, 0);
-    current.run();
+    current.run(scenarioActions);
   }
 
   function seek(index) {
-    if (!state.scenario) return;
+    if (!state.scenario || !Number.isInteger(index)) return;
     const scenario = scenarioById.get(state.scenario);
     const end = Math.max(-1, Math.min(index, scenario.steps.length - 1));
     resetRuntime(scenario.id);
@@ -3207,6 +3814,36 @@ body.mythic-tour-active::after{position:fixed;inset:0;content:"";pointer-events:
     }
     state.finished = end === scenario.steps.length - 1;
     stepDeadline = Infinity;
+  }
+
+  function cueStep(index) {
+    const scenario = scenarioById.get(state.scenario);
+    if (!scenario || !Number.isInteger(index) || index < 0 || index >= scenario.steps.length) return;
+    seek(index - 1);
+    startStep(index);
+  }
+
+  function stepEvent() {
+    if (!state.scenario || state.finished) return;
+    pause();
+    if (stepDeadline === Infinity) {
+      startStep(state.step + 1);
+      return;
+    }
+    const prior = state.trace.at(-1);
+    do {
+      advance(Math.min(scheduled[0]?.when ?? Infinity, nextSample, stepDeadline), true);
+    } while (!state.finished && state.trace.at(-1) === prior);
+  }
+
+  function previousEvent() {
+    if (!state.scenario || state.step < 0) return;
+    const target = state.trace.findLast(entry => entry.time < state.clock)?.time;
+    resetRuntime(state.scenario);
+    if (target === undefined) return;
+    startStep(0);
+    advance(target, true);
+    pause();
   }
 
   function play() {
@@ -3243,7 +3880,7 @@ body.mythic-tour-active::after{position:fixed;inset:0;content:"";pointer-events:
 
   const action = (perform, allowFreePlay = false) => (...args) => {
     if (allowFreePlay) {
-      if (state.scenario === "full" && state.step === -1) {
+      if (!state.initialized && state.step === -1) {
         resetRuntime();
       } else if (state.scenario) {
         state.scenario = null;
@@ -3265,6 +3902,20 @@ body.mythic-tour-active::after{position:fixed;inset:0;content:"";pointer-events:
       return () => listeners.delete(listener);
     },
     scenarios, formatClock, paths,
+    registerScenario,
+    getScenario: id => scenarioById.get(id),
+    seekStep: action(seek),
+    cueStep: action(cueStep),
+    stepEvent: action(stepEvent),
+    previousEvent: action(previousEvent),
+    faults: Object.freeze({
+      experiments,
+      select: action((id, options) => {
+        const experiment = experimentById.get(id);
+        if (experiment) resetRuntime(experiment.scenario, normalizeFaultOptions(options));
+      }),
+      inject: action(injectFault, true)
+    }),
     send: action(send, true),
     toggleConnection: action(() => setConnection(!state.connected), true),
     toggleDoor: action(toggleDoor, true),
@@ -3282,6 +3933,9 @@ body.mythic-tour-active::after{position:fixed;inset:0;content:"";pointer-events:
     free: action(() => resetRuntime())
   };
 })();
+</script>
+<!-- Phoenix engine end -->
+<script>
 
 (() => {
   const map = document.querySelector('#arch-map');
@@ -4510,7 +5164,12 @@ body.mythic-tour-active::after{position:fixed;inset:0;content:"";pointer-events:
     app:"ASCII + LF", bluetooth:"Bluetooth", uart:"UART1 RX", parse:"Parser", gpio:"GPIO", relay:"Relay",
     load:"Appliance", adc:"ADC AIN0", compare:"Alarm comparison", boardTx:"UART1 TX",
     phoneRx:"Phone RX", ack:"ACK received", status:"Status received", blocked:"Blocked",
-    diagnostic:"Simulator diagnostic", local:"Local hardware"
+    diagnostic:"Simulator diagnostic", local:"Local hardware", "fault-blocked":"Fault blocked",
+    "fault-armed":"Fault armed", "link-cut":"Link cut", "command-dropped":"Command dropped",
+    "ack-lost":"ACK lost", "telemetry-held":"Telemetry delayed", "telemetry-superseded":"Late sample",
+    "duplicate-queued":"Duplicate queued", "duplicate-delivered":"Duplicate delivered",
+    "contact-start":"Contact transition", "contact-edge":"Raw edge", "contact-accepted":"Accepted edge",
+    "contact-stable":"Contact stable"
   };
   const stageGroups = {
     app:"app", bluetooth:"radio", uart:"serial", boardTx:"serial", parse:"parse",
@@ -4523,6 +5182,7 @@ body.mythic-tour-active::after{position:fixed;inset:0;content:"";pointer-events:
   const icons = {lamp:"bulb", manual:"bulb", door:"door", temperature:"clock", plug:"plug", offline:"bt", full:"play"};
   const tracks = all("[data-stage-group]");
   const roomTracks = all("[data-room-route]");
+  const staleSamples = all("[data-temperature-stale]");
   const demoNodes = all("[data-demo-node]");
   const room = $("room-scene");
   const commandInput = $("custom-command");
@@ -4583,7 +5243,7 @@ body.mythic-tour-active::after{position:fixed;inset:0;content:"";pointer-events:
     field("adc-count", s.initialized ? Math.round(s.measuredTemperature * .01 / 3.3 * 4095) + " / 4095" : "—");
     field("wire-link", s.connected ? "CONNECTED" : "DISCONNECTED");
     field("link-button", s.connected ? "Disconnect" : "Connect");
-    field("app-link", s.connected ? (app.fresh ? "Connected" : "Connected · status sync pending") :
+    field("app-link", s.connected ? (app.fresh ? "Connected" : "Connected · board state stale") :
       (app.temperature !== null ? "Offline · showing last readings" : "Offline"));
     field("app-lamp", onOff(app.lampRelay) + (s.lampRequested !== (app.lampRelay ?? false) ? " · pending" : ""));
     field("app-plug", onOff(app.plugRelay) + (s.plugRequested !== (app.plugRelay ?? false) ? " · pending" : ""));
@@ -4595,6 +5255,10 @@ body.mythic-tour-active::after{position:fixed;inset:0;content:"";pointer-events:
     field("manual-contact", s.manualClosed ? "Closed" : "Open");
     field("relay-contact", s.lampRelay ? "Closed" : "Open");
     field("app-temp", degrees(app.temperature));
+    const displayStale = Boolean(app.temperature !== null && app.temperatureStale);
+    for (const marker of staleSamples) {
+      if (marker.hidden === displayStale) marker.hidden = !displayStale;
+    }
     field("app-limit", app.limit === null ? "—" : app.limit + " °C");
     field("board-alarm", s.initialized ? (s.alarm ? "Active" : "Clear") : "—");
     field("app-alarm", app.alarm === null ? "Alarm unknown" : app.alarm ? "Alarm active" : "Alarm clear");
@@ -4807,7 +5471,7 @@ body.mythic-tour-active::after{position:fixed;inset:0;content:"";pointer-events:
     const signature = [s.scenario, s.step, s.playing, s.paused, s.speed, s.finished].join("|");
     if (scenarioRenderKey === signature) return;
     scenarioRenderKey = signature;
-    const scenario = deck.get(s.scenario);
+    const scenario = deck.get(s.scenario) ?? Sim.getScenario?.(s.scenario);
     const step = scenario?.steps[s.step];
     const done = s.finished;
     const atStart = s.step < 0;
@@ -4963,7 +5627,7 @@ body.mythic-tour-active::after{position:fixed;inset:0;content:"";pointer-events:
     for (const header of all(".section-head")) observer.observe(header);
   }
   Sim.subscribe(render);
-})();</script><!-- Phoenix engine end -->
+})();</script>
 
 <dialog id="mythic-palette" aria-label="Command palette"><div class="mythic-palette-head"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m16 16 5 5"/></svg><input id="mythic-search" type="text" placeholder="Jump to a system, run a scenario, or send a command..." autocomplete="off" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="mythic-results" aria-label="Search commands"><button id="mythic-palette-close" type="button" aria-label="Close command palette">ESC</button></div><div id="mythic-results" role="listbox" aria-label="Available commands"></div><div class="mythic-palette-foot">↑ ↓ navigate · ↵ activate · Esc to close · Ctrl / ⌘ + K to open</div></dialog>
 <div class="mythic-toast-stack" id="mythic-toast-stack" aria-live="polite" aria-atomic="false"></div>
@@ -5677,9 +6341,8 @@ body.mythic-tour-active::after{position:fixed;inset:0;content:"";pointer-events:
     find("plug").textContent = state.plugPowered ? "Powered" : "Off";
     find("door").textContent = state.doorOpen ? "Open" : "Closed";
     find("manual").textContent = state.manualClosed ? "Closed" : "Open";
-    find("confirmation").textContent = state.app.fresh
-      ? "Phone confirmation · " + (state.app.lastAck || "—")
-      : "Phone confirmation · status pending";
+    const confirmation = !state.connected ? "link offline" : state.app.fresh ? state.app.lastAck || "—" : "status pending";
+    find("confirmation").textContent = "Phone confirmation · " + confirmation;
     const values = {lamp:state.lampRelay,plug:state.plugPowered,door:state.doorOpen,manual:state.manualClosed};
     for (const control of root.querySelectorAll("[data-room-act]")) {
       control.setAttribute("aria-pressed",String(values[control.dataset.roomAct]));
@@ -5777,7 +6440,7 @@ body.mythic-tour-active::after{position:fixed;inset:0;content:"";pointer-events:
     find("description").textContent = part.text;
     for (const point of points) point.setAttribute("aria-pressed",String(point.dataset.roomHotspot === key));
     for (const button of selectors) button.setAttribute("aria-pressed",String(button.dataset.roomSelect === key));
-    if (frameCamera && mode === "3d") {
+    if (frameCamera) {
       const [x,y,z] = part.position;
       camera = {...initialCamera,center:[x*.28,.83+y*.25,z*.25],distance:11.8};
       cameraChanged = true;
@@ -6003,10 +6666,10 @@ body.mythic-tour-active::after{position:fixed;inset:0;content:"";pointer-events:
   const views = {
     gpio: {
       title: 'GPIO DATA, DIR & DEN',
-      copy: 'DATA reflects the logical port state. DIR selects input or output. DEN enables the digital path. The values below represent roles and logical states.',
+      copy: 'DATA reflects the logical port state. DIR selects input or output. DEN enables the digital path. During bounce, PA4 reflects the simulated raw contact.',
       source: 'executeCommand() · toggleDoor()',
       rows: state => [
-        ['DATA', state.initialized ? `PA2 ${switchState(state.lampRelay)} · PA3 ${switchState(state.plugRelay)} · PA4 ${doorState(state.doorOpen)}` : 'Controller off'],
+        ['DATA', state.initialized ? `PA2 ${switchState(state.lampRelay)} · PA3 ${switchState(state.plugRelay)} · PA4 ${doorState(state.fault?.contact?.rawOpen ?? state.doorOpen)}` : 'Controller off'],
         ['DIR', 'PA2 output · PA3 output · PA4 input'],
         ['DEN', 'PA2, PA3 and PA4 digital roles'],
         ['Polarity', 'Relay drive and switch voltage depend on wiring'],
@@ -6070,9 +6733,9 @@ body.mythic-tour-active::after{position:fixed;inset:0;content:"";pointer-events:
       rows: state => [
         ['Latest ACK', state.app.lastAck || '—'],
         ['Lamp relay', switchState(state.app.lampRelay)],
-        ['Last reported', temperature(state.app.temperature)],
+        ['Last reported', temperature(state.app.temperature) + (state.app.temperatureStale ? ' · stale' : '')],
         ['Door receipt', state.history.length ? sim.formatClock(state.history.at(-1).time) : 'No door events'],
-        ['Status', state.app.fresh ? 'Current' : 'Stale or awaiting sync'],
+        ['Board snapshot', state.app.fresh ? 'Current' : 'Stale or awaiting sync'],
       ],
     },
     transport: {
@@ -6083,7 +6746,7 @@ body.mythic-tour-active::after{position:fixed;inset:0;content:"";pointer-events:
         ['Link', state.connected ? 'Connected' : 'Disconnected'],
         ['App → MCU', 'HC-05 TXD → PB0 / U1Rx'],
         ['MCU → App', 'PB1 / U1Tx → HC-05 RXD'],
-        ['App status', state.app.fresh ? 'Current' : 'Stale or awaiting sync'],
+        ['Board snapshot', state.app.fresh ? 'Current' : 'Stale or awaiting sync'],
       ],
     },
     device: {
@@ -6266,6 +6929,258 @@ body.mythic-tour-active::after{position:fixed;inset:0;content:"";pointer-events:
   }
   speed.addEventListener('change', () => sim.setSpeed(Number(speed.value)));
   sim.subscribe(render);
+})();
+
+(() => {
+  const root = document.getElementById("failure-lab");
+  if (!root) return;
+  const pick = selector => root.querySelector(selector);
+  const all = selector => Array.from(root.querySelectorAll(selector));
+  const { Sim } = window;
+  const experiments = new Map(Sim.faults.experiments.map(experiment => [experiment.id, experiment]));
+  const buttons = new Map();
+  const fields = new Map(all("[data-fault-read]").map(element => [element.dataset.faultRead, element]));
+  const actions = new Map(all("[data-fault-action]").map(element => [element.dataset.faultAction, element]));
+  const stages = new Map(all("[data-fault-stage]").map(element =>
+    [element.dataset.faultStage, { element, time: element.querySelector("time") }]));
+  const labels = {
+    "fault-armed": "Fault armed",
+    "fault-blocked": "Fault blocked",
+    "link-cut": "Bluetooth link cut",
+    "command-dropped": "Transmission dropped",
+    "ack-lost": "Acknowledgment lost",
+    "telemetry-held": "Sample held",
+    "telemetry-superseded": "Older sample received",
+    "duplicate-queued": "Duplicate queued",
+    "duplicate-delivered": "Duplicate delivered",
+    "contact-start": "Physical movement",
+    "contact-edge": "Raw bounce edge",
+    "contact-accepted": "PA4 level accepted",
+    "contact-stable": "Contact settled",
+    "ready": "Checkpoint",
+    "app": "Line created",
+    "bluetooth": "Bluetooth transmission",
+    "uart": "UART1 receive",
+    "parse": "Complete line delivered",
+    "gpio": "GPIO action",
+    "relay": "Board state changed",
+    "load": "Load state",
+    "adc": "ADC sampled",
+    "compare": "Threshold compared",
+    "boardTx": "UART1 transmit",
+    "phoneRx": "Phone receipt",
+    "ack": "Phone confirmed",
+    "status": "Conceptual status",
+    "link": "Link changed",
+    "blocked": "Command blocked",
+    "local": "Physical input"
+  };
+  const readout = {
+    description: pick("#fault-experiment-description"), title: pick("#fault-experiment-title"),
+    phase: pick("#fault-phase"), hint: pick("#fault-action-hint"), clock: pick("#fault-clock"),
+    step: pick("#fault-step-title"), stepDetail: pick("#fault-step-description"),
+    line: pick("#fault-line"), lineDetail: pick("#fault-line-detail"), link: pick("#fault-link"),
+    freshness: pick("#fault-freshness"), rawWave: pick("#fault-wave-raw"),
+    acceptedWave: pick("#fault-wave-accepted"), waveEnd: pick("#fault-wave-end"),
+    waveSummary: pick("#fault-wave-summary"), wave: pick("#fault-wave"), events: pick("#fault-events")
+  };
+  let selected = "disconnect";
+  let latestEvent;
+  let previousActive = false;
+
+  function say(element, value) {
+    if (element.textContent !== value) element.textContent = value;
+  }
+
+  function setFlag(element, flag, value) {
+    const text = String(value);
+    if (element.dataset[flag] !== text) element.dataset[flag] = text;
+  }
+
+  for (const experiment of experiments.values()) {
+    const button = document.createElement("button");
+    button.className = "fault-case";
+    button.type = "button";
+    button.dataset.faultCase = experiment.id;
+    const code = document.createElement("code");
+    code.textContent = experiment.code;
+    const name = document.createElement("strong");
+    name.textContent = experiment.title;
+    button.append(code, name);
+    button.addEventListener("click", () => {
+      selected = experiment.id;
+      showSelection();
+      render(Sim.state);
+    });
+    buttons.set(experiment.id, button);
+    pick("#fault-case-list").append(button);
+  }
+
+  function showSelection() {
+    const experiment = experiments.get(selected);
+    for (const [id, button] of buttons) button.setAttribute("aria-pressed", String(id === selected));
+    for (const field of all("[data-fault-setting]")) field.hidden = !experiment.options.includes(field.dataset.faultSetting);
+    say(readout.phase, experiment.phase);
+    say(readout.title, experiment.title);
+    say(readout.description, experiment.description);
+    say(actions.get("inject"), experiment.injection);
+    readout.wave.hidden = selected !== "bounce";
+  }
+
+  const config = () => ({
+    command: pick("#fault-command").value,
+    delayMs: Number(pick("#fault-delay").value),
+    debounceMs: Number(pick("#fault-debounce").value)
+  });
+
+  showSelection();
+  actions.get("run").addEventListener("click", () => {
+    Sim.faults.select(selected, config());
+    Sim.play();
+  });
+  actions.get("inject").addEventListener("click", () => Sim.faults.inject(selected, config()));
+  actions.get("pause").addEventListener("click", () => {
+    if (Sim.state.paused) Sim.play();
+    else Sim.pause();
+  });
+  actions.get("next").addEventListener("click", () => {
+    if (Sim.state.scenario !== experiments.get(selected).scenario) Sim.faults.select(selected, config());
+    Sim.next();
+  });
+  actions.get("reset").addEventListener("click", () => Sim.faults.select(selected, config()));
+  actions.get("resync").addEventListener("click", () => {
+    selected = "reconnect";
+    showSelection();
+    Sim.faults.inject("reconnect");
+  });
+  pick("#fault-speed").addEventListener("change", event => Sim.setSpeed(Number(event.target.value)));
+
+  const bit = (value, yes = "ON", no = "OFF") => value === null ? "—" : value ? yes : no;
+  const celsius = (value, places) => value === null ? "—" :
+    (places ? Number(value).toFixed(places) : String(value)) + " °C";
+
+  function renderComparison(state) {
+    const { app } = state;
+    const compare = (id, board, phone, format) => {
+      say(fields.get("board-" + id), format(board));
+      const phoneField = fields.get("app-" + id);
+      say(phoneField, format(phone));
+      setFlag(phoneField, "mismatch", typeof phone !== "undefined" && phone !== null && board !== phone);
+    };
+    compare("lamp", state.lampRelay, app.lampRelay, bit);
+    compare("plug", state.plugPowered, app.plugRelay, bit);
+    compare("door", state.fault.contact?.stableOpen ?? state.doorOpen, app.doorOpen, value => bit(value, "OPEN", "CLOSED"));
+    compare("temp", state.measuredTemperature, app.temperature, value => celsius(value, 1));
+    compare("limit", state.limit, app.limit, value => celsius(value, 0));
+    compare("alarm", state.alarm, app.alarm, value => bit(value, "Active", "Clear"));
+    setFlag(fields.get("app-temp"), "stale", app.temperatureStale);
+    say(readout.link, state.connected ? "Connected" : "Offline");
+    const freshness = !app.fresh ? "Phone board state is stale. Reconnect and request status to refresh the snapshot." :
+      app.temperatureStale ? "Temperature reading is stale. The phone shows its last accepted observation." :
+      "The phone has a board snapshot. New device states take time to arrive.";
+    say(readout.freshness, freshness);
+    setFlag(readout.freshness, "stale", !app.fresh || app.temperatureStale);
+  }
+
+  function renderCommand(state, active) {
+    const line = active ? state.outbound.findLast(packet => !packet.duplicate) : undefined;
+    say(readout.line, line?.text ?? "No app line yet");
+    const flags = new Map(line?.lifecycle.map(entry => [entry.state, entry.time]));
+    if (flags.has("confirmed")) flags.set("receipt", flags.get("confirmed"));
+    for (const [key, { element, time }] of stages) {
+      const at = flags.get(key);
+      say(time, at === undefined ? "—" : Sim.formatClock(at));
+      setFlag(element, "reached", at !== undefined);
+    }
+    const dropped = ["dropped", "blocked", "rejected"].includes(line?.state) ||
+      (line?.state === "executed" && state.inbound.some(packet =>
+        packet.kind === "ack" && packet.text === "ACK:" + line.text && packet.state === "dropped"));
+    setFlag(readout.lineDetail, "dropped", dropped);
+    say(readout.lineDetail, line?.detail ??
+      "The relay confirmation changes only after the phone receives an acknowledgment or status reply.");
+  }
+
+  function renderWave(contact) {
+    if (readout.wave.hidden) return;
+    const duration = Math.max(160, 72 + (contact?.debounceMs ?? 45) + 35);
+    const initialOpen = contact?.edges.length ? !contact.edges[0].open : false;
+    const draw = (path, edges, high, low) => {
+      let line = "M102 " + (initialOpen ? high : low);
+      for (const edge of edges) line += "H" + (102 + 522 * edge.offset / duration) + "V" + (edge.open ? high : low);
+      const next = line + "H624";
+      if (path.getAttribute("d") !== next) path.setAttribute("d", next);
+    };
+    draw(readout.rawWave, contact?.edges ?? [], 34, 61);
+    draw(readout.acceptedWave, contact?.accepted ?? [], 96, 123);
+    say(readout.waveEnd, duration + " ms");
+    say(readout.waveSummary, contact ? contact.edges.length + " raw edge(s) · " + contact.accepted.length +
+      " accepted · " + contact.debounceMs + " ms stable-time window." :
+      "Run the bounce experiment to compare the contact with a stable-time filter.");
+  }
+
+  function noteworthy(event, experiment) {
+    if (event.kind === "temperature" && experiment !== "delay-telemetry") return false;
+    if (event.kind === "temperature") return ["adc", "phoneRx"].includes(event.stage);
+    return Object.hasOwn(labels, event.stage);
+  }
+
+  function renderEvents(state, active) {
+    const latest = active ? state.trace.findLast(event => noteworthy(event, selected)) : undefined;
+    if (latest === latestEvent && active === previousActive) return;
+    latestEvent = latest;
+    previousActive = active;
+    if (!latest) {
+      const empty = document.createElement("li");
+      empty.className = "fault-empty";
+      empty.textContent = "Experiment events will appear here.";
+      readout.events.replaceChildren(empty);
+      return;
+    }
+    const rows = state.trace.filter(event => noteworthy(event, selected)).slice(-8).reverse().map(event => {
+      const row = document.createElement("li");
+      row.dataset.kind = event.kind;
+      row.dataset.stage = event.stage;
+      const time = document.createElement("time");
+      time.textContent = Sim.formatClock(event.time);
+      const body = document.createElement("div");
+      const title = document.createElement("strong");
+      title.textContent = labels[event.stage];
+      const detail = document.createElement("p");
+      detail.textContent = event.text;
+      body.append(title, detail);
+      row.append(time, body);
+      return row;
+    });
+    readout.events.replaceChildren(...rows);
+  }
+
+  function render(state) {
+    const experiment = experiments.get(selected);
+    const guided = state.scenario === experiment.scenario;
+    const active = guided || state.fault.experiment === selected;
+    const scenario = guided ? Sim.getScenario(state.scenario) : null;
+    const step = scenario?.steps[state.step];
+    const pause = actions.get("pause");
+    pause.disabled = !active || state.finished || (guided && state.step < 0);
+    say(pause, state.paused ? "Resume" : "Pause");
+    actions.get("next").disabled = guided && state.finished;
+    actions.get("reset").disabled = !active;
+    pick("#fault-speed").value = String(state.speed);
+    say(readout.clock, Sim.formatClock(state.clock));
+    say(readout.step, step?.title ?? (guided ? "Experiment loaded" : active ? "Live intervention" : "Awaiting intervention"));
+    say(readout.stepDetail, step?.description ?? (guided ? "Run or step through the configured experiment." :
+      active ? "This intervention runs on the current simulated connection and clock." :
+        "Choose a fault, then run its deterministic experiment."));
+    const armed = state.fault.armed.some(fault => fault.id === selected);
+    say(readout.hint, armed ? "Armed for one matching transmission on this connection." : guided ?
+      "Replay settings apply when you run or reset the experiment." : "Run the scripted experiment or inject into the current simulation.");
+    renderComparison(state);
+    renderCommand(state, active);
+    renderWave(state.fault.contact);
+    renderEvents(state, active);
+  }
+
+  Sim.subscribe(render);
 })();
 </script>
 <!-- Phoenix scripts end -->

@@ -1,7 +1,8 @@
 import { readFile, writeFile } from "node:fs/promises";
 
 const root = new URL("../", import.meta.url);
-const read = path => readFile(new URL(path, root), "utf8");
+const normalizeLines = text => text.replaceAll("\r\n", "\n");
+const read = async path => normalizeLines(await readFile(new URL(path, root), "utf8"));
 const entrypoint = new URL("index.html", root);
 const features = ["room", "firmware", "faults", "presenter"];
 const manifest = JSON.parse(await read("src/features.json"));

@@ -443,9 +443,8 @@
     find("plug").textContent = state.plugPowered ? "Powered" : "Off";
     find("door").textContent = state.doorOpen ? "Open" : "Closed";
     find("manual").textContent = state.manualClosed ? "Closed" : "Open";
-    find("confirmation").textContent = state.app.fresh
-      ? "Phone confirmation · " + (state.app.lastAck || "—")
-      : "Phone confirmation · status pending";
+    const confirmation = !state.connected ? "link offline" : state.app.fresh ? state.app.lastAck || "—" : "status pending";
+    find("confirmation").textContent = "Phone confirmation · " + confirmation;
     const values = {lamp:state.lampRelay,plug:state.plugPowered,door:state.doorOpen,manual:state.manualClosed};
     for (const control of root.querySelectorAll("[data-room-act]")) {
       control.setAttribute("aria-pressed",String(values[control.dataset.roomAct]));
@@ -543,7 +542,7 @@
     find("description").textContent = part.text;
     for (const point of points) point.setAttribute("aria-pressed",String(point.dataset.roomHotspot === key));
     for (const button of selectors) button.setAttribute("aria-pressed",String(button.dataset.roomSelect === key));
-    if (frameCamera && mode === "3d") {
+    if (frameCamera) {
       const [x,y,z] = part.position;
       camera = {...initialCamera,center:[x*.28,.83+y*.25,z*.25],distance:11.8};
       cameraChanged = true;
