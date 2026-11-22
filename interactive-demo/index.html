@@ -1541,6 +1541,279 @@ body.mythic-tour-active::after{position:fixed;inset:0;content:"";pointer-events:
   #phoenix-room-description {min-height:initial}
   #phoenix-room .phoenix-room-live {margin-bottom:0}
 }
+
+#firmware-xray {
+  --xray-ink: #0b1221;
+  --xray-border: #28344f;
+  --xray-accent: #b8a8ff;
+  color: var(--text);
+  scroll-margin-top: 1.5rem;
+  margin-top: clamp(4rem, 8vw, 7rem);
+}
+#firmware-xray .xray-heading {
+  display: grid;
+  grid-template-columns: 1.3fr 1fr;
+  align-items: end;
+  gap: 1.5rem;
+  margin-bottom: clamp(1.35rem, 3vw, 2.4rem);
+}
+#firmware-xray .xray-heading .eyebrow {
+  color: var(--xray-accent);
+  margin-bottom: .65rem;
+}
+#firmware-xray .xray-heading .muted { max-width: 39rem; justify-self: end; }
+#firmware-xray .xray-console { background: var(--xray-ink); border-color: var(--xray-border); }
+#firmware-xray .xray-toolbar,
+#firmware-xray .xray-controls,
+#firmware-xray .xray-trace-panel { padding: .95rem clamp(.8rem, 2vw, 1.8rem); }
+#firmware-xray .xray-toolbar {
+  display: grid;
+  grid-template-columns: minmax(11rem, 1fr) minmax(0, auto) minmax(9rem, 1fr);
+  gap: .9rem;
+  align-items: center;
+  border-bottom: 1px solid var(--xray-border);
+}
+#firmware-xray .xray-instrument { display: flex; align-items: center; gap: .7rem; min-width: 0; }
+#firmware-xray .xray-instrument-mark,
+#firmware-xray .xray-cpu-icon {
+  width: 2.5rem;
+  height: 2.5rem;
+  display: grid;
+  place-items: center;
+  flex: 0 0 auto;
+  border: 1px solid #655586;
+  border-radius: 8px;
+  background: #221d39;
+  color: var(--xray-accent);
+  font-size: 1.25rem;
+}
+#firmware-xray .xray-instrument strong { display: block; font-size: .85rem; }
+#firmware-xray .xray-instrument p,
+#firmware-xray .xray-caption,
+#firmware-xray .xray-inspector-head > span:last-child,
+#firmware-xray .xray-clock > span:last-child,
+#firmware-xray .xray-trace-title > span {
+  color: var(--muted);
+  font: 600 .65rem/1.4 var(--mono);
+  letter-spacing: .07em;
+}
+#firmware-xray .xray-clock {
+  justify-self: end;
+  display: grid;
+  gap: .17rem;
+  color: var(--xray-accent);
+  text-align: right;
+  font: 600 .85rem/1.4 var(--mono);
+  white-space: nowrap;
+}
+#firmware-xray .xray-traces,
+#firmware-xray .xray-register-tabs { display: flex; flex-wrap: wrap; gap: .25rem; }
+#firmware-xray .xray-traces button,
+#firmware-xray .xray-register-tabs button {
+  min-height: 44px;
+  padding: .3rem .7rem;
+  border: 1px solid transparent;
+  border-radius: 7px;
+  background: transparent;
+  color: #c8d2e8;
+  font-size: .82rem;
+  font-weight: 650;
+}
+#firmware-xray .xray-traces button:hover,
+#firmware-xray .xray-register-tabs button:hover { background: #171e34; }
+#firmware-xray .xray-traces button[aria-pressed=true],
+#firmware-xray .xray-register-tabs button[aria-pressed=true] {
+  color: #e1d8ff;
+  border-color: #66538c;
+  background: #251f3e;
+}
+#firmware-xray .xray-desk { display: grid; grid-template-columns: minmax(0, 1.63fr) minmax(275px, 1fr); }
+#firmware-xray .xray-schematic,
+#firmware-xray .xray-registers { min-width: 0; padding: clamp(.75rem, 2vw, 1.75rem); }
+#firmware-xray .xray-schematic {
+  background: radial-gradient(ellipse at 50% 43%, #1b1937a8, transparent 64%), radial-gradient(circle, #4e638b62 1px, transparent 1px) 0 0 / 16px 16px, #0d1728;
+}
+#firmware-xray .xray-caption,
+#firmware-xray .xray-inspector-head,
+#firmware-xray .xray-trace-title { display: flex; align-items: baseline; justify-content: space-between; gap: .7rem; }
+#firmware-xray .xray-caption { margin-bottom: .8rem; }
+#firmware-xray .xray-rail { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(.3rem, 1.55vw, 1.25rem); }
+#firmware-xray .xray-node {
+  position: relative;
+  display: grid;
+  align-content: center;
+  text-align: left;
+  gap: .24rem;
+  min-width: 0;
+  min-height: 3.75rem;
+  padding: .45rem clamp(.35rem, 1.2vw, .8rem);
+  border: 1px solid #394863;
+  border-radius: 8px;
+  background: #112034;
+  color: #eff4ff;
+  line-height: 1.14;
+  transition: background .2s, border-color .2s;
+}
+#firmware-xray .xray-node:hover,
+#firmware-xray .xray-node[aria-pressed=true] { border-color: #9b85c9; background: #20213c; }
+#firmware-xray .xray-node[data-active=true] { border-color: var(--cyan); background: #123247; box-shadow: inset 3px 0 0 var(--cyan); }
+#firmware-xray .xray-node[data-active=true] small { color: #8eecf1; }
+#firmware-xray .xray-node[data-active=true]::after {
+  content: '';
+  height: 2px;
+  width: 25%;
+  position: absolute;
+  bottom: 0;
+  left: 5%;
+  background: linear-gradient(90deg, #60e4ee00, var(--cyan));
+  animation: xray-packet .4s ease-out both;
+}
+#firmware-xray .xray-node small,
+#firmware-xray .xray-return small { color: #a7b8d4; font: 600 .62rem/1.27 var(--mono); }
+#firmware-xray .xray-node strong,
+#firmware-xray .xray-return strong { font-size: .91rem; }
+#firmware-xray .xray-link .xray-node + .xray-node::before {
+  content: '→';
+  position: absolute;
+  right: 100%;
+  top: 50%;
+  transform: translateY(-50%);
+  color: #90a4c7;
+  text-align: center;
+  width: clamp(.3rem, 1.55vw, 1.25rem);
+  font: 700 .75rem/1 var(--mono);
+}
+#firmware-xray .xray-link .xray-node[data-active=true]::before { color: var(--cyan); }
+#firmware-xray .xray-spine { display: flex; align-items: center; justify-content: center; gap: .42rem; height: 1.1rem; }
+#firmware-xray .xray-spine span { width: 22%; height: 1px; background: #465476; }
+#firmware-xray .xray-spine i { width: 5px; height: 5px; transform: rotate(45deg); background: #a68ed7; }
+#firmware-xray .xray-schematic[data-signal=active] .xray-spine i { background: var(--cyan); animation: xray-pulse .45s ease-out; }
+@keyframes xray-pulse { from { box-shadow: 0 0 0 4px #60e4ee60; } to { box-shadow: 0 0 0 0 #60e4ee00; } }
+@keyframes xray-packet { from { left: 5%; opacity: .45; } to { left: 65%; opacity: 0; } }
+#firmware-xray .xray-cpu {
+  width: min(100%, 440px);
+  margin-inline: auto;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: center;
+  gap: .6rem;
+  border-color: #645681;
+  background: #1a1b32;
+}
+#firmware-xray .xray-cpu span:nth-child(2) { display: grid; gap: .18rem; }
+#firmware-xray .xray-cpu-icon { width: 2.25rem; height: 2.25rem; }
+#firmware-xray .xray-cpu code { color: #d2c7fd; font-size: .68rem; overflow-wrap: anywhere; }
+#firmware-xray .xray-endpoints { margin-top: .55rem; }
+#firmware-xray .xray-endpoints .xray-node { background: #142036; }
+#firmware-xray .xray-endpoints .xray-node[data-active=true] { background: #123247; }
+#firmware-xray .xray-return {
+  display: flex;
+  align-items: center;
+  gap: .4rem;
+  min-width: 0;
+  line-height: 1.14;
+  color: #bfd2eb;
+  padding: .3rem;
+}
+#firmware-xray .xray-return > span:first-child { color: var(--cyan); }
+#firmware-xray .xray-return > span:last-child { display: grid; gap: .25rem; }
+#firmware-xray .xray-event {
+  margin-top: .85rem;
+  border: 1px solid #354762;
+  border-radius: 8px;
+  background: #091322;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: .3rem .65rem;
+  padding: .52rem .65rem;
+}
+#firmware-xray .xray-event > span { color: #8ce8f0; font: 650 .68rem/1.4 var(--mono); }
+#firmware-xray .xray-event > strong { font-size: .83rem; line-height: 1.35; font-weight: 550; overflow-wrap: anywhere; min-width: 0; }
+#firmware-xray .xray-registers { border-left: 1px solid var(--xray-border); background: #101829; }
+#firmware-xray .xray-inspector-head { margin-bottom: .45rem; }
+#firmware-xray .xray-inspector-head .eyebrow { color: var(--xray-accent); }
+#firmware-xray .xray-register-tabs { margin: .3rem 0 .75rem; }
+#firmware-xray .xray-register-tabs button { padding-inline: .55rem; }
+#firmware-xray .xray-registers h3 { margin: 0 0 .5rem; font-size: 1.08rem; }
+#firmware-xray .xray-registers > p { color: #bec8dd; font-size: .87rem; line-height: 1.43; }
+#firmware-xray .xray-register-body { display: grid; gap: .45rem; margin-top: .7rem; }
+#firmware-xray .xray-register-row {
+  display: grid;
+  grid-template-columns: minmax(4.1rem, .7fr) minmax(0, 1.6fr);
+  align-items: baseline;
+  gap: .45rem;
+  min-width: 0;
+  border-bottom: 1px solid #2d3a53;
+  padding: .36rem 0;
+}
+#firmware-xray .xray-register-row dt { color: #aebbd8; font: 600 .68rem/1.4 var(--mono); }
+#firmware-xray .xray-register-row dd { margin: 0; color: #e0d7ff; font: 600 .75rem/1.4 var(--mono); overflow-wrap: anywhere; }
+#firmware-xray .xray-registers .xray-source { margin-top: .62rem; font-size: .77rem; overflow-wrap: anywhere; }
+#firmware-xray .xray-source code { color: #acf1f3; }
+#firmware-xray .xray-source-notes { margin-top: .25rem; font-size: .77rem; color: #c4cfe2; overflow-wrap: anywhere; }
+#firmware-xray .xray-source-notes summary { width: fit-content; padding-block: .3rem; text-decoration: underline; text-underline-offset: .19em; }
+#firmware-xray .xray-controls {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: .45rem;
+  border-bottom: 1px solid var(--xray-border);
+}
+#firmware-xray .xray-controls .btn { min-height: 44px; }
+#firmware-xray .xray-controls .btn[aria-disabled=true] { opacity: .52; cursor: default; }
+#firmware-xray .xray-controls .btn:not(.btn-primary)[aria-disabled=true]:hover { background: #111b2a; color: #e8effa; border-color: #35465d; }
+#firmware-xray .xray-controls .btn-primary[aria-disabled=true]:hover { background: var(--cyan); color: #071920; border-color: var(--cyan); }
+#firmware-xray .xray-speed { display: flex; align-items: center; gap: .4rem; color: var(--muted); font-size: .82rem; margin-inline-start: auto; }
+#firmware-xray .xray-speed select { min-height: 44px; }
+#firmware-xray .xray-trace-panel { border-top: 1px solid var(--xray-border); }
+#firmware-xray .xray-trace-title { margin-bottom: .6rem; }
+#firmware-xray .xray-trace-title h3 { font-size: 1.05rem; }
+#firmware-xray .xray-trace-panel ol { list-style: none; padding: 0; display: grid; gap: .2rem; }
+#firmware-xray .xray-trace-panel li {
+  display: grid;
+  grid-template-columns: 6.6rem 6.15rem minmax(0, 1fr);
+  align-items: baseline;
+  gap: .28rem .65rem;
+  padding: .33rem .4rem;
+  border-bottom: 1px solid #27354c;
+  font-size: .83rem;
+  line-height: 1.35;
+  min-width: 0;
+}
+#firmware-xray .xray-trace-panel li:first-child { background: #15243a; border-radius: 5px; }
+#firmware-xray .xray-trace-panel li > time,
+#firmware-xray .xray-trace-panel li > strong { color: #b5cee7; font: 600 .69rem/1.4 var(--mono); }
+#firmware-xray .xray-trace-panel li > strong { color: var(--cyan); }
+#firmware-xray .xray-trace-panel li > span { color: #d6e1f5; overflow-wrap: anywhere; }
+@media (max-width: 880px) {
+  #firmware-xray .xray-toolbar { grid-template-columns: minmax(0, 1fr) auto; }
+  #firmware-xray .xray-traces { grid-row: 2; grid-column: 1 / -1; }
+}
+@media (max-width: 690px) {
+  #firmware-xray .xray-heading,
+  #firmware-xray .xray-desk { grid-template-columns: minmax(0, 1fr); }
+  #firmware-xray .xray-heading { gap: .5rem; }
+  #firmware-xray .xray-heading .muted { justify-self: start; }
+  #firmware-xray .xray-registers { border-left: 0; border-top: 1px solid var(--xray-border); }
+  #firmware-xray .xray-trace-panel li { grid-template-columns: 6.6rem minmax(0, 1fr); }
+  #firmware-xray .xray-trace-panel li > span { grid-column: 1 / -1; }
+}
+@media (max-width: 420px) {
+  #firmware-xray .xray-link .xray-node + .xray-node::before { content: ''; }
+  #firmware-xray .xray-node strong,
+  #firmware-xray .xray-return strong { font-size: .77rem; }
+  #firmware-xray .xray-node small,
+  #firmware-xray .xray-return small { font-size: .57rem; }
+  #firmware-xray .xray-caption { line-height: 1.3; }
+  #firmware-xray .xray-cpu code { font-size: .6rem; }
+  #firmware-xray .xray-controls .btn { padding-inline: .56rem; }
+  #firmware-xray .xray-speed { margin-inline-start: 0; }
+}
+@media (prefers-reduced-motion: reduce) {
+  #firmware-xray .xray-node { transition: none; }
+  #firmware-xray .xray-spine i { animation: none !important; }
+  #firmware-xray .xray-node[data-active=true]::after { display: none; }
+}
 </style>
 <!-- Phoenix styles end -->
 </head>
@@ -1999,7 +2272,66 @@ body.mythic-tour-active::after{position:fixed;inset:0;content:"";pointer-events:
       <dl class="edu-fw-values"><div><dt>Last sample</dt><dd data-fw-temp>—</dd></div><div><dt>Board alarm</dt><dd data-fw-alarm>—</dd></div></dl>
     </aside>
   </div>
-<!-- Phoenix firmware start --><!-- Phoenix firmware end -->
+<!-- Phoenix firmware start -->
+<section id="firmware-xray" class="xray" aria-labelledby="xray-title">
+  <header class="xray-heading">
+    <div><p class="eyebrow">FIRMWARE X-RAY</p><h2 id="xray-title">Trace the execution.</h2></div>
+    <p class="muted">Follow a command through UART1 and the parser, or trace a sampled input back to the phone. The register views illustrate the firmware design.</p>
+  </header>
+  <div class="xray-console panel">
+    <div class="xray-toolbar">
+      <div class="xray-instrument"><span class="xray-instrument-mark" aria-hidden="true"><svg class="icon"><use href="#i-chip"/></svg></span><div><strong>TM4C123GH6PM</strong><p>SIMULATED EXECUTION</p></div></div>
+      <div class="xray-traces" role="group" aria-label="Execution trace"><button type="button" data-xray-scenario="lamp" aria-pressed="false">Lamp</button><button type="button" data-xray-scenario="plug" aria-pressed="false">Socket</button><button type="button" data-xray-scenario="door" aria-pressed="false">Door</button><button type="button" data-xray-scenario="temperature" aria-pressed="false">Temperature</button></div>
+      <div class="xray-clock"><span data-xray-clock>09:41:00.000</span><span data-xray-mode role="status">LIVE OBSERVATION</span></div>
+    </div>
+    <div class="xray-controls" aria-label="Firmware trace playback">
+      <button class="btn btn-primary" type="button" data-xray-action="play"><svg class="icon" aria-hidden="true"><use href="#i-play"/></svg><span>Play</span></button>
+      <button class="btn" type="button" data-xray-action="pause">Pause</button>
+      <button class="btn" type="button" data-xray-action="previous">← Step back</button>
+      <button class="btn" type="button" data-xray-action="next">Step forward →</button>
+      <button class="btn" type="button" data-xray-action="reset">Reset</button>
+      <label class="xray-speed">Speed<select id="xray-speed" aria-label="Firmware trace speed"><option value="0.5">0.5×</option><option value="1" selected>1×</option><option value="2">2×</option></select></label>
+    </div>
+    <div class="xray-desk">
+      <div class="xray-schematic">
+        <div class="xray-caption"><span>CONTROL AND TELEMETRY PATH</span><span>9600 BAUD · ASCII + LF</span></div>
+        <div class="xray-rail xray-link" aria-label="Bluetooth command ingress">
+          <button type="button" class="xray-node" data-xray-node="app" data-xray-inspect="phone" aria-pressed="false"><small>COMMAND / RECEIPT</small><strong>Phone App</strong></button>
+          <button type="button" class="xray-node" data-xray-node="bt" data-xray-inspect="transport" aria-pressed="false"><small>BLUETOOTH LINK</small><strong>HC-05</strong></button>
+          <button type="button" class="xray-node" data-xray-node="rx" data-xray-inspect="uart" aria-pressed="false"><small>PB0 / U1Rx</small><strong>UART1 RX</strong></button>
+        </div>
+        <div class="xray-spine" aria-hidden="true"><span></span><i></i><span></span></div>
+        <button type="button" class="xray-node xray-cpu" data-xray-node="cpu" data-xray-inspect="parser" aria-pressed="false"><span class="xray-cpu-icon" aria-hidden="true"><svg class="icon"><use href="#i-chip"/></svg></span><span><small>EMBEDDED C · FIRMWARE</small><strong>Command parser</strong></span><code data-xray-parser>Awaiting LF</code></button>
+        <div class="xray-spine" aria-hidden="true"><span></span><i></i><span></span></div>
+        <div class="xray-rail xray-peripherals" aria-label="Peripheral paths">
+          <button type="button" class="xray-node" data-xray-node="gpio" data-xray-inspect="gpio" aria-pressed="true"><small>PA2 / PA3 / PA4</small><strong>GPIO</strong></button>
+          <button type="button" class="xray-node" data-xray-node="adc" data-xray-inspect="adc" aria-pressed="false"><small>PE3 / AIN0</small><strong>ADC</strong></button>
+          <button type="button" class="xray-node" data-xray-node="tx" data-xray-inspect="uart" aria-pressed="false"><small>PB1 / U1Tx</small><strong>UART1 TX</strong></button>
+        </div>
+        <div class="xray-rail xray-endpoints" aria-label="Physical endpoints and return path">
+          <button type="button" class="xray-node" data-xray-node="device" data-xray-inspect="device" aria-pressed="false"><small>RELAY / DOOR SENSOR</small><strong>Physical I/O</strong></button>
+          <button type="button" class="xray-node" data-xray-node="compare" data-xray-inspect="compare" aria-pressed="false"><small>LM35 / THRESHOLD</small><strong>Sample &amp; compare</strong></button>
+          <div class="xray-return"><span aria-hidden="true">↳</span><span><strong>HC-05 → Phone</strong><small>ACK / TELEMETRY / STATUS</small></span></div>
+        </div>
+        <div class="xray-event"><span data-xray-stage>READY</span><strong data-xray-event>Waiting for a command or input change.</strong></div>
+      </div>
+      <aside class="xray-registers" aria-labelledby="xray-register-title">
+        <div class="xray-inspector-head"><span class="eyebrow">REGISTER INSPECTOR</span><span>CONCEPTUAL</span></div>
+        <div class="xray-register-tabs" role="group" aria-label="Inspect a firmware subsystem"><button type="button" data-xray-register="gpio" aria-pressed="true">GPIO</button><button type="button" data-xray-register="uart" aria-pressed="false">UART1</button><button type="button" data-xray-register="adc" aria-pressed="false">ADC</button><button type="button" data-xray-register="compare" aria-pressed="false">Compare</button></div>
+        <h3 id="xray-register-title" data-xray-inspector-title>GPIO data and configuration</h3>
+        <p data-xray-inspector-copy>Logical values are derived from the simulator.</p>
+        <div class="xray-register-body" data-xray-inspector-values></div>
+        <p class="xray-source" data-xray-inspector-source></p>
+        <details class="xray-source-notes"><summary>Source references</summary><p>Pin assignments and message framing come from <code>hardware/pin-mapping.md</code> and <code>docs/bluetooth-protocol.md</code>. The function names refer to <code>src/simulation.js</code>, included in the standalone viewer. Actual register values depend on the firmware implementation and board wiring.</p></details>
+      </aside>
+    </div>
+    <div class="xray-trace-panel">
+      <div class="xray-trace-title"><h3>Execution history</h3><span>SIMULATION CLOCK</span></div>
+      <ol data-xray-history aria-label="Recent firmware trace events"></ol>
+    </div>
+  </div>
+</section>
+<!-- Phoenix firmware end -->
 </section>
 
 
@@ -5612,6 +5944,328 @@ body.mythic-tour-active::after{position:fixed;inset:0;content:"";pointer-events:
       };
     },
   });
+})();
+
+(() => {
+  const root = document.getElementById('firmware-xray');
+  const sim = window.Sim;
+  if (!root || !sim) return;
+
+  const find = selector => root.querySelector(selector);
+  const list = selector => [...root.querySelectorAll(selector)];
+  const scenarioButtons = list('[data-xray-scenario]');
+  const nodeButtons = list('[data-xray-node]');
+  const registerButtons = list('[data-xray-register], [data-xray-inspect]');
+  const controls = Object.fromEntries(list('[data-xray-action]').map(button => [button.dataset.xrayAction, button]));
+  const knownScenarios = new Set(scenarioButtons.map(button => button.dataset.xrayScenario));
+  const schematic = find('.xray-schematic');
+  const history = find('[data-xray-history]');
+  const values = find('[data-xray-inspector-values]');
+  const time = find('[data-xray-clock]');
+  const mode = find('[data-xray-mode]');
+  const parser = find('[data-xray-parser]');
+  const stageReadout = find('[data-xray-stage]');
+  const eventReadout = find('[data-xray-event]');
+  const inspectorTitle = find('[data-xray-inspector-title]');
+  const inspectorCopy = find('[data-xray-inspector-copy]');
+  const inspectorSource = find('[data-xray-inspector-source]');
+  const playLabel = controls.play.querySelector('span');
+  const speed = find('#xray-speed');
+
+  const stageNames = {
+    idle: 'Ready', ready: 'Ready', boot: 'Boot', peripherals: 'Initialize', link: 'Link state',
+    app: 'Compose ASCII', bluetooth: 'Bluetooth', uart: 'UART1 RX', parse: 'Parse LF line',
+    gpio: 'GPIO', relay: 'Relay changes', load: 'Load state', adc: 'ADC sample',
+    compare: 'Compare', boardTx: 'UART1 TX', phoneRx: 'Phone RX', ack: 'Confirmed',
+    status: 'Status', blocked: 'Blocked', diagnostic: 'Rejected', local: 'Input changes',
+  };
+  const stageNodes = {
+    boot: ['cpu'], peripherals: ['rx', 'cpu', 'adc', 'gpio'], link: ['app', 'bt'],
+    app: ['app'], uart: ['bt', 'rx'], parse: ['rx', 'cpu'], relay: ['gpio', 'device'],
+    load: ['device'], adc: ['adc', 'cpu'], compare: ['adc', 'cpu', 'compare'],
+    boardTx: ['cpu', 'tx'], phoneRx: ['bt', 'app'], ack: ['app'], status: ['cpu', 'app'],
+    blocked: ['app'], diagnostic: ['cpu'],
+  };
+  const gpioNames = {
+    lamp: 'PA2 / lamp relay', plug: 'PA3 / plug relay', door: 'PA4 / door input',
+    temperature: 'PE3 / AIN0',
+  };
+  const switchState = value => value === null || value === undefined ? 'Unknown' : value ? 'On' : 'Off';
+  const temperature = value => value === null || value === undefined ? 'Unknown' : value.toFixed(1) + ' °C';
+  const doorState = value => value === null || value === undefined ? 'Unknown' : value ? 'Open' : 'Closed';
+  const stateName = record => record ? record.state.replaceAll('-', ' ') : 'Waiting';
+  const wireText = record => {
+    if (!record) return '—';
+    if (record.wire === false) return 'Conceptual fields or diagnostic';
+    return record.text.length > 34 ? record.text.slice(0, 34) + '…' : record.text + ' [LF]';
+  };
+
+  const views = {
+    gpio: {
+      title: 'GPIO DATA, DIR & DEN',
+      copy: 'DATA reflects the logical port state. DIR selects input or output. DEN enables the digital path. The values below represent roles and logical states.',
+      source: 'executeCommand() · toggleDoor()',
+      rows: state => [
+        ['DATA', state.initialized ? `PA2 ${switchState(state.lampRelay)} · PA3 ${switchState(state.plugRelay)} · PA4 ${doorState(state.doorOpen)}` : 'Controller off'],
+        ['DIR', 'PA2 output · PA3 output · PA4 input'],
+        ['DEN', 'PA2, PA3 and PA4 digital roles'],
+        ['Polarity', 'Relay drive and switch voltage depend on wiring'],
+      ],
+    },
+    uart: {
+      title: 'UART1 receive and transmit',
+      copy: 'The board collects ASCII characters through line feed. Its receive pin connects to the module’s transmit pin, and its transmit pin connects to the module’s receive pin.',
+      source: 'startCommand() · transmit()',
+      rows: state => [
+        ['RX wiring', 'HC-05 TXD → PB0 / U1Rx'],
+        ['TX wiring', 'PB1 / U1Tx → HC-05 RXD'],
+        ['Frame', '9600 baud · ASCII · LF delimiter'],
+        ['App attempt', wireText(state.outbound.at(-1)) + ' · ' + stateName(state.outbound.at(-1))],
+        ['Board output', wireText(state.inbound.at(-1)) + ' · ' + stateName(state.inbound.at(-1))],
+      ],
+    },
+    adc: {
+      title: 'ADC sample and conversion',
+      copy: 'The LM35 changes its output by about 10 mV per °C. This illustration assumes a 3.3 V reference and an ideal 12-bit conversion.',
+      source: 'sampleTemperature()',
+      rows: state => {
+        const mv = Math.round(state.measuredTemperature * 10);
+        const count = Math.round(Math.min(3300, Math.max(0, mv)) * 4095 / 3300);
+        return [
+          ['Input', 'LM35 → PE3 / AIN0'],
+          ['Nominal V', state.initialized ? mv + ' mV' : '—'],
+          ['Ideal count', state.initialized ? count + ' / 4095' : '—'],
+          ['Last sample', state.initialized ? temperature(state.measuredTemperature) : '—'],
+          ['Cadence', 'One sample per simulated second'],
+        ];
+      },
+    },
+    compare: {
+      title: 'Temperature threshold',
+      copy: 'The board activates the alarm above the configured limit and clears it at or below the limit. An ALARM line reports a change.',
+      source: 'sampleTemperature() · evaluateAlarm()',
+      rows: state => [
+        ['Condition', 'sample > limit'],
+        ['Board sample', state.initialized ? temperature(state.measuredTemperature) : '—'],
+        ['Board limit', state.limit + ' °C'],
+        ['Board alarm', state.initialized ? (state.alarm ? 'Active' : 'Clear') : 'Waiting'],
+        ['Phone alarm', state.app.alarm === null ? 'Unknown' : state.app.alarm ? 'Active' : 'Clear'],
+      ],
+    },
+    parser: {
+      title: 'Command parser and dispatch',
+      copy: 'Once UART1 receives a complete line, the parser validates a command before firmware touches a relay or limit. A valid LAMP:1 requests the PA2 relay path and receives ACK:LAMP:1 when delivery succeeds.',
+      source: 'parseCommand() · executeCommand() · acknowledge()',
+      rows: state => [
+        ['Frame ending', 'Line feed (LF)'],
+        ['Latest line', wireText(state.outbound.at(-1))],
+        ['Lifecycle', stateName(state.outbound.at(-1))],
+        ['Response', state.app.lastAck || 'No confirmation yet'],
+      ],
+    },
+    phone: {
+      title: 'Phone request and receipt',
+      copy: 'The app creates a line. It confirms the requested state after successful acknowledgment, and stamps each door event with its own receipt clock.',
+      source: 'send() · acknowledge() · toggleDoor() · sendStatus()',
+      rows: state => [
+        ['Latest ACK', state.app.lastAck || '—'],
+        ['Lamp relay', switchState(state.app.lampRelay)],
+        ['Last reported', temperature(state.app.temperature)],
+        ['Door receipt', state.history.length ? sim.formatClock(state.history.at(-1).time) : 'No door events'],
+        ['Status', state.app.fresh ? 'Current' : 'Stale or awaiting sync'],
+      ],
+    },
+    transport: {
+      title: 'HC-05 serial bridge',
+      copy: 'The link carries app commands toward UART1 and sends board messages back to the phone. Packets from an interrupted Bluetooth session cannot confirm a later session.',
+      source: 'setConnection() · startCommand() · transmit()',
+      rows: state => [
+        ['Link', state.connected ? 'Connected' : 'Disconnected'],
+        ['App → MCU', 'HC-05 TXD → PB0 / U1Rx'],
+        ['MCU → App', 'PB1 / U1Tx → HC-05 RXD'],
+        ['App status', state.app.fresh ? 'Current' : 'Stale or awaiting sync'],
+      ],
+    },
+    device: {
+      title: 'Outputs and physical indications',
+      copy: 'PA2 drives the lamp relay and PA3 drives the socket relay. The lamp stays lit whenever either parallel path is closed. The magnetic door switch changes the PA4 input.',
+      source: 'executeCommand() · toggleManual() · toggleDoor()',
+      rows: state => [
+        ['Lamp relay', switchState(state.lampRelay)],
+        ['Wall switch', state.manualClosed ? 'Closed' : 'Open'],
+        ['Lamp', state.actualLamp ? 'Illuminated' : 'Dark'],
+        ['Socket', state.plugPowered ? 'Powered' : 'Unpowered'],
+        ['Door', doorState(state.doorOpen)],
+      ],
+    },
+  };
+
+  let register = 'gpio';
+  let currentInspectorKey = '';
+  let previousState;
+  let previousActivity;
+  let traceKey = '';
+
+  function text(element, value) {
+    if (element.textContent !== value) element.textContent = value;
+  }
+
+  function setUnavailable(button, unavailable) {
+    const attribute = String(Boolean(unavailable));
+    if (button.getAttribute('aria-disabled') !== attribute) button.setAttribute('aria-disabled', attribute);
+  }
+
+  function relatedEvents(state, scenario) {
+    if (!scenario) return state.trace;
+    const kinds = scenario === 'door' ? ['door'] : scenario === 'temperature'
+      ? ['temperature', 'alarm', 'command', 'ack'] : ['command', 'ack'];
+    return state.trace.filter(event => kinds.includes(event.kind) || event.stage === 'idle' || event.kind === 'fault');
+  }
+
+  function activeNodes(event) {
+    switch (event?.stage) {
+      case 'bluetooth': return event.from === 'uart' ? ['tx', 'bt'] : ['app', 'bt'];
+      case 'gpio': return event.kind === 'door' ? ['device', 'gpio', 'cpu'] : ['cpu', 'gpio'];
+      case 'local': return event.kind === 'temperature' ? ['compare', 'adc'] : ['device'];
+      default: return stageNodes[event?.stage] ?? [];
+    }
+  }
+
+  function renderEvent(event, scenario) {
+    const rejected = event?.kind === 'fault' ? 'Diagnostic' : 'Ready';
+    const key = event?.stage === 'gpio' && event.kind === 'command' ? 'Validated → GPIO' : stageNames[event?.stage] ?? rejected;
+    const pin = event?.stage === 'gpio' && gpioNames[scenario] ? ' · ' + gpioNames[scenario] : '';
+    const active = activeNodes(event);
+    text(stageReadout, key.toUpperCase() + pin);
+    text(eventReadout, event?.text ?? 'Waiting for a command or input change.');
+    for (const button of nodeButtons) button.dataset.active = String(active.includes(button.dataset.xrayNode));
+    schematic.dataset.signal = active.length ? 'active' : 'idle';
+    const parseState = { uart: 'Reading bytes', parse: 'LF received', gpio: 'Dispatch', relay: 'Output applied', ack: 'Confirmed' };
+    text(parser, parseState[event?.stage] ?? 'Awaiting LF');
+  }
+
+  function renderHistory(events) {
+    const recent = events.slice(-5).reverse();
+    const key = recent.map(event => event.id).join(':');
+    if (traceKey === key) return;
+    traceKey = key;
+    const fragment = document.createDocumentFragment();
+    for (const event of recent) {
+      const row = document.createElement('li');
+      const stamp = document.createElement('time');
+      const label = document.createElement('strong');
+      const detail = document.createElement('span');
+      stamp.textContent = sim.formatClock(event.time);
+      label.textContent = stageNames[event.stage] ?? event.stage;
+      detail.textContent = event.text;
+      row.dataset.stage = event.stage;
+      row.append(stamp, label, detail);
+      fragment.append(row);
+    }
+    history.replaceChildren(fragment);
+  }
+
+  function renderInspector(state) {
+    const view = views[register];
+    const entries = view.rows(state);
+    const key = JSON.stringify([register, entries]);
+    if (key === currentInspectorKey) return;
+    const changedRegister = register !== inspectorTitle.dataset.register;
+    currentInspectorKey = key;
+    if (changedRegister) {
+      inspectorTitle.dataset.register = register;
+      text(inspectorTitle, view.title);
+      text(inspectorCopy, view.copy);
+      const source = document.createElement('code');
+      source.textContent = view.source;
+      inspectorSource.replaceChildren('Simulator source · ', source);
+      for (const button of registerButtons) {
+        button.setAttribute('aria-pressed', String((button.dataset.xrayRegister || button.dataset.xrayInspect) === register));
+      }
+    }
+    const rows = document.createElement('dl');
+    for (const [name, value] of entries) {
+      const row = document.createElement('div');
+      const title = document.createElement('dt');
+      const detail = document.createElement('dd');
+      row.className = 'xray-register-row';
+      title.textContent = name;
+      detail.textContent = value;
+      row.append(title, detail);
+      rows.append(row);
+    }
+    values.replaceChildren(rows);
+  }
+
+  function render(state) {
+    if (previousState !== state) {
+      previousState = state;
+      previousActivity = null;
+      currentInspectorKey = '';
+      traceKey = '';
+    }
+    const scenario = knownScenarios.has(state.scenario) ? state.scenario : null;
+    for (const button of scenarioButtons) {
+      const selected = button.dataset.xrayScenario === scenario;
+      if (button.getAttribute('aria-pressed') !== String(selected)) button.setAttribute('aria-pressed', String(selected));
+    }
+    text(time, sim.formatClock(state.clock));
+    text(mode, !scenario ? 'LIVE OBSERVATION' : state.finished ? 'REPLAY COMPLETE' : state.paused ? 'CLOCK PAUSED' : 'TRACE PLAYING');
+    text(playLabel, !scenario || state.step < 0 ? 'Play' : state.finished ? 'Replay' : state.paused ? 'Resume' : 'Playing');
+    setUnavailable(controls.play, scenario && !state.paused);
+    setUnavailable(controls.pause, !scenario || state.paused);
+    setUnavailable(controls.previous, !scenario || (state.step < 0 && state.clock === 0));
+    setUnavailable(controls.next, scenario && state.finished);
+    setUnavailable(controls.reset, !scenario);
+    if (speed.value !== String(state.speed)) speed.value = String(state.speed);
+
+    const events = relatedEvents(state, scenario);
+    const recent = events.at(-1) ?? state.activity;
+    if (recent !== previousActivity) {
+      previousActivity = recent;
+      renderEvent(recent, scenario);
+    }
+    renderHistory(events);
+    renderInspector(state);
+  }
+
+  function ensureScenario() {
+    if (!knownScenarios.has(sim.state.scenario)) sim.selectScenario('lamp');
+  }
+
+  function stepTrace(advance, fallback) {
+    if (!advance) {
+      fallback();
+      return;
+    }
+    const eventId = () => relatedEvents(sim.state, sim.state.scenario).at(-1)?.id;
+    const original = eventId();
+    do {
+      const { clock, step } = sim.state;
+      advance();
+      if (sim.state.clock === clock && sim.state.step === step) break;
+    } while (!sim.state.finished && eventId() === original);
+  }
+
+  for (const button of scenarioButtons) button.addEventListener('click', () => sim.selectScenario(button.dataset.xrayScenario));
+  for (const button of registerButtons) button.addEventListener('click', () => {
+    register = button.dataset.xrayRegister || button.dataset.xrayInspect;
+    renderInspector(sim.state);
+  });
+  const actions = {
+    play() { ensureScenario(); sim.play(); },
+    pause() { sim.pause(); },
+    previous() { stepTrace(sim.previousEvent, sim.previous); },
+    next() { ensureScenario(); stepTrace(sim.stepEvent, sim.next); },
+    reset() { sim.resetScenario(); },
+  };
+  for (const [action, run] of Object.entries(actions)) {
+    controls[action].addEventListener('click', () => {
+      if (controls[action].getAttribute('aria-disabled') !== 'true') run();
+    });
+  }
+  speed.addEventListener('change', () => sim.setSpeed(Number(speed.value)));
+  sim.subscribe(render);
 })();
 </script>
 <!-- Phoenix scripts end -->

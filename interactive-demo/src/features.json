@@ -1,4 +1,4 @@
 {
-  "enabled": ["room"],
+  "enabled": ["room", "firmware"],
   "simulation": false
 }
