@@ -1,0 +1,37 @@
+
+> cse322-mythic-browser-tests@1.0.0 test
+> playwright test
+
+
+Running 26 tests using 1 worker
+
+(node:24632) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ok  1 tests\p0.spec.mjs:75:3 › Desktop acceptance › Gate 0 offline, retained sections, simulation label, and keyboard controls (2.1s)
+  ok  2 tests\p0.spec.mjs:123:3 › Desktop acceptance › Gate 0 retained room, phone and palette use the authoritative Sim state (1.8s)
+  ok  3 tests\p0.spec.mjs:135:3 › Desktop acceptance › F01 stages LAMP:1 and confirms exactly one ACK (1.4s)
+  ok  4 tests\p0.spec.mjs:149:3 › Desktop acceptance › F02 opens the relay while the parallel manual contact keeps the lamp lit (2.4s)
+  ok  5 tests\p0.spec.mjs:162:3 › Desktop acceptance › F03 de-energizes the plug on PLUG:0 (2.0s)
+  ok  6 tests\p0.spec.mjs:173:3 › Desktop acceptance › F04 stamps both door events on the phone at receipt time (1.5s)
+  ok  7 tests\p0.spec.mjs:191:3 › Desktop acceptance › F05 alarms at 34 and clears at equality with the 30 °C limit (2.1s)
+  ok  8 tests\p0.spec.mjs:207:3 › Desktop acceptance › F06 emits and receives TEMP every virtual second (1.7s)
+  ok  9 tests\p0.spec.mjs:218:3 › Desktop acceptance › F07 renders the five conceptual STATUS fields without a wire message (1.4s)
+  ok 10 tests\p0.spec.mjs:230:3 › Desktop acceptance › F08 blocks offline commands and drops ACKs interrupted by disconnect (2.2s)
+  ok 11 tests\p0.spec.mjs:246:3 › Desktop acceptance › F09 keeps phone state stale until the new session receives STATUS (2.8s)
+  ok 12 tests\p0.spec.mjs:260:3 › Desktop acceptance › F09 keeps the latest temperature and alarm when a STATUS overlaps telemetry (1.9s)
+  ok 13 tests\p0.spec.mjs:276:3 › Desktop acceptance › F09 does not replay a door edge across link sessions before its TX (1.4s)
+  ok 14 tests\p0.spec.mjs:284:3 › Desktop acceptance › F09 does not replay a delayed alarm when the link reconnects before TX (1.5s)
+  ok 15 tests\p0.spec.mjs:294:3 › Desktop acceptance › F09 logs old door edges without undoing the newer STATUS door state (2.1s)
+  ok 16 tests\p0.spec.mjs:311:3 › Desktop acceptance › F10 pauses, resumes, seeks and resets without orphaned simulation tasks (4.4s)
+  ok 17 tests\p0.spec.mjs:338:3 › Desktop acceptance › F10 clears old cockpit trace and permits the same alarm on replay (2.0s)
+  ok 18 tests\p0.spec.mjs:353:3 › Desktop acceptance › F11 0.5× and 2× scale the clock with identical logical ordering (5.0s)
+  ok 19 tests\p0.spec.mjs:374:3 › Desktop acceptance › F12 navigation during live playback yields the same trace and synchronized return view (5.8s)
+  ok 20 tests\p0.spec.mjs:400:3 › Desktop acceptance › Protocol lab rejects malformed and non-integer lines without an ACK (2.2s)
+  ok 21 tests\p0.spec.mjs:422:5 › Layout 1440×900 › Screenshot evidence and offline responsive smoke (1.8s)
+  ok 22 tests\p0.spec.mjs:422:5 › Layout 1366×768 › Screenshot evidence and offline responsive smoke (1.7s)
+  ok 23 tests\p0.spec.mjs:422:5 › Layout 390×844 › Screenshot evidence and offline responsive smoke (1.5s)
+  ok 24 tests\p0.spec.mjs:434:7 › Layout 390×844 › Touch controls reach the palette and state changes under reduced motion (1.5s)
+  ok 25 tests\p0.spec.mjs:422:5 › Layout 360×740 › Screenshot evidence and offline responsive smoke (1.0s)
+  ok 26 tests\p0.spec.mjs:434:7 › Layout 360×740 › Touch controls reach the palette and state changes under reduced motion (1.4s)
+
+  26 passed (58.9s)

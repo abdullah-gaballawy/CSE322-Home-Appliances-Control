@@ -1,0 +1,103 @@
+Targeted regression checks against the imported ZIP entry
+Browser: Microsoft Edge 157.0.4341.60, offline
+Playwright: 1.62.1
+
+FAILED — Desktop acceptance › F09 keeps the latest temperature and alarm when a STATUS overlaps telemetry
+Error: expect(received).toMatchObject(expected)
+
+- Expected  - 2
++ Received  + 2
+
+  Object {
+    "alarm": true,
+    "app": Object {
+-     "alarm": true,
++     "alarm": false,
+      "fresh": true,
+      "temperature": 34,
+    },
+    "measuredTemperature": 34,
+    "status": Object {
+-     "alarm": true,
+
+FAILED — Desktop acceptance › F09 does not replay a door edge across link sessions before its TX
+Error: expect(received).toMatchObject(expected)
+
+- Expected  - 2
++ Received  + 8
+
+  Object {
+    "app": Object {
+-     "doorOpen": false,
++     "doorOpen": true,
+      "fresh": false,
+    },
+    "doorOpen": true,
+-   "history": Array [],
++   "history": Array [
++     Object {
++       "id": 10,
+
+FAILED — Desktop acceptance › F09 does not replay a delayed alarm when the link reconnects before TX
+Error: expect(received).toEqual(expected) // deep equality
+
+- Expected  -  1
++ Received  + 18
+
+- Array []
++ Array [
++   Object {
++     "detail": "Temperature exceeds the configured limit.",
++     "id": 8,
++     "kind": "alarm",
++     "path": Array [
++       "firmware",
++       "uart",
++       "bt",
++       "app",
+
+FAILED — Desktop acceptance › F09 logs old door edges without undoing the newer STATUS door state
+Error: expect(received).toBe(expected) // Object.is equality
+
+Expected: false
+Received: true
+
+FAILED — Desktop acceptance › F10 clears old cockpit trace and permits the same alarm on replay
+Error: expect(locator).toContainText(expected) failed
+
+Locator: locator('#mythic-events')
+Expected substring: "Controller is off"
+Received string:    "09:41:00Controller ready. Select a device or send a command."
+Timeout: 5000ms
+
+Call log:
+  - Expect "toContainText" with timeout 5000ms
+  - waiting for locator('#mythic-events')
+    14 × locator resolved to <ol aria-live="off" id="mythic-events" class="mythic-events">…</ol>
+       - unexpected value "09:41:00Controller ready. Select a device or send a command."
+
+FAILED — Desktop acceptance › F11 0.5× and 2× scale the clock with identical logical ordering
+TimeoutError: locator.selectOption: Timeout 8000ms exceeded.
+Call log:
+  - waiting for locator('#scenario-speed')
+    - locator resolved to <select id="scenario-speed">…</select>
+  - attempting select option action
+    2 × waiting for element to be visible and enabled
+      - did not find some options
+    - retrying select option action
+    - waiting 20ms
+    2 × waiting for element to be visible and enabled
+      - did not find some options
+    - retrying select option action
+      - waiting 100ms
+    15 × waiting for element to be visible and enabled
+       - did not find some options
+     - retrying select option action
+
+FAILED — Layout 360×740 › Screenshot evidence and offline responsive smoke
+Error: expect(received).toBe(expected) // Object.is equality
+
+Expected: 360
+Received: 366
+
+Passed: 0; failed: 7; flaky: 0; duration: 38.4s

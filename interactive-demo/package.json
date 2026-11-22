@@ -1,0 +1,12 @@
+{
+  "name": "cse322-mythic-browser-tests",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "test": "playwright test",
+    "test:screenshots": "playwright test --grep 'Screenshot evidence'"
+  },
+  "devDependencies": {
+    "@playwright/test": "1.62.1"
+  }
+}

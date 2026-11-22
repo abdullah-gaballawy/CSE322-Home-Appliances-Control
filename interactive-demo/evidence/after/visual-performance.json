@@ -1,0 +1,412 @@
+{
+  "source": "index.html",
+  "sourceSha256": "91785bd2a48d7cf792e499e2d6ca20c636462e405855b5e9bb915ab06290d490",
+  "browser": "157.0.4341.60",
+  "browserExecutable": "msedge.exe",
+  "machine": {
+    "os": "Windows_NT",
+    "release": "10.0.26200",
+    "cpu": "13th Gen Intel(R) Core(TM) i7-1355U",
+    "logicalCores": 12
+  },
+  "layouts": {
+    "desktop": {
+      "effectiveViewport": [
+        1440,
+        900
+      ],
+      "expectedViewport": [
+        1440,
+        900
+      ],
+      "clientWidth": 1440,
+      "pageWidth": 1440,
+      "mastDemoOverflowPixels": 0,
+      "clipped": [],
+      "overlapping": [],
+      "targets": {
+        ".mythic-action": [
+          44,
+          44,
+          44,
+          44,
+          44
+        ],
+        ".mythic-node": [
+          74,
+          74,
+          74,
+          74,
+          74,
+          74,
+          106
+        ],
+        ".phone-tabs button": [
+          38,
+          38
+        ],
+        ".mast-demo": [
+          36
+        ],
+        "#mobile-nav summary": [
+          36
+        ],
+        ".room-hotspot": [
+          44,
+          44,
+          44
+        ]
+      },
+      "animations": {
+        ".mythic-sweep": {
+          "name": "none",
+          "duration": "0s",
+          "iterations": "1"
+        },
+        ".mythic-pulse": {
+          "name": "none",
+          "duration": "0s",
+          "iterations": "1"
+        },
+        ".mythic-circuit-svg path.live": {
+          "name": "none",
+          "duration": "0s",
+          "iterations": "1"
+        },
+        ".hero-packets": {
+          "name": "hero-packets",
+          "duration": "1e-05s",
+          "iterations": "1"
+        }
+      },
+      "skipLinkFocused": true,
+      "paletteKeyboard": {
+        "opened": true,
+        "focused": true,
+        "visibleOutline": true,
+        "activeDescendant": "mythic-option-0"
+      },
+      "tourKeyboard": {
+        "started": true,
+        "focusedControl": "mythic-tour",
+        "escapeCloses": true,
+        "restoredFocus": true
+      },
+      "errors": [],
+      "externalRequests": []
+    },
+    "laptop": {
+      "effectiveViewport": [
+        1366,
+        768
+      ],
+      "expectedViewport": [
+        1366,
+        768
+      ],
+      "clientWidth": 1366,
+      "pageWidth": 1366,
+      "mastDemoOverflowPixels": 0,
+      "clipped": [],
+      "overlapping": [],
+      "targets": {
+        ".mythic-action": [
+          44,
+          44,
+          44,
+          44,
+          44
+        ],
+        ".mythic-node": [
+          74,
+          74,
+          74,
+          74,
+          74,
+          74,
+          106
+        ],
+        ".phone-tabs button": [
+          38,
+          38
+        ],
+        ".mast-demo": [
+          36
+        ],
+        "#mobile-nav summary": [
+          36
+        ],
+        ".room-hotspot": [
+          44,
+          44,
+          44
+        ]
+      },
+      "animations": {
+        ".mythic-sweep": {
+          "name": "none",
+          "duration": "0s",
+          "iterations": "1"
+        },
+        ".mythic-pulse": {
+          "name": "none",
+          "duration": "0s",
+          "iterations": "1"
+        },
+        ".mythic-circuit-svg path.live": {
+          "name": "none",
+          "duration": "0s",
+          "iterations": "1"
+        },
+        ".hero-packets": {
+          "name": "hero-packets",
+          "duration": "1e-05s",
+          "iterations": "1"
+        }
+      },
+      "skipLinkFocused": true,
+      "paletteKeyboard": {
+        "opened": true,
+        "focused": true,
+        "visibleOutline": true,
+        "activeDescendant": "mythic-option-0"
+      },
+      "tourKeyboard": {
+        "started": true,
+        "focusedControl": "mythic-tour",
+        "escapeCloses": true,
+        "restoredFocus": true
+      },
+      "errors": [],
+      "externalRequests": []
+    },
+    "mobile": {
+      "effectiveViewport": [
+        390,
+        844
+      ],
+      "expectedViewport": [
+        390,
+        844
+      ],
+      "clientWidth": 390,
+      "pageWidth": 390,
+      "mastDemoOverflowPixels": 0,
+      "clipped": [],
+      "overlapping": [],
+      "targets": {
+        ".mythic-action": [
+          44,
+          44,
+          44,
+          44,
+          44
+        ],
+        ".mythic-node": [
+          63,
+          63,
+          63,
+          63,
+          63,
+          63,
+          94
+        ],
+        ".phone-tabs button": [
+          38,
+          38
+        ],
+        ".mast-demo": [
+          33
+        ],
+        "#mobile-nav summary": [
+          32
+        ],
+        ".room-hotspot": [
+          44,
+          44,
+          44
+        ]
+      },
+      "animations": {
+        ".mythic-sweep": {
+          "name": "none",
+          "duration": "0s",
+          "iterations": "1"
+        },
+        ".mythic-pulse": {
+          "name": "none",
+          "duration": "0s",
+          "iterations": "1"
+        },
+        ".mythic-circuit-svg path.live": {
+          "name": "none",
+          "duration": "0s",
+          "iterations": "1"
+        },
+        ".hero-packets": {
+          "name": "hero-packets",
+          "duration": "1e-05s",
+          "iterations": "1"
+        }
+      },
+      "touchDoorOperational": true,
+      "menuOpenWidth": 390,
+      "touchPaletteButton": true,
+      "touchPaletteOperational": true,
+      "errors": [],
+      "externalRequests": []
+    },
+    "smallMobile": {
+      "effectiveViewport": [
+        360,
+        740
+      ],
+      "expectedViewport": [
+        360,
+        740
+      ],
+      "clientWidth": 360,
+      "pageWidth": 360,
+      "mastDemoOverflowPixels": 0,
+      "clipped": [],
+      "overlapping": [],
+      "targets": {
+        ".mythic-action": [
+          44,
+          44,
+          44,
+          44,
+          44
+        ],
+        ".mythic-node": [
+          63,
+          63,
+          63,
+          63,
+          63,
+          63,
+          94
+        ],
+        ".phone-tabs button": [
+          38,
+          38
+        ],
+        ".mast-demo": [
+          33
+        ],
+        "#mobile-nav summary": [
+          32
+        ],
+        ".room-hotspot": [
+          44,
+          44,
+          44
+        ]
+      },
+      "animations": {
+        ".mythic-sweep": {
+          "name": "none",
+          "duration": "0s",
+          "iterations": "1"
+        },
+        ".mythic-pulse": {
+          "name": "none",
+          "duration": "0s",
+          "iterations": "1"
+        },
+        ".mythic-circuit-svg path.live": {
+          "name": "none",
+          "duration": "0s",
+          "iterations": "1"
+        },
+        ".hero-packets": {
+          "name": "hero-packets",
+          "duration": "1e-05s",
+          "iterations": "1"
+        }
+      },
+      "touchDoorOperational": true,
+      "menuOpenWidth": 360,
+      "touchPaletteButton": true,
+      "touchPaletteOperational": true,
+      "errors": [],
+      "externalRequests": []
+    }
+  },
+  "performance": {
+    "desktop": {
+      "sampleDescription": "Three consecutive 2 s requestAnimationFrame samples after starting the full scenario, focused headless browser, default motion, no CPU throttling. Heap is used V8 heap from CDP (not process memory). Touch shape is desktop emulation, not a physical phone.",
+      "before": {
+        "heapMiB": 2.01,
+        "domNodes": 4007
+      },
+      "records": [
+        {
+          "samples": 109,
+          "fps": 54.5,
+          "p95FrameMs": 33.3,
+          "longestFrameMs": 66.9,
+          "scenarioClock": 2067,
+          "heapMiB": 1.62,
+          "domNodes": 4625
+        },
+        {
+          "samples": 116,
+          "fps": 57.99,
+          "p95FrameMs": 17.5,
+          "longestFrameMs": 33.4,
+          "scenarioClock": 4095,
+          "heapMiB": 1.54,
+          "domNodes": 7591
+        },
+        {
+          "samples": 120,
+          "fps": 59.51,
+          "p95FrameMs": 17.1,
+          "longestFrameMs": 33.3,
+          "scenarioClock": 6127,
+          "heapMiB": 2.03,
+          "domNodes": 9142
+        }
+      ],
+      "meanFps": 57.33
+    },
+    "mobile": {
+      "sampleDescription": "Three consecutive 2 s requestAnimationFrame samples after starting the full scenario, focused headless browser, default motion, no CPU throttling. Heap is used V8 heap from CDP (not process memory). Touch shape is desktop emulation, not a physical phone.",
+      "before": {
+        "heapMiB": 2.04,
+        "domNodes": 4007
+      },
+      "records": [
+        {
+          "samples": 117,
+          "fps": 58.5,
+          "p95FrameMs": 17,
+          "longestFrameMs": 50,
+          "scenarioClock": 2019,
+          "heapMiB": 1.62,
+          "domNodes": 4488
+        },
+        {
+          "samples": 121,
+          "fps": 60.01,
+          "p95FrameMs": 16.9,
+          "longestFrameMs": 17.7,
+          "scenarioClock": 4049,
+          "heapMiB": 1.71,
+          "domNodes": 5589
+        },
+        {
+          "samples": 120,
+          "fps": 60,
+          "p95FrameMs": 16.9,
+          "longestFrameMs": 17.6,
+          "scenarioClock": 6056,
+          "heapMiB": 1.89,
+          "domNodes": 7989
+        }
+      ],
+      "meanFps": 59.5
+    }
+  }
+}
