@@ -1,4 +1,4 @@
 {
-  "enabled": [],
+  "enabled": ["room"],
   "simulation": false
 }

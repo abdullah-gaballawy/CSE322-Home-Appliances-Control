@@ -1,0 +1,324 @@
+#phoenix-room {
+  --room-border:#29384d;
+  --room-bg:#0a131f;
+  --room-text:#d8e6f3;
+  margin-bottom:16px;
+}
+#phoenix-room .phoenix-room-switcher {
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:12px;
+  padding:9px 10px 9px 17px;
+  border:1px solid var(--room-border);
+  border-radius:12px;
+  background:linear-gradient(115deg,#121f2e,#0c1523 62%);
+}
+#phoenix-room .phoenix-room-switcher>div:first-child {
+  display:flex;
+  align-items:center;
+  gap:13px;
+}
+#phoenix-room .phoenix-room-annotation {
+  color:#9bb7cb;
+  font:600 .66rem/1.35 var(--mono);
+  letter-spacing:.12em;
+}
+#phoenix-room .phoenix-room-view-label {
+  color:var(--room-text);
+  font-size:.94rem;
+  font-weight:600;
+}
+#phoenix-room .phoenix-room-modes {
+  display:flex;
+  gap:4px;
+  background:#08111d;
+  border:1px solid #24374c;
+  border-radius:8px;
+  padding:3px;
+}
+#phoenix-room button {
+  color:#cedce9;
+  border:1px solid transparent;
+  background:transparent;
+  border-radius:6px;
+  font-size:.8rem;
+  font-weight:560;
+  min-height:44px;
+}
+#phoenix-room .phoenix-room-modes button {
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  gap:7px;
+  padding:5px 11px;
+  white-space:nowrap;
+}
+#phoenix-room button:hover {
+  color:#ecfaff;
+  background:#172c3e;
+}
+#phoenix-room button[aria-pressed="true"] {
+  background:#15333f;
+  border-color:#366071;
+  color:#b4f1f7;
+}
+#phoenix-room button[aria-disabled="true"] {
+  color:#98a9ba;
+}
+#phoenix-room .phoenix-room-message {
+  margin-top:8px;
+  padding:9px 11px;
+  border:1px solid #344557;
+  border-radius:8px;
+  font-size:.84rem;
+  color:#ccdbea;
+  background:#101c2a;
+}
+#phoenix-room .phoenix-room-layout {
+  display:grid;
+  grid-template-columns:minmax(0,2.55fr) minmax(255px,1fr);
+  gap:13px;
+  margin-top:10px;
+}
+#phoenix-room .phoenix-room-scene,
+#phoenix-room .phoenix-room-inspector {
+  min-width:0;
+  overflow:hidden;
+  border:1px solid var(--room-border);
+  border-radius:13px;
+  background:var(--room-bg);
+}
+#phoenix-room .phoenix-room-scene {
+  display:grid;
+  grid-template-rows:1fr auto;
+}
+#phoenix-room .phoenix-room-stage {
+  position:relative;
+  min-width:0;
+  min-height:470px;
+  overflow:hidden;
+  background:
+    linear-gradient(#74acc215 1px,transparent 1px),
+    linear-gradient(90deg,#74acc215 1px,transparent 1px),
+    radial-gradient(ellipse at 47% 45%,#233a4a,#10202c 64%,#0a1420);
+  background-size:32px 32px,32px 32px,100% 100%;
+}
+#phoenix-room .phoenix-room-stage:focus-visible {
+  outline-offset:-3px;
+}
+#phoenix-room canvas {
+  position:absolute;
+  inset:0;
+  height:100%;
+  width:100%;
+  touch-action:none;
+  cursor:grab;
+}
+#phoenix-room canvas:active {cursor:grabbing}
+#phoenix-room .phoenix-room-stage-head {
+  position:absolute;
+  inset:15px 16px auto;
+  display:flex;
+  justify-content:space-between;
+  gap:8px;
+  pointer-events:none;
+}
+#phoenix-room .phoenix-room-stage-head span {
+  white-space:nowrap;
+}
+#phoenix-room .phoenix-room-stage-head i {
+  display:inline-block;
+  width:6px;
+  height:6px;
+  border-radius:100%;
+  margin-right:5px;
+  background:#79e6d5;
+  box-shadow:0 0 10px #79e6d588;
+  vertical-align:.1em;
+}
+#phoenix-room .phoenix-room-hotspots {
+  position:absolute;
+  inset:0;
+  pointer-events:none;
+}
+#phoenix-room .phoenix-room-hotspots button {
+  position:absolute;
+  width:44px;
+  height:44px;
+  transform:translate(-50%,-50%);
+  pointer-events:auto;
+  background:transparent;
+  border:0;
+}
+#phoenix-room .phoenix-room-hotspots button::before {
+  content:"";
+  position:absolute;
+  top:50%;
+  left:50%;
+  transform:translate(-50%,-50%);
+  width:12px;
+  height:12px;
+  border:1px solid #b6e8ee;
+  border-radius:50%;
+  background:#142f40;
+  box-shadow:0 0 0 3px #11222f9e;
+}
+#phoenix-room .phoenix-room-hotspots button[aria-pressed="true"]::before {
+  background:#a5f2ed;
+  box-shadow:0 0 0 4px #203b48,0 0 15px #6cf5e19c;
+}
+#phoenix-room .phoenix-room-point span {
+  position:absolute;
+  top:100%;
+  left:50%;
+  transform:translate(-50%,-8px);
+  width:max-content;
+  max-width:100px;
+  padding:3px 6px;
+  border:1px solid #416177;
+  border-radius:5px;
+  background:#0a1625f2;
+  color:#dcecf5;
+  font:600 .65rem/1.2 var(--mono);
+  pointer-events:none;
+  opacity:0;
+}
+#phoenix-room .phoenix-room-point[aria-pressed="true"] span,
+#phoenix-room .phoenix-room-point:focus-visible span,
+#phoenix-room .phoenix-room-point:hover span {
+  opacity:1;
+}
+#phoenix-room .phoenix-room-camera {
+  position:absolute;
+  right:13px;
+  bottom:13px;
+  display:flex;
+  gap:4px;
+  padding:4px;
+  border:1px solid #3a5265;
+  border-radius:8px;
+  background:#0b1826ed;
+}
+#phoenix-room .phoenix-room-camera button {
+  min-width:44px;
+  border:1px solid #273d50;
+  padding:0 8px;
+  font:600 .8rem var(--mono);
+}
+#phoenix-room-camera-help {
+  margin:0;
+  padding:10px 14px;
+  border-top:1px solid var(--room-border);
+  color:var(--muted);
+  font-size:.76rem;
+}
+#phoenix-room .phoenix-room-inspector {
+  padding:15px;
+  background:linear-gradient(152deg,#122031,#0b1421 70%);
+}
+#phoenix-room .phoenix-room-options {
+  display:flex;
+  flex-wrap:wrap;
+  gap:5px;
+  margin-top:9px;
+}
+#phoenix-room .phoenix-room-options button {
+  padding:2px 8px;
+  border:1px solid #304459;
+}
+#phoenix-room .phoenix-room-inspect-content {
+  margin:14px 0 12px;
+  padding:11px 0;
+  border-block:1px solid #29384b;
+}
+#phoenix-room .phoenix-room-pin {
+  color:#9ee5ec;
+  font:600 .64rem/1.35 var(--mono);
+  letter-spacing:.08em;
+}
+#phoenix-room-component {
+  margin:5px 0;
+  color:#f0f6fd;
+}
+#phoenix-room-description {
+  color:#b6c8d8;
+  font-size:.84rem;
+  min-height:3.7em;
+}
+#phoenix-room-trace {
+  display:inline-flex;
+  align-items:center;
+  gap:5px;
+  min-height:34px;
+  color:#85e0ec;
+  font-size:.76rem;
+  font-weight:600;
+}
+#phoenix-room-trace:hover {text-decoration:underline}
+#phoenix-room .phoenix-room-live {
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:8px;
+  margin-bottom:9px;
+}
+#phoenix-room .phoenix-room-live>div {
+  display:grid;
+  gap:2px;
+  min-width:0;
+  padding:7px 8px;
+  border:1px solid #273c4f;
+  border-radius:7px;
+  background:#0b1825;
+}
+#phoenix-room .phoenix-room-live span {
+  font:600 .65rem/1.3 var(--mono);
+  color:#9ab2c7;
+}
+#phoenix-room .phoenix-room-live strong {
+  font:640 .98rem/1.5 var(--mono);
+  color:#b1e9f0;
+}
+#phoenix-room[data-alarm="true"] #phoenix-room-alarm {color:#ff9b9b}
+#phoenix-room .phoenix-room-actions {
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:6px;
+}
+#phoenix-room .phoenix-room-actions button {
+  display:grid;
+  align-content:center;
+  text-align:left;
+  padding:5px 8px;
+  border:1px solid #2e4356;
+  line-height:1.35;
+}
+#phoenix-room .phoenix-room-actions strong {
+  color:#a4d8e2;
+  font:600 .68rem/1.4 var(--mono);
+}
+#phoenix-room .phoenix-room-phone {
+  margin:8px 0 0;
+  color:#aebfd0;
+  font-size:.76rem;
+  overflow-wrap:anywhere;
+}
+@media (max-width:840px) {
+  #phoenix-room .phoenix-room-layout {grid-template-columns:1fr}
+  #phoenix-room .phoenix-room-stage {min-height:clamp(345px,62vw,470px)}
+  #phoenix-room .phoenix-room-inspector {display:grid;grid-template-columns:1fr 1fr;gap:12px}
+  #phoenix-room .phoenix-room-inspect-content {margin:0;padding:0;border:0}
+  #phoenix-room .phoenix-room-phone {grid-column:1/-1}
+}
+@media (max-width:525px) {
+  #phoenix-room .phoenix-room-switcher {align-items:stretch;flex-direction:column;padding:9px}
+  #phoenix-room .phoenix-room-switcher>div:first-child {justify-content:space-between;padding:2px 4px}
+  #phoenix-room .phoenix-room-modes button {flex:1}
+  #phoenix-room .phoenix-room-stage {min-height:345px}
+  #phoenix-room .phoenix-room-stage-head {inset:10px 10px auto}
+  #phoenix-room .phoenix-room-camera {right:7px;bottom:7px}
+  #phoenix-room .phoenix-room-inspector {grid-template-columns:1fr}
+  #phoenix-room .phoenix-room-inspect-content {border-block:1px solid #29384b;padding:8px 0}
+  #phoenix-room-description {min-height:initial}
+  #phoenix-room .phoenix-room-live {margin-bottom:0}
+}
