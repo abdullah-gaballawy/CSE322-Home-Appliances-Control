@@ -1,14 +1,17 @@
-# Mobile application
+# Android application
 
-**Status:** not yet implemented. The Android Studio project will be created under `android/` after the baseline firmware and protocol contract are checked.
+## Original supplied APK
 
-Proposed stack: native Android Kotlin, Bluetooth Classic SPP communication with HC-05. Validate permissions and Android OS version against the actual test phone.
+Download the repository and run this from its root (Python 3.10+):
 
-Screens / responsibilities:
-- Bluetooth connection and truthful connected/acknowledged states
-- Lamp relay and plug relay commands
-- Door state and door opening/closing event list timestamped using **phone clock**
-- Temperature updated from board telemetry once per second
-- Whole-number limit setting and alert indicators
+```sh
+python mobile-app/apk/assemble.py
+```
 
-The interactive HTML under `interactive-demo/` is educational and does **not** replace the required mobile app.
+The script verifies each stored segment and restores the exact original signed file at `mobile-app/apk/app-release.apk`. The [SHA-256 manifest](apk/manifest.json) records its original checksum. Transfer the resulting APK to an Android device you control or use Android platform-tools to install it. The segmented representation accommodates the repository upload path's per-request file size constraint.
+
+Pair the HC-05 first in Android settings, disable the Virtual Hardware Simulator, connect to the paired device and request status. Use the original APK for the prototype demonstration.
+
+## Editable project
+
+[flutter/](flutter/) contains the reconstructed Flutter/Dart and native Android Java sources, Gradle configuration, resources and tests. It uses a separate Android application ID. This editable project is compatible with the firmware's text protocol, including manual override. See its [build instructions](flutter/README.md). Prior emulator/build checks were performed on that reconstructed project; physical Bluetooth and appliance integration require hardware acceptance.

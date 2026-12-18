@@ -1,8 +1,12 @@
-# Verification
+# Validation
 
-Test cases are specified in [test-cases.md](test-cases.md).
+Host-side C logic tests use simulated GPIO register values, temperature samples and UART output to exercise the actual firmware's functions. The generated UART fixture is used by the Flutter protocol tests.
 
-`firmware-unit/`: portable parser/state-logic unit tests after firmware exists.
-`integration/`: repeatable host-device test scripts and evidence after hardware exists.
+From the repository root:
+```sh
+python tests/firmware-unit/check_firmware.py
+```
 
-**Current status:** no automated firmware or board tests have run. Placeholder folders are not passed tests.
+This requires Python 3.10+ and GCC. It compares freshly generated firmware UART responses to the checked-in fixture and checks the SysTick reload, rollover, all four lighting combinations and manual override. Flutter unit tests can be run from `mobile-app/flutter` with `flutter pub get` and `flutter test`.
+
+See [acceptance tests](test-cases.md) for physical checks. Host software tests do not establish physical sensor accuracy, electrical safety or real Bluetooth integration.

@@ -1,7 +1,9 @@
-# Five-minute demo video
+# Project demonstration
 
-The Week 13 submission requires a **five-minute video showing every project requirement working on the real prototype**.
+[Open the project demonstration folder in Google Drive](https://drive.google.com/drive/folders/10W4H6WyWrKPGD2rnA7UsaC-kctTIzkHy).
 
-Plan footage of lamp and manual-switch behavior, socket switching, door status and timestamps, one-second temperature updates, configurable temperature limit/alert, and complete app-to-board Bluetooth communication.
+The team will place its final five-minute real-prototype demonstration in this folder. The report QR code points to the same folder. Include the final video file in the compressed submission as required by the course.
 
-Never demonstrate exposed mains wiring.
+Suggested demonstration order: pairing and status, independent lamp and socket control, local switch, live temperature and configurable limit, door open/close history, and bonus auto/manual lighting.
+
+The [interactive browser simulator](../../interactive-demo/index.html) is supplementary.

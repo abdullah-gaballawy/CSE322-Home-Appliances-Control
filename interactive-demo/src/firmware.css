@@ -1,0 +1,274 @@
+#firmware-xray {
+  --xray-ink: #0b1221;
+  --xray-border: #28344f;
+  --xray-accent: #b8a8ff;
+  color: var(--text);
+  scroll-margin-top: 1.5rem;
+  margin-top: clamp(4rem, 8vw, 7rem);
+}
+#firmware-xray .xray-heading {
+  display: grid;
+  grid-template-columns: 1.3fr 1fr;
+  align-items: end;
+  gap: 1.5rem;
+  margin-bottom: clamp(1.35rem, 3vw, 2.4rem);
+}
+#firmware-xray .xray-heading .eyebrow {
+  color: var(--xray-accent);
+  margin-bottom: .65rem;
+}
+#firmware-xray .xray-heading .muted { max-width: 39rem; justify-self: end; }
+#firmware-xray .xray-console { background: var(--xray-ink); border-color: var(--xray-border); }
+#firmware-xray .xray-toolbar,
+#firmware-xray .xray-controls,
+#firmware-xray .xray-trace-panel { padding: .95rem clamp(.8rem, 2vw, 1.8rem); }
+#firmware-xray .xray-toolbar {
+  display: grid;
+  grid-template-columns: minmax(11rem, 1fr) minmax(0, auto) minmax(9rem, 1fr);
+  gap: .9rem;
+  align-items: center;
+  border-bottom: 1px solid var(--xray-border);
+}
+#firmware-xray .xray-instrument { display: flex; align-items: center; gap: .7rem; min-width: 0; }
+#firmware-xray .xray-instrument-mark,
+#firmware-xray .xray-cpu-icon {
+  width: 2.5rem;
+  height: 2.5rem;
+  display: grid;
+  place-items: center;
+  flex: 0 0 auto;
+  border: 1px solid #655586;
+  border-radius: 8px;
+  background: #221d39;
+  color: var(--xray-accent);
+  font-size: 1.25rem;
+}
+#firmware-xray .xray-instrument strong { display: block; font-size: .85rem; }
+#firmware-xray .xray-instrument p,
+#firmware-xray .xray-caption,
+#firmware-xray .xray-inspector-head > span:last-child,
+#firmware-xray .xray-clock > span:last-child,
+#firmware-xray .xray-trace-title > span {
+  color: var(--muted);
+  font: 600 .65rem/1.4 var(--mono);
+  letter-spacing: .07em;
+}
+#firmware-xray .xray-clock {
+  justify-self: end;
+  display: grid;
+  gap: .17rem;
+  color: var(--xray-accent);
+  text-align: right;
+  font: 600 .85rem/1.4 var(--mono);
+  white-space: nowrap;
+}
+#firmware-xray .xray-traces,
+#firmware-xray .xray-register-tabs { display: flex; flex-wrap: wrap; gap: .25rem; }
+#firmware-xray .xray-traces button,
+#firmware-xray .xray-register-tabs button {
+  min-height: 44px;
+  padding: .3rem .7rem;
+  border: 1px solid transparent;
+  border-radius: 7px;
+  background: transparent;
+  color: #c8d2e8;
+  font-size: .82rem;
+  font-weight: 650;
+}
+#firmware-xray .xray-traces button:hover,
+#firmware-xray .xray-register-tabs button:hover { background: #171e34; }
+#firmware-xray .xray-traces button[aria-pressed=true],
+#firmware-xray .xray-register-tabs button[aria-pressed=true] {
+  color: #e1d8ff;
+  border-color: #66538c;
+  background: #251f3e;
+}
+#firmware-xray .xray-desk { display: grid; grid-template-columns: minmax(0, 1.63fr) minmax(275px, 1fr); }
+#firmware-xray .xray-schematic,
+#firmware-xray .xray-registers { min-width: 0; padding: clamp(.75rem, 2vw, 1.75rem); }
+#firmware-xray .xray-schematic {
+  background: radial-gradient(ellipse at 50% 43%, #1b1937a8, transparent 64%), radial-gradient(circle, #4e638b62 1px, transparent 1px) 0 0 / 16px 16px, #0d1728;
+}
+#firmware-xray .xray-caption,
+#firmware-xray .xray-inspector-head,
+#firmware-xray .xray-trace-title { display: flex; align-items: baseline; justify-content: space-between; gap: .7rem; }
+#firmware-xray .xray-caption { margin-bottom: .8rem; }
+#firmware-xray .xray-rail { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(.3rem, 1.55vw, 1.25rem); }
+#firmware-xray .xray-node {
+  position: relative;
+  display: grid;
+  align-content: center;
+  text-align: left;
+  gap: .24rem;
+  min-width: 0;
+  min-height: 3.75rem;
+  padding: .45rem clamp(.35rem, 1.2vw, .8rem);
+  border: 1px solid #394863;
+  border-radius: 8px;
+  background: #112034;
+  color: #eff4ff;
+  line-height: 1.14;
+  transition: background .2s, border-color .2s;
+}
+#firmware-xray .xray-node:hover,
+#firmware-xray .xray-node[aria-pressed=true] { border-color: #9b85c9; background: #20213c; }
+#firmware-xray .xray-node[data-active=true] { border-color: var(--cyan); background: #123247; box-shadow: inset 3px 0 0 var(--cyan); }
+#firmware-xray .xray-node[data-active=true] small { color: #8eecf1; }
+#firmware-xray .xray-node[data-active=true]::after {
+  content: '';
+  height: 2px;
+  width: 25%;
+  position: absolute;
+  bottom: 0;
+  left: 5%;
+  background: linear-gradient(90deg, #60e4ee00, var(--cyan));
+  animation: xray-packet .4s ease-out both;
+}
+#firmware-xray .xray-node small,
+#firmware-xray .xray-return small { color: #a7b8d4; font: 600 .62rem/1.27 var(--mono); }
+#firmware-xray .xray-node strong,
+#firmware-xray .xray-return strong { font-size: .91rem; }
+#firmware-xray .xray-link .xray-node + .xray-node::before {
+  content: '→';
+  position: absolute;
+  right: 100%;
+  top: 50%;
+  transform: translateY(-50%);
+  color: #90a4c7;
+  text-align: center;
+  width: clamp(.3rem, 1.55vw, 1.25rem);
+  font: 700 .75rem/1 var(--mono);
+}
+#firmware-xray .xray-link .xray-node[data-active=true]::before { color: var(--cyan); }
+#firmware-xray .xray-spine { display: flex; align-items: center; justify-content: center; gap: .42rem; height: 1.1rem; }
+#firmware-xray .xray-spine span { width: 22%; height: 1px; background: #465476; }
+#firmware-xray .xray-spine i { width: 5px; height: 5px; transform: rotate(45deg); background: #a68ed7; }
+#firmware-xray .xray-schematic[data-signal=active] .xray-spine i { background: var(--cyan); animation: xray-pulse .45s ease-out; }
+@keyframes xray-pulse { from { box-shadow: 0 0 0 4px #60e4ee60; } to { box-shadow: 0 0 0 0 #60e4ee00; } }
+@keyframes xray-packet { from { left: 5%; opacity: .45; } to { left: 65%; opacity: 0; } }
+#firmware-xray .xray-cpu {
+  width: min(100%, 440px);
+  margin-inline: auto;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: center;
+  gap: .6rem;
+  border-color: #645681;
+  background: #1a1b32;
+}
+#firmware-xray .xray-cpu span:nth-child(2) { display: grid; gap: .18rem; }
+#firmware-xray .xray-cpu-icon { width: 2.25rem; height: 2.25rem; }
+#firmware-xray .xray-cpu code { color: #d2c7fd; font-size: .68rem; overflow-wrap: anywhere; }
+#firmware-xray .xray-endpoints { margin-top: .55rem; }
+#firmware-xray .xray-endpoints .xray-node { background: #142036; }
+#firmware-xray .xray-endpoints .xray-node[data-active=true] { background: #123247; }
+#firmware-xray .xray-return {
+  display: flex;
+  align-items: center;
+  gap: .4rem;
+  min-width: 0;
+  line-height: 1.14;
+  color: #bfd2eb;
+  padding: .3rem;
+}
+#firmware-xray .xray-return > span:first-child { color: var(--cyan); }
+#firmware-xray .xray-return > span:last-child { display: grid; gap: .25rem; }
+#firmware-xray .xray-event {
+  margin-top: .85rem;
+  border: 1px solid #354762;
+  border-radius: 8px;
+  background: #091322;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: .3rem .65rem;
+  padding: .52rem .65rem;
+}
+#firmware-xray .xray-event > span { color: #8ce8f0; font: 650 .68rem/1.4 var(--mono); }
+#firmware-xray .xray-event > strong { font-size: .83rem; line-height: 1.35; font-weight: 550; overflow-wrap: anywhere; min-width: 0; }
+#firmware-xray .xray-registers { border-left: 1px solid var(--xray-border); background: #101829; }
+#firmware-xray .xray-inspector-head { margin-bottom: .45rem; }
+#firmware-xray .xray-inspector-head .eyebrow { color: var(--xray-accent); }
+#firmware-xray .xray-register-tabs { margin: .3rem 0 .75rem; }
+#firmware-xray .xray-register-tabs button { padding-inline: .55rem; }
+#firmware-xray .xray-registers h3 { margin: 0 0 .5rem; font-size: 1.08rem; }
+#firmware-xray .xray-registers > p { color: #bec8dd; font-size: .87rem; line-height: 1.43; }
+#firmware-xray .xray-register-body { display: grid; gap: .45rem; margin-top: .7rem; }
+#firmware-xray .xray-register-row {
+  display: grid;
+  grid-template-columns: minmax(4.1rem, .7fr) minmax(0, 1.6fr);
+  align-items: baseline;
+  gap: .45rem;
+  min-width: 0;
+  border-bottom: 1px solid #2d3a53;
+  padding: .36rem 0;
+}
+#firmware-xray .xray-register-row dt { color: #aebbd8; font: 600 .68rem/1.4 var(--mono); }
+#firmware-xray .xray-register-row dd { margin: 0; color: #e0d7ff; font: 600 .75rem/1.4 var(--mono); overflow-wrap: anywhere; }
+#firmware-xray .xray-registers .xray-source { margin-top: .62rem; font-size: .77rem; overflow-wrap: anywhere; }
+#firmware-xray .xray-source code { color: #acf1f3; }
+#firmware-xray .xray-source-notes { margin-top: .25rem; font-size: .77rem; color: #c4cfe2; overflow-wrap: anywhere; }
+#firmware-xray .xray-source-notes summary { width: fit-content; padding-block: .3rem; text-decoration: underline; text-underline-offset: .19em; }
+#firmware-xray .xray-controls {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: .45rem;
+  border-bottom: 1px solid var(--xray-border);
+}
+#firmware-xray .xray-controls .btn { min-height: 44px; }
+#firmware-xray .xray-controls .btn[aria-disabled=true] { opacity: .52; cursor: default; }
+#firmware-xray .xray-controls .btn:not(.btn-primary)[aria-disabled=true]:hover { background: #111b2a; color: #e8effa; border-color: #35465d; }
+#firmware-xray .xray-controls .btn-primary[aria-disabled=true]:hover { background: var(--cyan); color: #071920; border-color: var(--cyan); }
+#firmware-xray .xray-speed { display: flex; align-items: center; gap: .4rem; color: var(--muted); font-size: .82rem; margin-inline-start: auto; }
+#firmware-xray .xray-speed select { min-height: 44px; }
+#firmware-xray .xray-trace-panel { border-top: 1px solid var(--xray-border); }
+#firmware-xray .xray-trace-title { margin-bottom: .6rem; }
+#firmware-xray .xray-trace-title h3 { font-size: 1.05rem; }
+#firmware-xray .xray-trace-panel ol { list-style: none; padding: 0; display: grid; gap: .2rem; }
+#firmware-xray .xray-trace-panel li {
+  display: grid;
+  grid-template-columns: 6.6rem 6.15rem minmax(0, 1fr);
+  align-items: baseline;
+  gap: .28rem .65rem;
+  padding: .33rem .4rem;
+  border-bottom: 1px solid #27354c;
+  font-size: .83rem;
+  line-height: 1.35;
+  min-width: 0;
+}
+#firmware-xray .xray-trace-panel li:first-child { background: #15243a; border-radius: 5px; }
+#firmware-xray .xray-trace-panel li > time,
+#firmware-xray .xray-trace-panel li > strong { color: #b5cee7; font: 600 .69rem/1.4 var(--mono); }
+#firmware-xray .xray-trace-panel li > strong { color: var(--cyan); }
+#firmware-xray .xray-trace-panel li > span { color: #d6e1f5; overflow-wrap: anywhere; }
+@media (max-width: 880px) {
+  #firmware-xray .xray-toolbar { grid-template-columns: minmax(0, 1fr) auto; }
+  #firmware-xray .xray-traces { grid-row: 2; grid-column: 1 / -1; }
+}
+@media (max-width: 690px) {
+  #firmware-xray .xray-heading,
+  #firmware-xray .xray-desk { grid-template-columns: minmax(0, 1fr); }
+  #firmware-xray .xray-heading { gap: .5rem; }
+  #firmware-xray .xray-heading .muted { justify-self: start; }
+  #firmware-xray .xray-registers { border-left: 0; border-top: 1px solid var(--xray-border); }
+  #firmware-xray .xray-trace-panel li { grid-template-columns: 6.6rem minmax(0, 1fr); }
+  #firmware-xray .xray-trace-panel li > span { grid-column: 1 / -1; }
+}
+@media (max-width: 420px) {
+  #firmware-xray .xray-link .xray-node + .xray-node::before { content: ''; }
+  #firmware-xray .xray-node strong,
+  #firmware-xray .xray-return strong { font-size: .77rem; }
+  #firmware-xray .xray-node small,
+  #firmware-xray .xray-return small { font-size: .57rem; }
+  #firmware-xray .xray-caption { line-height: 1.3; }
+  #firmware-xray .xray-cpu code { font-size: .6rem; }
+  #firmware-xray .xray-controls { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  #firmware-xray .xray-controls .btn { padding-inline: .3rem; font-size: .76rem; }
+  #firmware-xray .xray-speed { gap: .28rem; margin-inline-start: 0; font-size: .74rem; }
+  #firmware-xray .xray-speed select { padding-inline: .4rem; }
+}
+@media (prefers-reduced-motion: reduce) {
+  #firmware-xray .xray-node { transition: none; }
+  #firmware-xray .xray-spine i { animation: none !important; }
+  #firmware-xray .xray-node[data-active=true]::after { display: none; }
+}

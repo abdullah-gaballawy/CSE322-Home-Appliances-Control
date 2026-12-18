@@ -1,0 +1,37 @@
+{
+  "filename": "app-release.apk",
+  "size": 47409061,
+  "sha256": "1181ff82540fa217a9fa52319d10aac606e41fef4cb4e3aa7e36c156d2a0c5af",
+  "parts": [
+    {
+      "name": "app-release.apk.part-000",
+      "size": 8388608,
+      "sha256": "a51f496bae6f41ed6ee51a58b7bb0e26727b856b5055233f9a760a04512901d2"
+    },
+    {
+      "name": "app-release.apk.part-001",
+      "size": 8388608,
+      "sha256": "9c834a641d891d258dec003e2e23fe55f6f5ad313b84cae13e227457adb13ea8"
+    },
+    {
+      "name": "app-release.apk.part-002",
+      "size": 8388608,
+      "sha256": "bb90e081fa59d8cbeae503f8d83b7b74dfb3baa7a8fc48e51bbb36d95f105118"
+    },
+    {
+      "name": "app-release.apk.part-003",
+      "size": 8388608,
+      "sha256": "47ffc73ea05a321de1c54ba9fb8d047c12cda276d94bb18fc08c71dbd3450507"
+    },
+    {
+      "name": "app-release.apk.part-004",
+      "size": 8388608,
+      "sha256": "309588f8e51a94a18c759fe6789c1882be6fba1fe0d2f27e2f80a849f933ab20"
+    },
+    {
+      "name": "app-release.apk.part-005",
+      "size": 5466021,
+      "sha256": "174978d4ede8051be03987717a5aded7c82fd7b4dfd52867ca7b2973a4664291"
+    }
+  ]
+}

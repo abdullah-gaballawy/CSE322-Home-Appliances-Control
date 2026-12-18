@@ -1,16 +1,14 @@
-# Official TM4C123 pin mapping
+# LaunchPad pin mapping
 
-The course requires a fixed pin map so teams use the same grading setup.
+| Component | Module signal | TM4C123 pin | Direction / active state |
+|---|---|---|---|
+| Lamp relay | IN1 | PA2 | Output, active-low |
+| Plug relay | IN2 | PA3 | Output, active-low |
+| Magnetic door switch | Contact | PA4 | Input with internal pull-up; LOW closed |
+| LM35 | OUT | PE3 / AIN0 | Analog input |
+| HC-05 | TXD | PB0 / U1RX | UART receive |
+| HC-05 | RXD | PB1 / U1TX | UART transmit |
+| PIR | OUT | PC4 | Input; HIGH motion |
+| LDR module | DO | PC5 | Input; HIGH dark in final firmware |
 
-| Component | Module signal | LaunchPad pin |
-|---|---|---|
-| Lamp relay | IN | **PA2** |
-| Plug relay | IN | **PA3** |
-| Magnetic door switch | One wire (other to ground) | **PA4** |
-| LM35 | OUT | **PE3 / AIN0** |
-| HC-05 | TXD | **PB0 / U1Rx** |
-| HC-05 | RXD | **PB1 / U1Tx** |
-
-The LaunchPad is USB-powered. The external regulated 5V (>=1A) supply powers the modules as required by the course handout, with low-voltage ground common to the board. Check every physical breakout's power and 3.3V GPIO compatibility before making connections.
-
-**Never connect 220V to GPIO, a low-voltage breadboard or unprotected logic wiring.**
+The contact's second wire goes to common low-voltage ground. Confirm the physical module pin labels and logic-voltage compatibility before connection. See [complete wiring PDF](diagrams/Smart_Home_Wiring_Complete.pdf).

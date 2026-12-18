@@ -1,0 +1,91 @@
+<section id="professor" class="phoenix-professor" aria-labelledby="professor-title">
+  <header class="phoenix-pro-heading">
+    <p class="eyebrow">PROFESSOR MODE · SIMULATED WALKTHROUGH</p>
+    <h3 id="professor-title">Present the whole system.</h3>
+    <p>Follow eight scenes in five simulated minutes, or cue each demonstration and advance when the room is ready.</p>
+  </header>
+  <div class="phoenix-pro-stage" id="professor-stage" tabindex="0" role="region" aria-label="Presentation stage and controls">
+    <div class="phoenix-pro-status">
+      <span><i class="led" aria-hidden="true"></i> SIMULATION</span>
+      <span id="professor-play-state">Ready</span>
+      <span class="phoenix-pro-elapsed"><time id="professor-clock">00:00</time> <span aria-hidden="true">/</span><span class="sr-only">of</span> 05:00</span>
+      <button type="button" class="btn" id="professor-fullscreen" aria-pressed="false">Fullscreen</button>
+    </div>
+    <progress id="professor-progress" value="0" max="300000" aria-label="Presentation progress"></progress>
+    <div class="phoenix-pro-controls">
+      <button class="btn btn-primary" id="professor-play" type="button">Start presentation</button>
+      <button class="btn" id="professor-previous" type="button" aria-keyshortcuts="ArrowLeft">← Previous</button>
+      <button class="btn" id="professor-next" type="button" aria-keyshortcuts="ArrowRight">Next →</button>
+      <button class="btn" id="professor-reset" type="button" aria-keyshortcuts="Home">Restart</button>
+      <button class="btn" id="professor-room" type="button">Inspect twin ↗</button>
+    </div>
+    <div class="phoenix-pro-frame">
+      <div class="phoenix-pro-story" aria-live="polite" aria-atomic="true">
+        <p class="eyebrow" id="professor-scene-label">01 / 08 · STARTUP</p>
+        <h4 id="professor-scene-title">Bring the controller online.</h4>
+        <p id="professor-scene-copy">Initialize the TM4C123, establish the simulated HC-05 link, and request the board’s current state.</p>
+        <p class="phoenix-pro-next"><span>UP NEXT</span><strong id="professor-next-title">Lamp and wall switch</strong></p>
+      </div>
+      <div class="phoenix-pro-visual" id="professor-visual">
+        <svg viewBox="0 0 600 315" role="img" aria-label="Simulated house and controller signal path">
+          <defs>
+            <pattern id="professor-grid" width="19" height="19" patternUnits="userSpaceOnUse"><path d="M19 0H0V19" fill="none" stroke="#9dc8df" opacity=".12"/></pattern>
+            <linearGradient id="professor-wall" x2="1" y2="1"><stop stop-color="#213c50"/><stop offset="1" stop-color="#0f2233"/></linearGradient>
+            <linearGradient id="professor-floor" x2="1" y2="1"><stop stop-color="#284253"/><stop offset="1" stop-color="#101d2f"/></linearGradient>
+            <linearGradient id="professor-beam" x2="0" y2="1"><stop stop-color="#ffd78b" stop-opacity=".64"/><stop offset="1" stop-color="#f8a75a" stop-opacity=".05"/></linearGradient>
+          </defs>
+          <rect width="600" height="315" fill="url(#professor-grid)"/>
+          <path d="M173 192 348 109 537 182 349 276Z" fill="url(#professor-floor)" stroke="#4b7586"/>
+          <path d="M173 192 349 276 537 182v9L349 286 173 201Z" fill="#0b1422" stroke="#416176"/>
+          <path d="M173 192V98L348 18v91Z" fill="url(#professor-wall)" stroke="#668b99"/>
+          <path d="m348 18 189 73v91l-189-73Z" fill="url(#professor-wall)" stroke="#668b99"/>
+          <path d="M175 190 350 107l183 72M177 102l171-80 185 72M211 209l175-85m-138 103 171-85m-132 104 170-85m-131 106 167-89M219 170l177 81M264 150l173 82m-131-102 171 81" fill="none" stroke="#6e929e" opacity=".35"/>
+          <g data-pro-device="door">
+            <path d="M265 149l55-26V54l-55 26Z" fill="#07121f" stroke="#85a6ad" stroke-width="2"/>
+            <path class="phoenix-pro-door-shut" d="M268 146l49-23V59l-49 22Z" fill="#365c6d" stroke="#82abb3"/>
+            <path class="phoenix-pro-door-open" d="M268 146l38 29v-66l-38-28Z" fill="#365c6d" stroke="#86adb7"/>
+            <circle cx="283" cy="77" r="3.4" fill="#69e8bd"/>
+          </g>
+          <g data-pro-device="lamp">
+            <path d="m412 45 4 2v50" fill="none" stroke="#b1c5cc" stroke-width="2"/>
+            <path d="m403 98 8-8 14 5 10 25-38-14Z" fill="#a37a59" stroke="#e2c49d"/>
+            <ellipse cx="416" cy="111" rx="19" ry="4" transform="rotate(21 416 111)" class="phoenix-pro-bulb" fill="#899091"/>
+          </g>
+          <path d="m396 105 39 16 46 78q-63 30-121-11Z" fill="url(#professor-beam)" class="phoenix-pro-beam"/>
+          <g data-pro-device="lm35"><path d="m476 123 30 12v15l-30-11Z" fill="#172e42" stroke="#7fc1cd"/><path d="m482 130 16 7m-16-2 9 4" stroke="#66e4ee" fill="none"/></g>
+          <g data-pro-device="plug"><path d="m492 155 22 9v16l-22-9Z" fill="#a0b3b7" stroke="#bdcbd0"/><path d="m497 163 3 1m4 2 3 1" stroke="#213847" stroke-linecap="round" stroke-width="2.3"/><circle cx="503" cy="173" r="2" class="phoenix-pro-socket" fill="#223846"/></g>
+          <g data-pro-device="manual"><path d="m355 90 15 6v18l-15-6Z" fill="#adc3c5" stroke="#bed0c8"/><path d="m360 97 5 2v9l-5-2Z" class="phoenix-pro-switch" fill="#33434e"/></g>
+          <path class="phoenix-pro-wire" d="M87 164H139q20 0 28 27l22 56h80m-32 28h75l51-25h59l68-65M186 253q40-15 73-98m-7 112 134-57 29-86" fill="none" stroke="#65dfe6" stroke-width="1.5" stroke-dasharray="4 6"/>
+          <g data-pro-device="firmware" transform="translate(221 237) rotate(-11 63 36)"><use href="#board-art" width="119" height="73"/></g>
+          <g data-pro-device="app">
+            <rect x="50" y="100" width="62" height="108" rx="11" fill="#0a1726" stroke="#78a8bc" stroke-width="2"/>
+            <path d="M73 109h16m-25 55 9-3 7 3 12-11 7-3m-35 28h34m-34 9h30" fill="none" stroke="#68dfe8" stroke-width="1.5"/>
+            <text x="81" y="139" text-anchor="middle" class="phoenix-pro-svg-temp" fill="#d9f7ff" font-family="monospace" font-size="14">26.0°</text>
+          </g>
+          <g class="phoenix-pro-svg-labels" fill="#abc4d1" font-family="monospace" font-size="10" letter-spacing=".8">
+            <text x="49" y="87">PHONE</text><text x="373" y="297">TM4C123 · SIMULATED</text><text x="21" y="289">9600 BAUD · UART1</text>
+          </g>
+        </svg>
+        <p class="phoenix-pro-activity"><span id="professor-activity-stage">SIGNAL</span><strong id="professor-activity">Start the presentation to initialize the simulated controller.</strong></p>
+        <div class="phoenix-pro-state" aria-label="Live simulation status">
+          <div><span>Lamp</span><b data-pro-value="lamp">Dark</b></div><div><span>Socket</span><b data-pro-value="plug">Off</b></div><div><span>Door</span><b data-pro-value="door">Closed</b></div><div><span>Sample</span><b data-pro-value="temp">26.0 °C</b></div><div><span>Alarm</span><b data-pro-value="alarm">Clear</b></div>
+        </div>
+      </div>
+    </div>
+    <ol class="phoenix-pro-scenes" id="professor-scenes" aria-label="Presentation scenes"></ol>
+    <div class="phoenix-pro-notes">
+      <details id="professor-notes"><summary>Presenter notes</summary><p id="professor-note"></p><p id="professor-latest-door" hidden></p></details>
+      <button class="btn" id="professor-export" type="button">Export simulated trace</button>
+    </div>
+    <p id="professor-keyboard" class="phoenix-pro-keyboard">With focus on the stage, use Space to play or pause, ← and → to cue scenes, Home to restart, and F for fullscreen.</p>
+    <div class="phoenix-pro-summary" id="professor-summary" hidden>
+      <h4>Engineering handoff</h4>
+      <dl>
+        <div><dt>Course behavior covered</dt><dd>Lamp and parallel switch, plug power, door status, one-second LM35 samples, threshold alarm, and phone-side door history.</dd></div>
+        <div><dt>Evidence in this presentation</dt><dd>Simulated pin routes, local device states, ASCII commands, conceptual status fields, and phone receipt timestamps.</dd></div>
+        <div><dt>Physical validation pending</dt><dd>The team has a LaunchPad and IAR. HC-05 pairing and signal levels, LM35 calibration, relay isolation and the powered prototype still need bench validation.</dd></div>
+      </dl>
+    </div>
+    <p class="sr-only" id="professor-announcement" role="status"></p>
+  </div>
+</section>

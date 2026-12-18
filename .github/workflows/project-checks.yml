@@ -1,0 +1,26 @@
+name: Project checks and archive
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  checks:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Check firmware logic
+        run: python3 tests/firmware-unit/check_firmware.py
+      - name: Assemble original APK
+        run: python3 mobile-app/apk/assemble.py
+      - name: Package project files
+        run: python3 tools/build_submission.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Smart_Home_Original_APK
+          path: mobile-app/apk/app-release.apk
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Smart_Home_Project_Files
+          path: dist/Smart_Home_Project_Files.zip

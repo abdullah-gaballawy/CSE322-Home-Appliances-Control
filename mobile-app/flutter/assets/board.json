@@ -1,0 +1,15 @@
+{
+  "model": "TM4C123GH6PM",
+  "module": "HC-05",
+  "interface": "UART1 · 9600 baud · 8-N-1",
+  "pins": {
+    "PA2": "Lamp relay",
+    "PA3": "Power plug relay",
+    "PA4": "Magnetic door switch",
+    "PC4": "PIR motion",
+    "PC5": "LDR light",
+    "PE3": "LM35 temperature",
+    "PB0": "UART1 RX",
+    "PB1": "UART1 TX"
+  }
+}

@@ -1,18 +1,17 @@
-# Hardware inventory / purchasing checklist
+# Components
 
-| Qty | Part | Status |
-|---:|---|---|
-| 1 | TM4C123GH6PM LaunchPad | Available |
-| 1 | HC-05 Bluetooth module | Not purchased |
-| 1 | LM35 temperature sensor | Not purchased |
-| 1 | Magnetic door switch + magnet (or permitted pushbutton) | Not purchased |
-| 1 | 5V two-channel relay module | Not purchased |
-| 1 | External regulated 5V supply (at least 1A) | Not purchased |
-| 1 | 220V lamp with manual switch | Not purchased |
-| 1 | Switched power plug/socket | Not purchased |
-| 1 | Mounting panel with concealed/protected wiring | Not purchased |
-| 1 | Mobile phone (Android recommended for ordinary HC-05 SPP) | Availability not yet confirmed |
+| Component | Function |
+|---|---|
+| TM4C123GH6PM LaunchPad | MCU, GPIO, ADC, UART and SysTick |
+| HC-05 | Bluetooth Classic serial link |
+| LM35 | Analog temperature measurement |
+| Magnetic reed switch and magnet | Door state |
+| 5 V dual-channel relay module | Lamp and socket switching |
+| PIR motion sensor | Motion input (bonus) |
+| LM393 LDR module | Digital brightness input (bonus) |
+| 220 V lamp, holder, wall switch, socket | Appliance loads and local lamp control |
+| External 5 V supply, USB, breadboard and wires | Power and interconnects |
+| Android phone | Controller and door history |
+| Foam-board maquette | Physical prototype with 28 × 33 cm footprint and nominal 18 / 23 cm wall heights |
 
-Extra tools and accessories to plan: USB cable, low-voltage test leads, connectors, enclosure/fasteners, rated protection as determined by qualified personnel.
-
-**Before purchasing** verify module part numbers, 3.3V logic compatibility, power requirements, relay ratings and safe enclosure design. **Mains wiring is not a student breadboard activity.**
+See [photographs](photos/) and [wiring diagrams](diagrams/).

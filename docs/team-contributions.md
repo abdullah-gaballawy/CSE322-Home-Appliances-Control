@@ -1,9 +1,10 @@
 # Team contributions
 
-Team size: 4–6 students, per course handout.
-
-| Member | Scope | Evidence | Status |
-|---|---|---|---|
-| TBD | TBD | GitHub commits / report sections / test evidence | Not assigned |
-
-Record agreed ownership and substantive contributions. Do not invent names or claim work not performed.
+| Name | Student ID | Contributions |
+|---|---|---|
+| Mina Kerolos Sobhy | 2300635 | Maquette Design & Construction; Embedded Firmware Development |
+| Abdullah Mahmoud Hamed | 2300187 | Intelligent Lighting System (Bonus); System Validation & Documentation |
+| Abdelrahman Khaled Abdelaziz | 2300415 | Hardware Assembly & Integration; Embedded Firmware Development |
+| Omar eldeeb Abdalawal Ibrahim | 2300357 | Hardware Assembly & Integration; Maquette Design & Construction |
+| Youssef Ehab Fathallah | 2300667 | System Validation & Documentation; Embedded Firmware Development |
+| Anas Mohamed Fawzy | 2300074 | Mobile Application Development |

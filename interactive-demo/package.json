@@ -1,0 +1,14 @@
+{
+  "name": "cse322-mythic-browser-tests",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "build:check": "node scripts/build.mjs --check",
+    "test": "playwright test",
+    "test:screenshots": "playwright test --grep 'Screenshot evidence'"
+  },
+  "devDependencies": {
+    "@playwright/test": "1.62.1"
+  }
+}

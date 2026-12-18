@@ -1,0 +1,260 @@
+{
+  "firmware_sha256": "6d84c3ced12dd2156a20c8d203b055aff890f625993270d048775fa126a0f8c8",
+  "steps": [
+    {
+      "kind": "command",
+      "value": "STATUS?",
+      "rx": [
+        "MODE:AUTO,LAMP:0,PLUG:0,DOOR:CLOSED,PIR:0,LDR:BRIGHT,TEMP:25.0,LIMIT:30,ALARM:0"
+      ]
+    },
+    {
+      "kind": "motion",
+      "value": true,
+      "rx": [
+        "PIR:1"
+      ]
+    },
+    {
+      "kind": "dark",
+      "value": true,
+      "rx": [
+        "LDR:DARK",
+        "LAMP:1"
+      ]
+    },
+    {
+      "kind": "command",
+      "value": "LAMP:0",
+      "rx": [
+        "ACK:MODE:MANUAL",
+        "ACK:LAMP:0"
+      ]
+    },
+    {
+      "kind": "command",
+      "value": "STATUS?",
+      "rx": [
+        "MODE:MANUAL,LAMP:0,PLUG:0,DOOR:CLOSED,PIR:1,LDR:DARK,TEMP:25.0,LIMIT:30,ALARM:0"
+      ]
+    },
+    {
+      "kind": "dark",
+      "value": false,
+      "rx": [
+        "LDR:BRIGHT"
+      ]
+    },
+    {
+      "kind": "dark",
+      "value": true,
+      "rx": [
+        "LDR:DARK"
+      ]
+    },
+    {
+      "kind": "command",
+      "value": "STATUS?",
+      "rx": [
+        "MODE:MANUAL,LAMP:0,PLUG:0,DOOR:CLOSED,PIR:1,LDR:DARK,TEMP:25.0,LIMIT:30,ALARM:0"
+      ]
+    },
+    {
+      "kind": "command",
+      "value": "LAMP:1",
+      "rx": [
+        "ACK:LAMP:1"
+      ]
+    },
+    {
+      "kind": "motion",
+      "value": false,
+      "rx": [
+        "PIR:0"
+      ]
+    },
+    {
+      "kind": "command",
+      "value": "MODE:AUTO",
+      "rx": [
+        "ACK:MODE:AUTO",
+        "LAMP:0"
+      ]
+    },
+    {
+      "kind": "command",
+      "value": "PLUG:1",
+      "rx": [
+        "ACK:PLUG:1"
+      ]
+    },
+    {
+      "kind": "command",
+      "value": "MODE:MANUAL",
+      "rx": [
+        "ACK:MODE:MANUAL"
+      ]
+    },
+    {
+      "kind": "command",
+      "value": "MODE:MANUAL",
+      "rx": [
+        "ACK:MODE:MANUAL"
+      ]
+    },
+    {
+      "kind": "command",
+      "value": "LAMP:1",
+      "rx": [
+        "ACK:LAMP:1"
+      ]
+    },
+    {
+      "kind": "command",
+      "value": "PLUG:0",
+      "rx": [
+        "ACK:PLUG:0"
+      ]
+    },
+    {
+      "kind": "command",
+      "value": "LIMIT:28",
+      "rx": [
+        "ACK:LIMIT:28"
+      ]
+    },
+    {
+      "kind": "sample",
+      "value": 28.0,
+      "rx": [
+        "TEMP:28.0"
+      ]
+    },
+    {
+      "kind": "sample",
+      "value": 28.01,
+      "rx": [
+        "TEMP:28.0",
+        "ALARM:1"
+      ]
+    },
+    {
+      "kind": "sample",
+      "value": 32.0,
+      "rx": [
+        "TEMP:32.0"
+      ]
+    },
+    {
+      "kind": "command",
+      "value": "LIMIT:35",
+      "rx": [
+        "ACK:LIMIT:35"
+      ]
+    },
+    {
+      "kind": "command",
+      "value": "STATUS?",
+      "rx": [
+        "MODE:MANUAL,LAMP:1,PLUG:0,DOOR:CLOSED,PIR:0,LDR:DARK,TEMP:32.0,LIMIT:35,ALARM:1"
+      ]
+    },
+    {
+      "kind": "sample",
+      "value": 35.0,
+      "rx": [
+        "TEMP:35.0",
+        "ALARM:0"
+      ]
+    },
+    {
+      "kind": "door",
+      "value": true,
+      "rx": [
+        "DOOR:OPEN"
+      ]
+    },
+    {
+      "kind": "command",
+      "value": "STATUS?",
+      "rx": [
+        "MODE:MANUAL,LAMP:1,PLUG:0,DOOR:OPEN,PIR:0,LDR:DARK,TEMP:35.0,LIMIT:35,ALARM:0"
+      ]
+    },
+    {
+      "kind": "door",
+      "value": false,
+      "rx": [
+        "DOOR:CLOSED"
+      ]
+    },
+    {
+      "kind": "command",
+      "value": "MODE:AUTO",
+      "rx": [
+        "ACK:MODE:AUTO",
+        "LAMP:0"
+      ]
+    },
+    {
+      "kind": "motion",
+      "value": true,
+      "rx": [
+        "PIR:1",
+        "LAMP:1"
+      ]
+    },
+    {
+      "kind": "command",
+      "value": "LAMP:1",
+      "rx": [
+        "ACK:MODE:MANUAL",
+        "ACK:LAMP:1"
+      ]
+    },
+    {
+      "kind": "dark",
+      "value": false,
+      "rx": [
+        "LDR:BRIGHT"
+      ]
+    },
+    {
+      "kind": "command",
+      "value": "STATUS?",
+      "rx": [
+        "MODE:MANUAL,LAMP:1,PLUG:0,DOOR:CLOSED,PIR:1,LDR:BRIGHT,TEMP:35.0,LIMIT:35,ALARM:0"
+      ]
+    },
+    {
+      "kind": "command",
+      "value": "MODE:AUTO",
+      "rx": [
+        "ACK:MODE:AUTO",
+        "LAMP:0"
+      ]
+    },
+    {
+      "kind": "command",
+      "value": "LIMIT:-1",
+      "rx": [
+        "ACK:LIMIT:-1"
+      ]
+    },
+    {
+      "kind": "sample",
+      "value": 0.0,
+      "rx": [
+        "TEMP:0.0",
+        "ALARM:1"
+      ]
+    },
+    {
+      "kind": "command",
+      "value": "STATUS?",
+      "rx": [
+        "MODE:AUTO,LAMP:0,PLUG:0,DOOR:CLOSED,PIR:1,LDR:BRIGHT,TEMP:0.0,LIMIT:-1,ALARM:1"
+      ]
+    }
+  ]
+}

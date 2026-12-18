@@ -1,16 +1,20 @@
-# Acceptance test plan (to execute)
+# Acceptance checklist
 
-| ID | Scenario | Expected result |
-|---|---|---|
-| T01 | App sends LAMP:1 / LAMP:0 | Lamp relay follows command and acknowledges |
-| T02 | Manual lamp switch is closed while relay is open | Lamp can remain ON due to parallel contacts |
-| T03 | App sends PLUG:0 | Plug socket has no power |
-| T04 | Door changes state | Correct DOOR:OPEN / DOOR:CLOSED message |
-| T05 | App receives a door event | Phone-time timestamp appears in history |
-| T06 | Room temperature changes | TEMP value refreshed once per second |
-| T07 | Temperature becomes strictly above limit | ALARM:1 |
-| T08 | Temperature returns to <= limit | ALARM:0 |
-| T09 | App sends STATUS? | Current lamp, plug, door, temperature, alarm state received (format to be confirmed) |
-| T10 | Bluetooth disconnected | App does not falsely claim command acknowledgements (proposed safety behavior) |
+| Test | Expected behavior |
+|---|---|
+| Bluetooth connect / refresh | Status snapshot matches actual hardware |
+| Lamp command | Relay switches; mode becomes Manual for explicit lamp commands |
+| Local switch | Lamp responds independently of relay state |
+| Socket command | Socket relay switches independently of lighting mode |
+| Temperature | LM35 updates approximately every second |
+| Temperature alert | Alarm active only above configured limit |
+| Door open/close | Both transitions received and phone timestamps recorded |
+| Auto: bright, no motion | Lamp relay off |
+| Auto: bright, motion | Lamp relay off |
+| Auto: dark, no motion | Lamp relay off |
+| Auto: dark, motion | Lamp relay on |
+| Manual override and resume Auto | Explicit lamp command selects Manual; Auto resumes current sensor rule |
+| Reconnect | Status request refreshes phone state |
+| Timing | Verify approximately one-second measurements on actual board |
 
-Tests are plans, not executed results. Real mains verification requires qualified personnel.
+These are expected behaviors for physical acceptance. Use isolated low-voltage bench testing under appropriate supervision. See [firmware validation](README.md).

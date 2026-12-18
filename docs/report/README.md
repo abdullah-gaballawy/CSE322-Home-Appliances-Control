@@ -1,10 +1,5 @@
 # Technical report
 
-The final report must be **one PDF** containing:
-1. Contribution of each team member.
-2. Main-program flowcharts.
-3. Components list and wiring diagrams.
-4. Prototype photographs.
-5. Problems encountered and their solutions.
+[Smart_Home_Engineering_Report.pdf](Smart_Home_Engineering_Report.pdf)
 
-Do not present unfinished or simulated work as physical validation.
+The report contains the team contributions, requirements, architecture and flowcharts, components, complete wiring diagram, firmware and mobile application, prototype photographs, functional validation and demonstration link. The repository copy is optimized for download; the report text, page layout and links are preserved.

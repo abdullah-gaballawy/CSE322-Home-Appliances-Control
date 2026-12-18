@@ -1,24 +1,22 @@
-# Firmware
+# Embedded firmware
 
-Target: **TM4C123GH6PM LaunchPad**. Current team toolchain: **IAR Embedded Workbench for Arm** on the teammate's Windows laptop with physical Tiva C access. Use Embedded C.
+The final firmware is [src/main.c](src/main.c), the supplied Smart_Home_SysTick.c source. It uses direct TM4C123GH6PM peripheral register access.
 
-**Status:** repository skeleton only. Firmware has **NOT** yet been compiled, flashed or verified on hardware.
+## IAR build
+1. Use the course's existing IAR Embedded Workbench for ARM project targeting TM4C123GH6PM.
+2. Include `tm4c123gh6pm.h`, the correct device startup/vector table, linker configuration and C runtime from the installed device support package.
+3. Compile the source using the project's normal toolchain configuration. The final program expects a 16 MHz system clock. Its UART1 divisors and SysTick reload are based on that clock.
+4. Ensure the SysTick exception vector points to `SysTick_Handler` and interrupts are enabled. Enable floating-point formatting for the C library's `snprintf` if required by the project configuration.
+5. Download to the LaunchPad using the supported debugger. Verify low-voltage signals before connecting loads.
 
-## First hardware checkpoint (M01)
-1. Confirm the LaunchPad is detected by the teammate's Windows laptop and the debugger/power connection works.
-2. Open IAR and confirm the installed edition, target device support, and working debugger/flash configuration for the TM4C123GH6PM.
-3. Create a minimal project in `firmware/project/` (if project files require absolute machine paths, document setup and keep them portable).
-4. Compile and flash an **onboard LED Blink** to the actual LaunchPad (no extra hardware necessary).
-5. Report exact board model, IAR version, build/flash outcome, LED observed behavior, and any errors.
-6. Commit only source/project settings and evidence; do **not** commit compiler output or local secrets/licenses.
+The team-specific IAR workspace, project and device support package are not included. The host test is not a target build.
 
-## Subsequent firmware modules (not yet implemented)
-- GPIO output PA2 lamp relay; PA3 plug relay
-- GPIO input PA4 magnetic door switch
-- ADC PE3/AIN0 LM35 temperature
-- UART1 PB0 (U1Rx), PB1 (U1Tx) for HC-05, 9600 baud
-- Newline-delimited ASCII protocol parser, status, alarm and events
+## Runtime
+- 16 MHz system clock; 1 ms SysTick interrupt; wrap-safe unsigned interval calculation.
+- UART1 on PB0/PB1: 9600 baud, 8-N-1.
+- ADC0 sample sequencer 3 on PE3/AIN0 for LM35.
+- Lamp and plug relays are active-low. Default lamp mode is Auto; default temperature limit is 30 °C.
+- Door changes are debounced for 30 ms, PIR/LDR changes for 20 ms.
+- Auto means dark AND motion. A LAMP command switches to Manual; MODE:AUTO resumes sensor-based control.
 
-The course PDF does **not** define the precise serialized reply to `STATUS?`. Decide and document a proposed format before integration; do not mark it as an official format.
-
-IAR project files belong under `project/`; C source under `src/`, public headers under `include/`. Keep build outputs out of Git. See [protocol](../docs/bluetooth-protocol.md) and [pin map](../hardware/pin-mapping.md).
+See [protocol](../docs/bluetooth-protocol.md), [pin map](../hardware/pin-mapping.md) and [tests](../tests/README.md).
