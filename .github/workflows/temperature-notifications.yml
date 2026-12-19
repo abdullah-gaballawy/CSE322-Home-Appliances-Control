@@ -21,6 +21,7 @@ jobs:
         with:
           flutter-version: '3.50.3'
           channel: stable
+      - uses: android-actions/setup-android@v3
       - name: Install Android SDK
         run: sdkmanager "platforms;android-36" "build-tools;36.0.0" "ndk;28.2.13676358"
       - run: flutter pub get
