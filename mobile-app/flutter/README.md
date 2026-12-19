@@ -37,7 +37,7 @@ The application ID is `com.example.smart_home_tm4c.reconstructed` so the supplie
 3. Tap **Connect HC-05** and grant Nearby devices on Android 12 or later. Choose the paired address. The picker prioritizes HC-05 names while supporting renamed modules. It does not actively discover, advertise or bond devices.
 4. The Android bridge cancels discovery and opens a Classic RFCOMM socket to `00001101-0000-1000-8000-00805F9B34FB`. The app requests `STATUS?` once connected. Confirm all readings before sending a relay command.
 5. Check **UART Serial Log** if a field stays unknown. Check module power, pairing, whether another phone owns the connection, baud rate and board firmware. Use the sync icon to request status. Disconnect before selecting another module.
-6. Use an isolated low-voltage bench setup to verify outputs. This app and its tests do not establish electrical safety or provide a safety alarm. The app displays the board's alarm while open. There is no background notification service.
+6. Use an isolated low-voltage bench setup to verify outputs. This app and its tests do not establish electrical safety or provide a safety alarm. The app displays the board's alarm and posts an Android local notification when it first reports ALARM:1. ALARM:0 re-arms the next alert; repeated ALARM:1 and temperature updates do not repeat it. Allow notifications on Android 13+ and enable the Temperature alerts channel. Sound, vibration and heads-up presentation are subject to Android settings. Virtual spikes produce a notification explicitly marked TEST. There is no background Bluetooth service; notifications require the running app and incoming board data. This is not a safety-critical alarm.
 
 ## Firmware contract
 

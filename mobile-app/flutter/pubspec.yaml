@@ -1,6 +1,6 @@
 name: smart_home_tm4c
 description: Reconstructed CSE322 Smart Home controller for the TM4C123GH6PM.
-version: 1.0.0+1
+version: 1.0.1+2
 publish_to: none
 
 environment:

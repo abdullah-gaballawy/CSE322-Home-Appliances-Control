@@ -32,7 +32,11 @@ class DoorEvent {
 enum LinkState { offline, connecting, connected, virtual }
 
 class HomeController extends ChangeNotifier {
-  HomeController(this.link, {DateTime Function()? now})
+  HomeController(
+    this.link, {
+    DateTime Function()? now,
+    this.notifyTemperature,
+  })
     : _now = now ?? DateTime.now {
     link.listen(
       (id, data) {
@@ -44,6 +48,8 @@ class HomeController extends ChangeNotifier {
     );
   }
   final BoardLink link;
+  final Future<bool> Function(String title, String body)? notifyTemperature;
+  bool _alarmReported = false;
   final DateTime Function() _now;
   final history = <DoorEvent>[];
   final serial = <String>[];
@@ -183,6 +189,7 @@ class HomeController extends ChangeNotifier {
     replyIssue = null;
     simulator = null;
     readings = Readings();
+    _alarmReported = false;
     _frames = LineFramer();
     deviceName = '';
   }
@@ -230,6 +237,22 @@ class HomeController extends ChangeNotifier {
     _update();
   }
 
+  Future<void> _notifyAlarm(String title, String body) async {
+    final notify = notifyTemperature;
+    if (notify == null) return;
+    try {
+      if (!await notify(title, body) && !_disposed) {
+        _log('SYS: Notifications disabled; allow notifications in Android settings.');
+        _update();
+      }
+    } catch (e) {
+      if (!_disposed) {
+        _log('ERR: Temperature notification: ${describeError(e)}');
+        _update();
+      }
+    }
+  }
+
   void _receive(Uint8List bytes) {
     final dropped = _frames.dropped;
     for (final line in _frames.add(bytes)) {
@@ -238,6 +261,21 @@ class HomeController extends ChangeNotifier {
       if (!readings.apply(line)) {
         _log('ERR: Ignored unrecognized frame');
         continue;
+      }
+      // Trust the board's ALARM flag, not its rounded TEMP display.
+      // One notification per alarm episode, including an active initial status.
+      if (readings.alarm == false) _alarmReported = false;
+      if (readings.alarm == true && !_alarmReported) {
+        _alarmReported = true;
+        final temperature = readings.temperature;
+        final limit = readings.limit;
+        final title = virtual
+            ? 'TEST: High temperature alert'
+            : 'High temperature alert!';
+        final body = temperature != null && limit != null
+            ? 'Temperature: ${temperature.toStringAsFixed(1)} °C; limit: $limit °C.'
+            : 'The board reported a temperature above its configured limit.';
+        unawaited(_notifyAlarm(title, body));
       }
       if (state == LinkState.connected) {
         if (line.contains(',')) {

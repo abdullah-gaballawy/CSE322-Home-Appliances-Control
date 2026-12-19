@@ -1,6 +1,10 @@
 package com.example.smart_home_tm4c;
 
 import android.Manifest;
+import android.app.Notification;
+import android.app.NotificationChannel;
+import android.app.NotificationManager;
+import android.app.PendingIntent;
 import android.annotation.SuppressLint;
 import android.bluetooth.BluetoothAdapter;
 import android.bluetooth.BluetoothDevice;
@@ -36,6 +40,8 @@ import io.flutter.plugin.common.MethodChannel.Result;
 public final class MainActivity extends FlutterActivity {
     private static final UUID SPP = UUID.fromString("00001101-0000-1000-8000-00805F9B34FB");
     private static final int NEARBY = 301;
+    private static final int NOTIFICATIONS = 302;
+    private static final String TEMPERATURE_CHANNEL = "temperature_alerts";
     private final Handler main = new Handler(Looper.getMainLooper());
     private final ExecutorService readers = Executors.newCachedThreadPool();
     private final ExecutorService writes = Executors.newSingleThreadExecutor();
@@ -110,9 +116,62 @@ public final class MainActivity extends FlutterActivity {
         }
     }
 
+    private void prepareTemperatureChannel() {
+        if (Build.VERSION.SDK_INT >= 26) {
+            NotificationManager manager = getSystemService(NotificationManager.class);
+            if (manager == null) return;
+            NotificationChannel alerts = new NotificationChannel(TEMPERATURE_CHANNEL,
+                    "Temperature alerts", NotificationManager.IMPORTANCE_HIGH);
+            alerts.setDescription("Alerts when the TM4C123 reports a high temperature");
+            alerts.enableVibration(true);
+            manager.createNotificationChannel(alerts);
+        }
+    }
+
+    private boolean showTemperatureNotification(String title, String body) {
+        NotificationManager manager = getSystemService(NotificationManager.class);
+        if (manager == null || !manager.areNotificationsEnabled()) return false;
+        if (Build.VERSION.SDK_INT >= 33 &&
+                checkSelfPermission(Manifest.permission.POST_NOTIFICATIONS) != PackageManager.PERMISSION_GRANTED)
+            return false;
+        prepareTemperatureChannel();
+        if (Build.VERSION.SDK_INT >= 26 &&
+                manager.getNotificationChannel(TEMPERATURE_CHANNEL).getImportance() == NotificationManager.IMPORTANCE_NONE)
+            return false;
+        Intent open = new Intent(this, MainActivity.class);
+        open.addFlags(Intent.FLAG_ACTIVITY_SINGLE_TOP | Intent.FLAG_ACTIVITY_CLEAR_TOP);
+        PendingIntent tap = PendingIntent.getActivity(this, 0, open,
+                PendingIntent.FLAG_UPDATE_CURRENT | PendingIntent.FLAG_IMMUTABLE);
+        Notification.Builder alert = Build.VERSION.SDK_INT >= 26
+                ? new Notification.Builder(this, TEMPERATURE_CHANNEL)
+                : new Notification.Builder(this);
+        alert.setSmallIcon(android.R.drawable.ic_dialog_alert)
+                .setContentTitle(title)
+                .setContentText(body)
+                .setStyle(new Notification.BigTextStyle().bigText(body))
+                .setContentIntent(tap)
+                .setAutoCancel(true)
+                .setCategory(Notification.CATEGORY_ALARM);
+        if (Build.VERSION.SDK_INT < 26)
+            alert.setPriority(Notification.PRIORITY_HIGH)
+                    .setDefaults(Notification.DEFAULT_SOUND | Notification.DEFAULT_VIBRATE);
+        manager.notify(1001, alert.build());
+        return true;
+    }
+
     private void handle(MethodCall call, Result result) {
         try {
             switch (call.method) {
+                case "notificationPermission":
+                    prepareTemperatureChannel();
+                    if (Build.VERSION.SDK_INT >= 33 &&
+                            checkSelfPermission(Manifest.permission.POST_NOTIFICATIONS) != PackageManager.PERMISSION_GRANTED)
+                        requestPermissions(new String[]{Manifest.permission.POST_NOTIFICATIONS}, NOTIFICATIONS);
+                    result.success(null);
+                    break;
+                case "temperatureNotification":
+                    result.success(showTemperatureNotification(call.argument("title"), call.argument("body")));
+                    break;
                 case "load":
                     result.success(getSharedPreferences("history", MODE_PRIVATE).getString("door_logs", "[]"));
                     break;

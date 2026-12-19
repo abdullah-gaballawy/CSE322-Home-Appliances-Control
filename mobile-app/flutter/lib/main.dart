@@ -7,10 +7,28 @@ import 'home_screen.dart';
 
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
-  final controller = HomeController(AndroidLink());
+  const notifications = MethodChannel('smart_home_tm4c/board');
+  final controller = HomeController(
+    AndroidLink(),
+    notifyTemperature: (title, body) async =>
+        await notifications.invokeMethod<bool>('temperatureNotification', {
+          'title': title,
+          'body': body,
+        }) ??
+        false,
+  );
   await controller.initialize();
   controller.startVirtual();
   runApp(SmartHomeApp(controller: controller));
+  WidgetsBinding.instance.addPostFrameCallback((_) async {
+    try {
+      await notifications.invokeMethod<void>('notificationPermission');
+    } on PlatformException {
+      // The dashboard still displays the alarm if notifications are unavailable.
+    } on MissingPluginException {
+      // Non-Android environments have no native notification bridge.
+    }
+  });
 }
 
 class SmartHomeApp extends StatefulWidget {

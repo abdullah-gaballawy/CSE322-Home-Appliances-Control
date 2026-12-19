@@ -117,6 +117,42 @@ void main() {
     },
   );
 
+  test('temperature notifications follow alarm edges, not rounded readings', () async {
+    final alerts = <String>[];
+    c.dispose();
+    c = HomeController(link, notifyTemperature: (title, body) async {
+      alerts.add('$title: $body');
+      return true;
+    });
+    await c.connect(hc05);
+    link.emit('$full\n');
+    link.emit('TEMP:30.0\nALARM:1\nALARM:1\nTEMP:31.0\n');
+    expect(alerts, hasLength(1));
+    expect(alerts.first, contains('30.0'));
+    link.emit('ALARM:0\nTEMP:32.0\n');
+    expect(alerts, hasLength(1));
+    link.emit('ALARM:1\n');
+    expect(alerts, hasLength(2));
+    c.disconnect();
+    await c.connect(hc05);
+    link.emit('${full.replaceFirst("ALARM:0", "ALARM:1")}\n');
+    expect(alerts, hasLength(3));
+  });
+
+  test('virtual alarm notification is clearly marked as a test', () async {
+    final alerts = <String>[];
+    c.dispose();
+    c = HomeController(link, notifyTemperature: (title, body) async {
+      alerts.add(title);
+      return true;
+    });
+    c.startVirtual();
+    c.simulator!.spike();
+    expect(alerts, ['TEST: High temperature alert']);
+    c.simulator!.spike();
+    expect(alerts, hasLength(1));
+  });
+
   testWidgets(
     'missing ACK prompts only STATUS? even with temperature traffic',
     (tester) async {
